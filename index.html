@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>카코토피아 게임</title>
+<meta name="description" content="웹소설 『카코토피아』 세계관 게임 모음. 능력자 성향 테스트와 유니밋 관제실 판정 시뮬레이션.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#0d1018;color:#e7eaf2;font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:48px 20px}
+h1{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:clamp(38px,8vw,64px);line-height:1.05;margin:0 0 12px}
+h1 em{font-style:normal;color:#ffd84a}
+p.lead{color:#b9c1d4;max-width:36em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:32px}
+a.card{display:block;text-decoration:none;color:inherit;background:#171c28;border:1px solid #29303f;border-radius:18px;padding:22px;transition:transform .15s,border-color .15s}
+a.card:hover,a.card:focus-visible{transform:translateY(-3px);border-color:#ffd84a;outline:none}
+a.card small{color:#ffd84a;font-weight:700}
+a.card h2{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:28px;margin:6px 0}
+a.card p{margin:0;color:#b9c1d4;font-size:15px}
+footer{margin-top:40px;font-size:13px;color:#7e889c}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>카코토피아<br><em>게임</em></h1>
+<p class="lead">히어로가 사람을 세금 등급으로 세는 도시. 웹소설 『카코토피아』 세계관을 바탕으로 만든 작은 게임들이에요.</p>
+<div class="cards">
+ <a class="card" href="hero-test/"><small>성향 테스트 · 약 10분</small><h2>너는 어느 쪽의 능력자일까?</h2><p>스무 장면을 지나며 고르면, 히어로인지 빌런인지와 성향, MBTI 스타일 유형, 가장 가까운 인물을 알려 줘요.</p></a>
+ <a class="card" href="control-room/"><small>판정 시뮬레이션 · 약 30분</small><h2>유니밋 관제실 수습 3주</h2><p>신입 관제관이 되어 출동 요청에 요원을 배치하세요. 규정을 지킬지, 사람을 셀지. 결말 다섯 개와 히든 결말 하나.</p></a>
+</div>
+<footer>© 카코토피아. 진행 기록은 각자의 브라우저에만 저장돼요.</footer>
+</main>
+</body>
+</html>

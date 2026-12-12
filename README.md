@@ -1,0 +1,8 @@
+# 카코토피아 게임
+
+웹소설 『카코토피아』 세계관 게임 모음.
+
+- `hero-test/` — 너는 어느 쪽의 능력자일까? (성향 테스트)
+- `control-room/` — 유니밋 관제실 수습 3주 (판정 시뮬레이션)
+
+정적 HTML이라 GitHub Pages로 바로 배포돼요. (Settings → Pages → Branch: main / root)
