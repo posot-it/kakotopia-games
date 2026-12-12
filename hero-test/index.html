@@ -348,7 +348,7 @@ const key=(c,r)=>c==='중립'&&r==='중립'?'중립':c+r;
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const $=s=>document.querySelector(s);
 const fast=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const GAME='../control-room/',LINK='https://posot-it.github.io/kakotopia-games/hero-test/';
+const HOME='../',GAME='../control-room/',LINK='https://posot-it.github.io/kakotopia-games/hero-test/';
 let DL=null;try{if(window.claude&&claude.use)claude.use('downloads').then(d=>{DL=d}).catch(()=>{})}catch(e){}
 function wrap(ctx,txt,x,y,w,lh,max){const words=txt.split(' ');let line='',n=0;for(const wd of words){const t=line?line+' '+wd:wd;if(ctx.measureText(t).width>w&&line){ctx.fillText(line,x,y);y+=lh;line=wd;if(++n>=max-1){break}}else line=t}if(line)ctx.fillText(line,x,y);return y+lh}
 function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
@@ -468,7 +468,7 @@ function result(){
    <div class="pair"><div><small>같이 일하면 좋은 사람</small><b>${ok.c.nm} · ${ok.n}</b><p>${ok.c.role}</p></div><div><small>자주 부딪히는 사람</small><b>${ng.c.nm} · ${ng.n}</b><p>${ng.c.role}</p></div></div>
    <div class="memo pen">누군가의 메모: 너도 결국 세는 쪽이야. 무엇을 세는지가 다를 뿐.</div>
    <div class="cta"><h3>이 세계가 궁금하다면</h3><q>"네가 지키고 싶은 세상이 이런 세상이야?"</q><p>히어로가 사람을 등급으로 세는 도시, 그 질문을 받은 신입 히어로와 질문을 던진 친구의 이야기. 웹소설 『카코토피아』.</p>
-    <div class="row"><span class="btnlike">소설 읽기 · 연재처 준비 중</span><a href="${GAME}">관제실 게임 해 보기</a></div></div>
+    <div class="row"><a href="${GAME}">관제실 게임 해 보기</a><a href="${HOME}">카코토피아 게임 전체 보기</a></div></div>
    <div class="lock"><h3>심화 리포트 · 준비 중</h3><ul><li>정해진 보기 없이, 인물들과 직접 타이핑으로 대화하는 버전</li><li>${label} × ${mb} 조합만의 상세 해설 (144가지 조합)</li><li>스무 번의 선택 하나하나에 대한 해석</li><li>등장인물 9명 전원과의 궁합</li><li>${C.nm}이(가) 너에게 보내는 편지</li></ul></div>
    <div class="acts"><button class="pri" id="sh">결과 공유하기</button><button class="pri" id="img">결과 이미지 저장</button><button id="re">다시 하기</button></div><p class="toast" id="tt" role="status"></p><div id="imgbox"></div>
   </div></article>`;

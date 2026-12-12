@@ -234,7 +234,7 @@ function card(c){
  ${c.res?`<div class="res">${c.res}${c.rum?`<br><b>소문 획득: ${c.clue}</b>`:''}</div><button class="go" id="nc">${st.ph===1?'자리로 돌아가기':st.day<2?'퇴근하기':'내일, 북쪽 종점으로'}</button>`:`<div class="ch">${c.ch.map((x,i)=>`<button data-c="${i}">${x[0]}<small>${fx(x[1])}</small></button>`).join('')}</div>`}</div>`;
 }
 function next(){st.ph++;if(st.ph>3){st.ph=0;st.day++;if(st.day>2){field();return}}phase();scrollTo({top:0})}
-const LNK={cr:'../control-room/',ht:'../hero-test/'};
+const LNK={home:'../',cr:'../control-room/',ht:'../hero-test/'};
 let F,TM=null;
 const has=c=>st.clues.includes(c)||st.rum.includes(c);
 function fs(h){clearInterval(TM);$('#root').innerHTML=`<div class="fld">${h}</div>`;scrollTo({top:0})}
@@ -342,8 +342,8 @@ function endF(k){
  <p>백칠십. 백칠십일. 연결한 셋의 심장이 제 것처럼 뛰었어요.</p><p>${F.used.includes('cover')?'누가 제 앞에 섰어요. 시야가 조금 넓어졌어요.':'코피가 입술까지 흘렀어요. 닦을 손이 없었어요.'}</p><p>${F.saved>=8?'종점 뒤로 빠지는 발소리를 셌어요. 많았어요.':'트럭에 오르는 발소리를 셌어요. 세고 싶지 않았어요.'}</p><p>규정을 어긴 건 처음이에요. 그 생각은 아무도 안 했어요. 저도요. 그날 처음 했어요.</p></div>
  <div class="drw"><b>기록</b><p>명단 열두 명 중 빠져나간 사람 ${F.saved}명 · 연 서랍 ${F.open.length}개 · 단서 ${st.clues.length}/3 · 소문 ${st.rum.length}/3 · 친분 ${st.bond}</p></div>
  <div class="drw"><b>결말 수집 ${['report','gone','hidden'].filter(x=>got.includes(x)).length}/3</b><p>${[['report','보고서대로'],['gone','사직서 없이'],['hidden','지워진 이름 (히든)']].map(([x,t])=>got.includes(x)?t:'???').join(' · ')}</p></div>
- <p class="nar">이 하루 다음의 이야기는 웹소설 『카코토피아』 1부에서 이어져요.</p>
- <div class="fo row"><a class="lk" href="${LNK.cr}">관제실 수습 3주 해 보기</a><a class="lk" href="${LNK.ht}">능력자 성향 테스트</a><button id="again">처음부터 다시</button></div>`);
+ <p class="nar">같은 세계의 다른 날은 다른 게임에서 이어져요.</p>
+ <div class="fo row"><a class="lk" href="${LNK.home}">카코토피아 게임 전체 보기</a><a class="lk" href="${LNK.cr}">관제실 수습 3주 해 보기</a><a class="lk" href="${LNK.ht}">능력자 성향 테스트</a><button id="again">처음부터 다시</button></div>`);
  $('#again').onclick=intro;
 }
 function seenF(){try{return JSON.parse(localStorage.getItem('unimit-day-ends')||'[]')}catch(e){return []}}
