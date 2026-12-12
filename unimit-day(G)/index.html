@@ -32,23 +32,28 @@ tailwind.config = {
 </script>
 <style>
   :root {
-    --bg: #0b0f17;
-    --panel: #131a26;
-    --panel2: #1a2333;
-    --line: #283448;
-    --ink: #e8eef7;
-    --soft: #94a3b8;
-    --gold: #ffd84a;
-    --blue: #3b82f6;
-    --red: #ef4444;
-    --green: #10b981;
-    --note: #fff07a;
+    --bg: #cfd8e3;
+    --panel: #f1f5f9;
+    --panel2: #e2e8f0;
+    --line: #94a3b8;
+    --ink: #0f172a;
+    --soft: #475569;
+    --gold: #d97706;
+    --blue: #2563eb;
+    --red: #dc2626;
+    --green: #059669;
+    --note: #fef08a;
     --noteInk: #242112;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    background: var(--bg);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.55), transparent 60%),
+      linear-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+    background-size: 100% 100%, 28px 28px, 28px 28px;
     color: var(--ink);
     font-family: "IBM Plex Sans KR", system-ui, sans-serif;
     overflow-x: hidden;
@@ -56,8 +61,9 @@ tailwind.config = {
   .sticky-note {
     background: var(--note);
     color: var(--noteInk);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-    transform: rotate(-1deg);
+    border: 1px solid #eab308;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+    transform: rotate(-0.8deg);
   }
   .fade-in {
     animation: fadeIn 0.28s ease-out forwards;
@@ -67,28 +73,28 @@ tailwind.config = {
     to { opacity: 1; transform: translateY(0); }
   }
   @keyframes pulseRed {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
-    50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+    0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.35); }
+    50% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
   }
   .alarm-pulse {
     animation: pulseRed 1.5s infinite;
   }
-  /* UNIMIT-OS 모니터 및 엘리베이터 전환 효과 */
+  /* UNIMIT-OS 밝은 실버·슬레이트 모니터 베젤 */
   .monitor-bezel {
-    background: linear-gradient(145deg, #1e2636 0%, #0f141e 100%);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+    background: linear-gradient(145deg, #94a3b8 0%, #64748b 100%);
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.55);
   }
   .elevator-shaft {
     background-image: repeating-linear-gradient(
       to bottom,
-      rgba(148, 163, 184, 0.12) 0px,
-      rgba(148, 163, 184, 0.12) 4px,
+      rgba(51, 65, 85, 0.18) 0px,
+      rgba(51, 65, 85, 0.18) 4px,
       transparent 4px,
       transparent 14px
     );
   }
   .floor-card {
-    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
   }
   .floor-card:hover:not(:disabled) {
     transform: translateX(4px);
@@ -97,8 +103,8 @@ tailwind.config = {
 </head>
 <body class="min-h-screen flex flex-col">
 
-<!-- 상단 고정 상태 바 -->
-<header id="topBar" class="sticky top-0 z-30 bg-[#0f1624]/95 backdrop-blur-md border-b border-slate-800 hidden">
+<!-- 상단 고정 상태 바 (중명도 화이트·슬레이트) -->
+<header id="topBar" class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-300 shadow-sm hidden">
   <div class="max-w-5xl mx-auto px-4 py-3">
     <!-- 4단계 스토리 진행 로드맵 -->
     <div class="grid grid-cols-4 gap-1.5 mb-2.5 text-[11px] sm:text-xs font-bold">
@@ -111,33 +117,33 @@ tailwind.config = {
     <div class="flex flex-wrap items-center justify-between gap-3">
       <!-- 일차 및 진행률 -->
       <div class="flex items-center gap-3 flex-1 min-w-[220px]">
-        <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center font-disp text-lg text-white shrink-0">U</div>
+        <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center font-disp text-lg text-white shrink-0 shadow-sm">U</div>
         <div class="flex-1">
           <div class="flex items-center justify-between text-xs font-bold mb-1">
-            <span id="phaseLabel" class="text-amber-300">1일차 오전 · 사내망 모니터</span>
-            <span id="progressText" class="font-mono text-slate-400">10%</span>
+            <span id="phaseLabel" class="text-blue-700">1일차 오전 · 사내망 모니터</span>
+            <span id="progressText" class="font-mono text-slate-600">10%</span>
           </div>
-          <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
-            <div id="progressBar" class="h-full bg-gradient-to-r from-blue-500 via-amber-300 to-emerald-400 transition-all duration-500" style="width: 10%"></div>
+          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden border border-slate-300">
+            <div id="progressBar" class="h-full bg-gradient-to-r from-blue-600 via-sky-500 to-emerald-500 transition-all duration-500" style="width: 10%"></div>
           </div>
         </div>
       </div>
 
       <!-- 3대 핵심 지표 -->
       <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
-        <div class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 flex items-center gap-1.5" title="유니밋 본사 인사 고과 점수">
-          <span class="text-slate-400">회사 평가</span>
-          <b id="statScore" class="font-mono text-blue-400 text-base">50</b>
+        <div class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-300 flex items-center gap-1.5" title="유니밋 본사 인사 고과 점수">
+          <span class="text-slate-600 font-medium">회사 평가</span>
+          <b id="statScore" class="font-mono text-blue-700 text-base">50</b>
         </div>
-        <div class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 flex items-center gap-1.5" title="3팀 팀장 채선우 및 동료들과의 신뢰도">
-          <span class="text-slate-400">동료 유대</span>
-          <b id="statBond" class="font-mono text-emerald-400 text-base">0</b>
+        <div class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-300 flex items-center gap-1.5" title="3팀 팀장 채선우 및 동료들과의 신뢰도">
+          <span class="text-slate-600 font-medium">동료 유대</span>
+          <b id="statBond" class="font-mono text-emerald-700 text-base">0</b>
         </div>
-        <div class="px-3 py-1.5 rounded-lg bg-amber-400/15 border border-amber-400/40 flex items-center gap-1.5" title="북쪽 변두리 B-7 문서고 관련 비밀 기록">
-          <span class="text-amber-200">비밀 기록</span>
-          <b id="statClue" class="font-mono text-amber-300 text-base">0 / 5</b>
+        <div class="px-3 py-1.5 rounded-lg bg-amber-100 border border-amber-300 flex items-center gap-1.5" title="북쪽 변두리 B-7 문서고 관련 비밀 기록">
+          <span class="text-amber-900 font-medium">비밀 기록</span>
+          <b id="statClue" class="font-mono text-amber-800 text-base">0 / 5</b>
         </div>
-        <button id="btnResetTop" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold border border-slate-700">
+        <button id="btnResetTop" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold border border-slate-300 transition">
           처음으로
         </button>
       </div>
@@ -151,13 +157,13 @@ tailwind.config = {
 </main>
 
 <!-- 커스텀 알림 모달 (alert 대체) -->
-<div id="modalOverlay" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
-  <div class="bg-[#161e2e] border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl fade-in">
-    <div id="modalBadge" class="inline-block px-2.5 py-0.5 rounded text-xs font-bold bg-amber-400/20 text-amber-300 mb-2">알림</div>
-    <h3 id="modalTitle" class="text-xl font-bold text-white mb-2">제목</h3>
-    <p id="modalBody" class="text-sm text-slate-300 leading-relaxed mb-5 whitespace-pre-line">내용</p>
+<div id="modalOverlay" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
+  <div class="bg-white border border-slate-300 rounded-2xl max-w-md w-full p-6 shadow-2xl fade-in">
+    <div id="modalBadge" class="inline-block px-2.5 py-0.5 rounded text-xs font-bold bg-blue-100 text-blue-800 mb-2">알림</div>
+    <h3 id="modalTitle" class="text-xl font-bold text-slate-900 mb-2">제목</h3>
+    <p id="modalBody" class="text-sm text-slate-700 leading-relaxed mb-5 whitespace-pre-line">내용</p>
     <div id="modalActions" class="flex justify-end gap-2">
-      <button id="modalConfirm" type="button" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm">확인</button>
+      <button id="modalConfirm" type="button" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm">확인</button>
     </div>
   </div>
 </div>
@@ -196,16 +202,16 @@ tailwind.config = {
 
   // 인물 데이터 (아바타 색상, 직함, 말투)
   const CHARS = {
-    sw: { name: '채선우', role: '3팀 팀장 · 정신 연결', col: '#3b82f6', ini: '선우' },
-    gh: { name: '이가현', role: 'A급 요원 · 불', col: '#ef4444', ini: '가현' },
-    hs: { name: '강현수', role: 'B급 신입 · 재생', col: '#10b981', ini: '현수' },
-    go: { name: '최가온', role: 'C급 요원 · 물체 변형', col: '#14b8a6', ini: '가온' },
-    wm: { name: '남우명', role: 'B급 요원 · 보호막', col: '#8b5cf6', ini: '우명' },
+    sw: { name: '채선우', role: '3팀 팀장 · 정신 연결', col: '#2563eb', ini: '선우' },
+    gh: { name: '이가현', role: 'A급 요원 · 불', col: '#dc2626', ini: '가현' },
+    hs: { name: '강현수', role: 'B급 신입 · 재생', col: '#059669', ini: '현수' },
+    go: { name: '최가온', role: 'C급 요원 · 물체 변형', col: '#0d9488', ini: '가온' },
+    wm: { name: '남우명', role: 'B급 요원 · 보호막', col: '#7c3aed', ini: '우명' },
     uj: { name: '안우주', role: 'B급 요원 · 물', col: '#0284c7', ini: '우주' },
-    yy: { name: '윤영', role: '의무팀 · 치유 (14살)', col: '#ec4899', ini: '윤영' },
-    ms: { name: '김민석', role: 'A급 선배 · 염력', col: '#64748b', ini: '민석' },
-    hj: { name: '이희진', role: '관제 실장 · 전기', col: '#475569', ini: '희진' },
-    gw: { name: '한겨울', role: '빌런 조직 훔 · 얼음', col: '#38bdf8', ini: '겨울' },
+    yy: { name: '윤영', role: '의무팀 · 치유 (14살)', col: '#db2777', ini: '윤영' },
+    ms: { name: '김민석', role: 'A급 선배 · 염력', col: '#475569', ini: '민석' },
+    hj: { name: '이희진', role: '관제 실장 · 전기', col: '#334155', ini: '희진' },
+    gw: { name: '한겨울', role: '빌런 조직 훔 · 얼음', col: '#0284c7', ini: '겨울' },
     cr: { name: '크로우', role: '정체불명 폭발형 빌런', col: '#1e293b', ini: '?' }
   };
 
@@ -792,7 +798,7 @@ tailwind.config = {
       day: 1,
       step: 'intro', // 'intro' | 'work' | 'board' | 'b7' | 'ending'
       docIdx: 0,
-      workTab: 'doc', // 'doc' | 'memo'
+      workTab: 'doc', // 'doc' | 'memo' | 'codex'
       docAnswered: false,
       lastReply: [],
       visitsLeft: 2,
@@ -866,17 +872,17 @@ tailwind.config = {
     };
   }
 
-  // 말풍선 렌더링 헬퍼
+  // 말풍선 렌더링 헬퍼 (밝은 오피스 말풍선 카드)
   function renderChatLine(charKey, text) {
     const c = CHARS[charKey] || { name: charKey, role: '', col: '#475569', ini: charKey[0] };
     return `
       <div class="flex items-start gap-3">
-        <div class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-extrabold text-white shrink-0 shadow" style="background:${c.col}">
+        <div class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-extrabold text-white shrink-0 shadow-sm" style="background:${c.col}">
           ${c.ini}
         </div>
-        <div class="flex-1 bg-slate-900/90 border border-slate-800 rounded-2xl rounded-tl-sm px-3.5 py-2.5">
-          <div class="text-[11px] font-bold text-slate-400 mb-0.5">${c.name} <span class="font-normal opacity-75">· ${c.role}</span></div>
-          <p class="text-sm text-slate-100 leading-relaxed m-0">${text}</p>
+        <div class="flex-1 bg-slate-50 border border-slate-300 rounded-2xl rounded-tl-sm px-3.5 py-2.5 shadow-sm">
+          <div class="text-[11px] font-bold text-slate-600 mb-0.5">${c.name} <span class="font-normal opacity-80">· ${c.role}</span></div>
+          <p class="text-sm text-slate-900 font-medium leading-relaxed m-0">${text}</p>
         </div>
       </div>
     `;
@@ -923,16 +929,16 @@ tailwind.config = {
       const pill = document.getElementById(`roadmap${i}`);
       if (!pill) continue;
       if (i === curStepIdx) {
-        pill.className = 'px-2 py-1 rounded-lg text-center border border-amber-300 bg-amber-400/20 text-amber-300 shadow-sm';
+        pill.className = 'px-2 py-1 rounded-lg text-center border-2 border-blue-600 bg-blue-50 text-blue-800 shadow-sm';
       } else if (i < curStepIdx) {
-        pill.className = 'px-2 py-1 rounded-lg text-center border border-emerald-500/40 bg-emerald-500/15 text-emerald-300';
+        pill.className = 'px-2 py-1 rounded-lg text-center border border-emerald-400 bg-emerald-50 text-emerald-800';
       } else {
-        pill.className = 'px-2 py-1 rounded-lg text-center border border-slate-800 bg-slate-900/60 text-slate-500';
+        pill.className = 'px-2 py-1 rounded-lg text-center border border-slate-300 bg-slate-100 text-slate-500';
       }
     }
   }
 
-  // 1. 인트로 화면 렌더링
+  // 1. 인트로 화면 렌더링 (밝은 본사 출입증/오리엔테이션 카드)
   function renderIntro() {
     stopB7Timer();
     const app = document.getElementById('app');
@@ -941,20 +947,20 @@ tailwind.config = {
     const sharedEnd = st.sharedFrom && ENDINGS.find(e => e.id === st.sharedFrom.end);
 
     const friendBanner = sharedEnd ? `
-      <div class="bg-amber-400/15 border border-amber-400/50 rounded-2xl p-4 flex items-center justify-between gap-3">
+      <div class="bg-amber-100 border border-amber-400 rounded-2xl p-4 flex items-center justify-between gap-3 shadow-sm">
         <div>
-          <div class="text-xs font-bold text-amber-300">🔗 친구의 결말 초대장 도착!</div>
-          <p class="text-sm text-white font-bold mt-0.5 m-0">
-            ${st.sharedFrom.name ? `[${st.sharedFrom.name}]님은 ` : '친구는 '}<span class="text-amber-300">"${sharedEnd.title}"</span> 결말에 도달했습니다. 당신은 어떤 결말을 맞이할까요?
+          <div class="text-xs font-bold text-amber-800">🔗 친구의 결말 초대장 도착!</div>
+          <p class="text-sm text-slate-900 font-bold mt-0.5 m-0">
+            ${st.sharedFrom.name ? `[${st.sharedFrom.name}]님은 ` : '친구는 '}<span class="text-blue-700">"${sharedEnd.title}"</span> 결말에 도달했습니다. 당신은 어떤 결말을 맞이할까요?
           </p>
         </div>
       </div>
     ` : '';
 
     const alignBanner = alInfo ? `
-      <div class="bg-blue-500/15 border border-blue-400/40 rounded-2xl p-3.5 mb-5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-        <span class="text-blue-200">🔗 <b>1편 성향 테스트 연동됨:</b> ${alInfo.label}</span>
-        <span class="font-mono font-bold text-emerald-300">${alInfo.bonus}</span>
+      <div class="bg-blue-50 border border-blue-300 rounded-2xl p-3.5 mb-5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <span class="text-blue-900">🔗 <b>1편 성향 테스트 연동됨:</b> ${alInfo.label}</span>
+        <span class="font-mono font-bold text-emerald-700">${alInfo.bonus}</span>
       </div>
     ` : '';
 
@@ -962,51 +968,51 @@ tailwind.config = {
       <div class="max-w-3xl mx-auto fade-in space-y-5">
         ${friendBanner}
 
-        <div class="bg-gradient-to-br from-[#162033] via-[#101726] to-[#0b0f17] border border-slate-700/80 rounded-3xl p-6 sm:p-9 shadow-2xl">
+        <div class="bg-gradient-to-br from-white via-[#f1f5f9] to-[#e2e8f0] border border-slate-300 rounded-3xl p-6 sm:p-9 shadow-xl">
           <div class="flex flex-wrap items-center gap-2 text-xs font-bold mb-4">
-            <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">✔ 원작 몰라도 플레이 가능</span>
-            <span class="px-3 py-1 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-300">카코토피아 세계관 · 3편</span>
+            <span class="px-3 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800">✔ 원작 몰라도 플레이 가능</span>
+            <span class="px-3 py-1 rounded-full bg-blue-100 border border-blue-300 text-blue-800">카코토피아 세계관 · 3편</span>
           </div>
 
-          <h1 class="font-disp text-4xl sm:text-6xl text-white tracking-tight mb-3">유니밋의 하루</h1>
-          <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-5">
+          <h1 class="font-disp text-4xl sm:text-6xl text-slate-950 tracking-tight mb-3">유니밋의 하루</h1>
+          <p class="text-base sm:text-lg text-slate-700 leading-relaxed mb-5 font-medium">
             모니터 속 사내망 전자결재와 본사 층별 일상을 오가는 사흘.<br class="hidden sm:inline">
             그리고 북쪽 변두리 폐문서고(B-7)에서의 긴박한 3분.
           </p>
 
           <!-- 원작 미독자용 10초 핵심 세계관 요약 3줄 -->
-          <div class="bg-slate-950/80 border-l-4 border-amber-300 rounded-r-2xl p-4 mb-5 space-y-1.5 text-xs sm:text-sm">
-            <p class="text-slate-200 m-0">🏢 <b>납세 등급(A·B·C) 순으로 시민을 구하는 히어로 기관 [유니밋].</b> 당신은 3팀의 신입 행정 요원입니다.</p>
-            <p class="text-slate-300 m-0">📒 3팀장 <b>채선우</b>는 회사가 보고서에서 지운 사람들의 숫자를 노란 수첩에 몰래 적고 있습니다.</p>
-            <p class="text-slate-200 m-0">🔒 3일차 밤, 두 사람은 16년 전 비밀이 잠든 <b>북쪽 변두리 B-7 문서고</b>로 출장을 떠납니다.</p>
+          <div class="bg-slate-200/80 border-l-4 border-blue-600 rounded-r-2xl p-4 mb-5 space-y-1.5 text-xs sm:text-sm">
+            <p class="text-slate-900 m-0">🏢 <b>납세 등급(A·B·C) 순으로 시민을 구하는 히어로 기관 [유니밋].</b> 당신은 3팀의 신입 행정 요원입니다.</p>
+            <p class="text-slate-800 m-0">📒 3팀장 <b>채선우</b>는 회사가 보고서에서 지운 사람들의 숫자를 노란 수첩에 몰래 적고 있습니다.</p>
+            <p class="text-slate-900 m-0">🔒 3일차 밤, 두 사람은 16년 전 비밀이 잠든 <b>북쪽 변두리 B-7 문서고</b>로 출장을 떠납니다.</p>
           </div>
 
           ${alignBanner}
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 text-xs">
-            <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800">
-              <div class="font-bold text-blue-400 mb-1">1. 사내망 모니터</div>
-              <p class="text-slate-400 m-0">전자결재와 사내 메일을 처리하며 평가와 신뢰 사이의 균형을 잡습니다.</p>
+            <div class="p-3.5 rounded-2xl bg-white border border-slate-300 shadow-sm">
+              <div class="font-bold text-blue-700 mb-1">1. 사내망 모니터</div>
+              <p class="text-slate-600 m-0">전자결재와 사내 메일을 처리하며 평가와 신뢰 사이의 균형을 잡습니다.</p>
             </div>
-            <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800">
-              <div class="font-bold text-emerald-400 mb-1">2. 본사 단면 구조도</div>
-              <p class="text-slate-400 m-0">엘리베이터로 각 층을 오가며 동료들과 대화하고 B-7 단서를 수집합니다.</p>
+            <div class="p-3.5 rounded-2xl bg-white border border-slate-300 shadow-sm">
+              <div class="font-bold text-emerald-700 mb-1">2. 본사 단면 구조도</div>
+              <p class="text-slate-600 m-0">엘리베이터로 각 층을 오가며 동료들과 대화하고 B-7 단서를 수집합니다.</p>
             </div>
-            <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800">
-              <div class="font-bold text-amber-300 mb-1">3. B-7 문서고 180초</div>
-              <p class="text-slate-400 m-0">제한 시간 안에 기밀 서류를 확보하고 3가지 결말에 도달합니다.</p>
+            <div class="p-3.5 rounded-2xl bg-white border border-slate-300 shadow-sm">
+              <div class="font-bold text-amber-700 mb-1">3. B-7 문서고 180초</div>
+              <p class="text-slate-600 m-0">제한 시간 안에 기밀 서류를 확보하고 3가지 결말에 도달합니다.</p>
             </div>
           </div>
 
-          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="bg-[#e2e8f0] border border-slate-300 rounded-2xl p-4 sm:p-5 space-y-4">
             <div>
-              <label for="agentNameInput" class="block text-xs font-bold text-slate-300 mb-1.5">3팀 행정 지원 요원 이름</label>
+              <label for="agentNameInput" class="block text-xs font-extrabold text-slate-800 mb-1.5">3팀 행정 지원 요원 이름</label>
               <input id="agentNameInput" type="text" maxlength="10" value="${st.name}" placeholder="예: 서윤 (비워두면 '신입')"
-                class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white font-bold focus:outline-none focus:border-blue-500">
+                class="w-full px-4 py-3 rounded-xl bg-white border-2 border-slate-300 text-slate-950 font-bold focus:outline-none focus:border-blue-600">
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button id="btnStartShort" type="button" class="p-4 rounded-2xl bg-blue-600 hover:bg-blue-500 text-left text-white shadow-lg transition border-2 border-blue-400/50">
+              <button id="btnStartShort" type="button" class="p-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-left text-white shadow-md transition border-2 border-blue-500">
                 <div class="flex items-center justify-between mb-1">
                   <span class="font-extrabold text-sm sm:text-base">⚡ 5분 핵심 압축 체험</span>
                   <span class="text-xs font-mono bg-blue-800 px-2 py-0.5 rounded">3일차 직행</span>
@@ -1014,23 +1020,23 @@ tailwind.config = {
                 <p class="text-xs text-blue-100 m-0">핵심 결재와 본사 탐색, B-7 180초 작전을 빠르게 경험</p>
               </button>
 
-              <button id="btnStartFull" type="button" class="p-4 rounded-2xl bg-slate-800 hover:bg-slate-700 text-left text-white transition border border-slate-600">
+              <button id="btnStartFull" type="button" class="p-4 rounded-2xl bg-white hover:bg-slate-50 text-left text-slate-900 transition border-2 border-slate-300 shadow-sm">
                 <div class="flex items-center justify-between mb-1">
-                  <span class="font-extrabold text-sm sm:text-base text-amber-300">🏢 15분 정규 출근</span>
-                  <span class="text-xs font-mono bg-slate-900 text-slate-300 px-2 py-0.5 rounded">1~3일차 풀버전</span>
+                  <span class="font-extrabold text-sm sm:text-base text-blue-800">🏢 15분 정규 출근</span>
+                  <span class="text-xs font-mono bg-slate-200 text-slate-800 px-2 py-0.5 rounded">1~3일차 풀버전</span>
                 </div>
-                <p class="text-xs text-slate-300 m-0">사흘간의 모든 결재·메일과 3팀 일상 서사를 온전히 플레이</p>
+                <p class="text-xs text-slate-600 m-0">사흘간의 모든 결재·메일과 3팀 일상 서사를 온전히 플레이</p>
               </button>
             </div>
           </div>
         </div>
 
-        <div class="bg-[#131a26] border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
-          <span>해금된 결말 도감: <b class="text-amber-300 font-mono">${unlocked.length} / 3종</b></span>
+        <div class="bg-white/90 border border-slate-300 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 shadow-sm">
+          <span>해금된 결말 도감: <b class="text-amber-700 font-mono">${unlocked.length} / 3종</b></span>
           <div class="flex items-center gap-3">
-            <a href="${TEST_URL}" class="text-emerald-400 hover:underline font-bold">1편: 9대 성향 테스트</a>
-            <a href="${PREV_URL}" class="text-blue-400 hover:underline font-bold">2편: 관제실 수습 3주</a>
-            <a href="${HOME_URL}" class="text-slate-300 hover:underline">전체 목록</a>
+            <a href="${TEST_URL}" class="text-emerald-700 hover:underline font-bold">1편: 9대 성향 테스트</a>
+            <a href="${PREV_URL}" class="text-blue-700 hover:underline font-bold">2편: 관제실 수습 3주</a>
+            <a href="${HOME_URL}" class="text-slate-700 hover:underline font-bold">전체 목록</a>
           </div>
         </div>
       </div>
@@ -1069,7 +1075,7 @@ tailwind.config = {
     document.getElementById('btnStartShort').onclick = () => startGame(true);
   }
 
-  // 2. Phase A: UNIMIT-OS 사내망 모니터 업무 렌더링
+  // 2. Phase A: UNIMIT-OS 밝은 주간 그룹웨어 모니터 업무 렌더링
   function renderWork() {
     stopB7Timer();
     const dayData = WORK_DAYS[st.day];
@@ -1081,54 +1087,54 @@ tailwind.config = {
       <div class="fade-in">
         <div class="mb-4 flex flex-wrap items-end justify-between gap-2">
           <div>
-            <div class="text-xs font-bold text-blue-400 mb-1">PHASE A · UNIMIT-OS 사내망 단말기 (${st.docIdx + 1} / ${dayData.docs.length}건)</div>
-            <h2 class="text-2xl sm:text-3xl font-bold text-white">${dayData.title}</h2>
-            <p class="text-sm text-slate-400 mt-1">${dayData.sub}</p>
+            <div class="text-xs font-extrabold text-blue-700 mb-1">PHASE A · UNIMIT-OS 사내망 단말기 (${st.docIdx + 1} / ${dayData.docs.length}건)</div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-950">${dayData.title}</h2>
+            <p class="text-sm text-slate-700 mt-1">${dayData.sub}</p>
           </div>
         </div>
 
-        <!-- 실제 컴퓨터 모니터 베젤 프레임 -->
-        <div class="monitor-bezel border-2 border-slate-700 rounded-3xl p-2.5 sm:p-4">
-          <div class="bg-[#0b101b] border border-slate-700/90 rounded-2xl overflow-hidden shadow-inner flex flex-col">
+        <!-- 실버 알루미늄 모니터 베젤 프레임 -->
+        <div class="monitor-bezel border-2 border-slate-500 rounded-3xl p-2.5 sm:p-4">
+          <div class="bg-[#e2e8f0] border border-slate-400 rounded-2xl overflow-hidden shadow-inner flex flex-col">
 
-            <!-- 상단 OS 상태바 -->
-            <div class="bg-[#161f30] px-4 py-2 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <!-- 상단 OS 상태바 (밝은 슬레이트 헤더) -->
+            <div class="bg-slate-700 px-4 py-2 border-b border-slate-600 flex flex-wrap items-center justify-between gap-2 text-xs">
               <div class="flex items-center gap-2.5">
-                <span class="px-2 py-0.5 rounded bg-blue-600 text-white font-mono font-bold">UNIMIT-OS v4.2</span>
-                <span class="text-slate-300 font-bold hidden sm:inline">3팀 행정지원 단말기</span>
-                <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono">보안등급: LEVEL-2</span>
+                <span class="px-2 py-0.5 rounded bg-blue-500 text-white font-mono font-bold">UNIMIT-OS v4.2</span>
+                <span class="text-slate-100 font-bold hidden sm:inline">3팀 행정지원 단말기</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 font-mono">보안등급: LEVEL-2</span>
               </div>
-              <div class="flex items-center gap-3 font-mono text-slate-300">
-                <span class="text-amber-300">● 사내망 연결됨</span>
+              <div class="flex items-center gap-3 font-mono text-slate-200">
+                <span class="text-emerald-300">● 사내망 연결됨</span>
                 <span>2026.10.${11 + st.day} ${timeStr}</span>
               </div>
             </div>
 
             <!-- 그룹웨어 창 내부 -->
             <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[430px]">
-              <!-- 좌측 OS 그룹웨어 사이드 메뉴 -->
-              <aside class="lg:col-span-3 bg-[#101725] border-b lg:border-b-0 lg:border-r border-slate-800 p-3 flex lg:flex-col justify-between gap-2">
+              <!-- 좌측 OS 그룹웨어 사이드 메뉴 (밝은 쿨그레이) -->
+              <aside class="lg:col-span-3 bg-[#dde5ef] border-b lg:border-b-0 lg:border-r border-slate-300 p-3 flex lg:flex-col justify-between gap-2">
                 <div class="flex lg:flex-col gap-1.5 w-full">
                   <div class="text-[11px] font-bold text-slate-500 px-2.5 py-1 hidden lg:block">U-NET 그룹웨어 메뉴</div>
-                  <button type="button" data-wtab="doc" class="wtab-btn flex-1 lg:flex-none flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-bold transition ${st.workTab === 'doc' ? 'bg-blue-600 text-white shadow' : 'text-slate-300 hover:bg-slate-800/80'}">
+                  <button type="button" data-wtab="doc" class="wtab-btn flex-1 lg:flex-none flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-bold transition ${st.workTab === 'doc' ? 'bg-blue-600 text-white shadow' : 'text-slate-700 hover:bg-slate-300/70'}">
                     <span>${doc.channel === 'mail' ? '✉️ 사내 메일함' : '📑 전자결재함'}</span>
-                    <span class="px-1.5 py-0.5 rounded-full text-[10px] font-mono ${st.workTab === 'doc' ? 'bg-blue-800 text-blue-100' : 'bg-red-500/20 text-red-300'}">${dayData.docs.length - st.docIdx}</span>
+                    <span class="px-1.5 py-0.5 rounded-full text-[10px] font-mono ${st.workTab === 'doc' ? 'bg-blue-800 text-blue-100' : 'bg-red-100 text-red-700'}">${dayData.docs.length - st.docIdx}</span>
                   </button>
-                  <button type="button" data-wtab="memo" class="wtab-btn flex-1 lg:flex-none flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-bold transition ${st.workTab === 'memo' ? 'bg-amber-400 text-slate-950 shadow' : 'text-slate-300 hover:bg-slate-800/80'}">
+                  <button type="button" data-wtab="memo" class="wtab-btn flex-1 lg:flex-none flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-bold transition ${st.workTab === 'memo' ? 'bg-amber-400 text-slate-950 shadow' : 'text-slate-700 hover:bg-slate-300/70'}">
                     <span>📌 현장 메모장</span>
-                    <span class="px-1.5 py-0.5 rounded-full text-[10px] font-mono ${st.workTab === 'memo' ? 'bg-amber-600 text-white' : 'bg-slate-800 text-amber-300'}">${st.clues.length}/5</span>
+                    <span class="px-1.5 py-0.5 rounded-full text-[10px] font-mono ${st.workTab === 'memo' ? 'bg-amber-600 text-white' : 'bg-slate-300 text-amber-900'}">${st.clues.length}/5</span>
                   </button>
-                  <button type="button" data-wtab="codex" class="wtab-btn flex-1 lg:flex-none flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-bold transition ${st.workTab === 'codex' ? 'bg-emerald-500 text-slate-950 shadow' : 'text-slate-300 hover:bg-slate-800/80'}">
+                  <button type="button" data-wtab="codex" class="wtab-btn flex-1 lg:flex-none flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-bold transition ${st.workTab === 'codex' ? 'bg-emerald-600 text-white shadow' : 'text-slate-700 hover:bg-slate-300/70'}">
                     <span>👥 3팀 관계도</span>
-                    <span class="px-1.5 py-0.5 rounded-full text-[10px] font-mono ${st.workTab === 'codex' ? 'bg-emerald-700 text-white' : 'bg-slate-800 text-emerald-300'}">${CHAR_CODEX.filter(c => c.isUnlocked(st)).length}/${CHAR_CODEX.length}</span>
+                    <span class="px-1.5 py-0.5 rounded-full text-[10px] font-mono ${st.workTab === 'codex' ? 'bg-emerald-800 text-white' : 'bg-slate-300 text-emerald-800'}">${CHAR_CODEX.filter(c => c.isUnlocked(st)).length}/${CHAR_CODEX.length}</span>
                   </button>
                 </div>
 
                 <!-- 안건 대기열 요약 -->
-                <div class="hidden lg:block bg-slate-950/70 border border-slate-800/90 rounded-xl p-3 text-xs space-y-2">
-                  <div class="font-bold text-slate-400">오늘의 처리 대기열</div>
+                <div class="hidden lg:block bg-white/85 border border-slate-300 rounded-xl p-3 text-xs space-y-2">
+                  <div class="font-bold text-slate-600">오늘의 처리 대기열</div>
                   ${dayData.docs.map((item, i) => `
-                    <div class="flex items-center gap-2 ${i === st.docIdx ? 'text-amber-300 font-bold' : i < st.docIdx ? 'text-slate-500 line-through' : 'text-slate-400'}">
+                    <div class="flex items-center gap-2 ${i === st.docIdx ? 'text-blue-700 font-extrabold' : i < st.docIdx ? 'text-slate-400 line-through' : 'text-slate-600'}">
                       <span>${i < st.docIdx ? '✔' : i === st.docIdx ? '▶' : '•'}</span>
                       <span class="truncate">${item.title}</span>
                     </div>
@@ -1136,16 +1142,16 @@ tailwind.config = {
                 </div>
               </aside>
 
-              <!-- 우측 고대비 문서/메일/메모 뷰어 -->
-              <div class="lg:col-span-9 p-4 sm:p-6 bg-[#131b2b]">
+              <!-- 우측 밝은 문서/메일/메모 뷰어 -->
+              <div class="lg:col-span-9 p-4 sm:p-6 bg-[#eef3f8]">
                 ${st.workTab === 'memo' ? `
                   <div class="space-y-4 fade-in">
-                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <div class="flex items-center justify-between border-b border-slate-300 pb-3">
                       <div>
-                        <h3 class="text-lg font-bold text-amber-300">📌 3팀 현장 메모장 & 확보한 비밀 기록</h3>
-                        <p class="text-xs text-slate-400">업무 처리와 본사 탐색 중 확보한 B-7 문서고 관련 핵심 단서입니다.</p>
+                        <h3 class="text-lg font-extrabold text-amber-800">📌 3팀 현장 메모장 & 확보한 비밀 기록</h3>
+                        <p class="text-xs text-slate-600">업무 처리와 본사 탐색 중 확보한 B-7 문서고 관련 핵심 단서입니다.</p>
                       </div>
-                      <button type="button" data-wtab="doc" class="wtab-btn px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold">
+                      <button type="button" data-wtab="doc" class="wtab-btn px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">
                         문서 뷰어로 복귀 →
                       </button>
                     </div>
@@ -1153,12 +1159,12 @@ tailwind.config = {
                       ${CLUES.map(c => {
                         const has = st.clues.includes(c.id);
                         return `
-                          <div class="p-3.5 rounded-xl border ${has ? 'bg-amber-400/10 border-amber-400/40' : 'bg-slate-950/60 border-slate-800 opacity-60'}">
-                            <div class="text-xs font-bold ${has ? 'text-amber-300' : 'text-slate-500'} mb-1">
+                          <div class="p-3.5 rounded-xl border ${has ? 'bg-amber-50 border-amber-400 shadow-sm' : 'bg-slate-200/70 border-slate-300 opacity-70'}">
+                            <div class="text-xs font-bold ${has ? 'text-amber-800' : 'text-slate-500'} mb-1">
                               ${has ? '🔓 확보 완료' : '🔒 미확보 단서'}
                             </div>
-                            <div class="text-sm font-bold text-white mb-1">${has ? c.title : '???'}</div>
-                            <p class="text-xs text-slate-300 leading-relaxed m-0">${has ? c.desc : '사내망 결재나 본사 층별 탐색을 통해 단서를 수집하세요.'}</p>
+                            <div class="text-sm font-bold text-slate-900 mb-1">${has ? c.title : '???'}</div>
+                            <p class="text-xs text-slate-700 leading-relaxed m-0">${has ? c.desc : '사내망 결재나 본사 층별 탐색을 통해 단서를 수집하세요.'}</p>
                           </div>
                         `;
                       }).join('')}
@@ -1166,12 +1172,12 @@ tailwind.config = {
                   </div>
                 ` : st.workTab === 'codex' ? `
                   <div class="space-y-4 fade-in">
-                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <div class="flex items-center justify-between border-b border-slate-300 pb-3">
                       <div>
-                        <h3 class="text-lg font-bold text-emerald-400">👥 3팀 인물 수첩 & 숨겨진 관계성</h3>
-                        <p class="text-xs text-slate-400">본사 각 층을 방문하거나 비밀 기록을 확보하면 인물의 숨겨진 이야기가 열립니다.</p>
+                        <h3 class="text-lg font-extrabold text-emerald-800">👥 3팀 인물 수첩 & 숨겨진 관계성</h3>
+                        <p class="text-xs text-slate-600">본사 각 층을 방문하거나 비밀 기록을 확보하면 인물의 숨겨진 이야기가 열립니다.</p>
                       </div>
-                      <button type="button" data-wtab="doc" class="wtab-btn px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold">
+                      <button type="button" data-wtab="doc" class="wtab-btn px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">
                         문서 뷰어로 복귀 →
                       </button>
                     </div>
@@ -1179,14 +1185,14 @@ tailwind.config = {
                       ${CHAR_CODEX.map(ch => {
                         const open = ch.isUnlocked(st);
                         return `
-                          <div class="p-4 rounded-xl border ${open ? 'bg-slate-900/90 border-emerald-500/40' : 'bg-slate-950/60 border-slate-800 opacity-65'}">
+                          <div class="p-4 rounded-xl border ${open ? 'bg-white border-emerald-400 shadow-sm' : 'bg-slate-200/70 border-slate-300 opacity-75'}">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                              <div class="font-bold text-white text-sm sm:text-base">${open ? ch.name : '🔒 미확인 요원 기록'} <span class="text-xs font-normal text-emerald-300 ml-1">${open ? ch.tag : ''}</span></div>
-                              <span class="text-[11px] font-mono px-2 py-0.5 rounded ${open ? 'bg-emerald-500/15 text-emerald-300' : 'bg-slate-900 text-slate-500'}">${open ? '열람 가능' : ch.unlockBy}</span>
+                              <div class="font-bold text-slate-900 text-sm sm:text-base">${open ? ch.name : '🔒 미확인 요원 기록'} <span class="text-xs font-bold text-emerald-700 ml-1">${open ? ch.tag : ''}</span></div>
+                              <span class="text-[11px] font-mono px-2 py-0.5 rounded ${open ? 'bg-emerald-100 text-emerald-800 font-bold' : 'bg-slate-300 text-slate-600'}">${open ? '열람 가능' : ch.unlockBy}</span>
                             </div>
                             ${open ? `
-                              <div class="text-xs font-bold text-amber-300 mb-1.5">관계성: ${ch.rel}</div>
-                              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed m-0">${ch.secret}</p>
+                              <div class="text-xs font-bold text-blue-700 mb-1.5">관계성: ${ch.rel}</div>
+                              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed m-0">${ch.secret}</p>
                             ` : `<p class="text-xs text-slate-500 m-0">조건을 달성하면 인물의 숨겨진 설정과 관계성이 공개됩니다.</p>`}
                           </div>
                         `;
@@ -1195,22 +1201,22 @@ tailwind.config = {
                   </div>
                 ` : `
                   <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 fade-in">
-                    <!-- 고대비 문서 본문 -->
+                    <!-- 화이트 문서 본문 -->
                     <div class="xl:col-span-7 space-y-4">
-                      <div class="bg-[#f8fafc] text-slate-900 rounded-2xl p-5 shadow-lg border border-slate-300">
+                      <div class="bg-white text-slate-900 rounded-2xl p-5 shadow-sm border border-slate-300">
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-200">
                           <div>
                             <span class="text-[11px] font-mono font-bold text-blue-700 block">${doc.type} · ${doc.code}</span>
                             <h3 class="text-lg sm:text-xl font-extrabold text-slate-950 mt-0.5 leading-snug">${doc.title}</h3>
                           </div>
-                          <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${doc.urgency === '최우선' ? 'bg-red-600 text-white' : 'bg-amber-400 text-slate-950'}">
+                          <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${doc.urgency === '최우선' ? 'bg-red-600 text-white' : 'bg-amber-300 text-slate-950'}">
                             ${doc.urgency}
                           </span>
                         </div>
                         <div class="text-xs text-slate-600 mb-3">
                           발신/기안: <b class="text-slate-900">${doc.sender}</b>
                         </div>
-                        <div class="bg-slate-100 border border-slate-200 rounded-xl p-4 text-sm sm:text-[15px] text-slate-900 font-medium leading-relaxed">
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm sm:text-[15px] text-slate-900 font-medium leading-relaxed">
                           ${doc.body}
                         </div>
                       </div>
@@ -1223,32 +1229,32 @@ tailwind.config = {
                     </div>
 
                     <!-- 우측 결재 처리 및 동료 반응 -->
-                    <div class="xl:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between">
+                    <div class="xl:col-span-5 bg-white border border-slate-300 rounded-2xl p-4 flex flex-col justify-between shadow-sm">
                       <div>
-                        <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">결재 및 회신 처리</div>
+                        <div class="text-xs font-extrabold text-slate-600 uppercase tracking-wider mb-3">결재 및 회신 처리</div>
                         ${!st.docAnswered ? `
                           <div class="space-y-2.5">
                             ${doc.options.map((opt, idx) => `
-                              <button type="button" data-opt="${idx}" class="doc-opt w-full text-left p-3.5 rounded-xl bg-[#192336] hover:bg-[#22304a] border border-slate-700 hover:border-amber-300 transition">
-                                <div class="text-sm font-bold text-white leading-snug mb-1.5">${opt.label}</div>
-                                <span class="inline-block text-[11px] font-mono px-2 py-0.5 rounded bg-slate-950 text-amber-300">${opt.tag}</span>
+                              <button type="button" data-opt="${idx}" class="doc-opt w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-300 hover:border-blue-500 transition shadow-sm">
+                                <div class="text-sm font-bold text-slate-900 leading-snug mb-1.5">${opt.label}</div>
+                                <span class="inline-block text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-slate-200 text-blue-800">${opt.tag}</span>
                               </button>
                             `).join('')}
                           </div>
                         ` : `
-                          <div class="space-y-2">
-                            <div class="text-xs font-bold text-emerald-400 mb-2">✔ 사내망 처리가 완료되었습니다</div>
+                          <div class="space-y-2.5">
+                            <div class="text-xs font-extrabold text-emerald-700 mb-2">✔ 사내망 처리가 완료되었습니다</div>
                             ${st.lastReply.map(r => renderChatLine(r[0], r[1])).join('')}
                           </div>
                         `}
                       </div>
 
                       ${st.docAnswered ? `
-                        <button id="btnNextDoc" type="button" class="mt-5 w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg">
+                        <button id="btnNextDoc" type="button" class="mt-5 w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow">
                           ${st.docIdx < dayData.docs.length - 1 ? '다음 결재/메일 열기 →' : '오전 업무 마감 · 본사 구조도로 →'}
                         </button>
                       ` : `
-                        <button id="btnShareWorkDilemma" type="button" class="mt-4 w-full py-2.5 px-3 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300 hover:text-amber-300 transition">
+                        <button id="btnShareWorkDilemma" type="button" class="mt-4 w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-bold text-slate-700 hover:text-blue-700 transition">
                           💬 이 결재 딜레마 SNS에 물어보기 (질문 복사)
                         </button>
                       `}
@@ -1259,10 +1265,10 @@ tailwind.config = {
             </div>
 
             <!-- 하단 OS 작업표시줄 -->
-            <div class="bg-[#0d1320] px-4 py-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+            <div class="bg-slate-700 px-4 py-2 border-t border-slate-600 flex items-center justify-between text-[11px] text-slate-200">
               <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-200 font-bold">⊞ 시작</span>
-                <span class="px-2.5 py-0.5 rounded bg-blue-950/80 border border-blue-800/60 text-blue-200 font-medium">U-NET 그룹웨어</span>
+                <span class="px-2 py-0.5 rounded bg-slate-800 text-white font-bold">⊞ 시작</span>
+                <span class="px-2.5 py-0.5 rounded bg-blue-600/80 border border-blue-400/50 text-white font-medium">U-NET 그룹웨어</span>
               </div>
               <div class="font-mono">요원: ${st.name || '신입'} · CPU 14%</div>
             </div>
@@ -1337,7 +1343,7 @@ tailwind.config = {
     }
   }
 
-  // 3. Phase B: 유니밋 본사 층별 단면 구조도(Interactive Floor Map) 렌더링
+  // 3. Phase B: 유니밋 본사 층별 단면 구조도(중명도 블루·그레이) 렌더링
   function renderBoard() {
     stopB7Timer();
     const app = document.getElementById('app');
@@ -1350,34 +1356,34 @@ tailwind.config = {
       <div class="fade-in">
         <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
           <div>
-            <div class="text-xs font-bold text-emerald-400 mb-1">PHASE B · 유니밋 본사 층별 단면 구조도</div>
-            <h2 class="text-2xl sm:text-3xl font-bold text-white">${st.day}일차 오후 · 본사 일상 탐색</h2>
-            <p class="text-sm text-slate-400 mt-1">본사 단면도에서 층을 클릭하면 엘리베이터가 이동하며 상주 인물과 대화할 수 있습니다.</p>
+            <div class="text-xs font-extrabold text-emerald-700 mb-1">PHASE B · 유니밋 본사 층별 단면 구조도</div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-950">${st.day}일차 오후 · 본사 일상 탐색</h2>
+            <p class="text-sm text-slate-700 mt-1">본사 단면도에서 층을 클릭하면 엘리베이터가 이동하며 상주 인물과 대화할 수 있습니다.</p>
           </div>
           <div class="flex items-center gap-2">
-            <div class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm">
-              현재 위치: <b class="font-mono text-blue-400">${st.currentFloor}</b>
+            <div class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm shadow-sm">
+              현재 위치: <b class="font-mono text-blue-700">${st.currentFloor}</b>
             </div>
-            <div class="px-3.5 py-2 rounded-xl bg-amber-400/15 border border-amber-400/40 text-xs sm:text-sm">
-              행동력(AP): <b class="font-mono text-amber-300 text-base">${st.visitsLeft} / 2</b>
+            <div class="px-3.5 py-2 rounded-xl bg-amber-100 border border-amber-300 text-xs sm:text-sm shadow-sm">
+              행동력(AP): <b class="font-mono text-amber-900 text-base">${st.visitsLeft} / 2</b>
             </div>
           </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- 좌측 유니밋 본사 단면 구조도 일러스트 -->
+          <!-- 좌측 유니밋 본사 단면 구조도 일러스트 (중명도 슬레이트 건물) -->
           <div class="lg:col-span-6">
-            <div class="bg-[#111827] border-2 border-slate-700 rounded-3xl p-4 sm:p-5 shadow-2xl">
+            <div class="bg-[#dde5ef] border-2 border-slate-400 rounded-3xl p-4 sm:p-5 shadow-lg">
               <!-- 건물 지붕/헤더 장식 -->
-              <div class="flex items-center justify-between px-3 py-2 mb-3 rounded-xl bg-slate-900 border border-slate-800 text-xs">
+              <div class="flex items-center justify-between px-3 py-2 mb-3 rounded-xl bg-slate-700 border border-slate-600 text-xs">
                 <span class="font-disp text-amber-300 tracking-wide text-sm">UNIMIT HQ · 본사 단면도</span>
-                <span class="font-mono text-slate-400">ELEVATOR-A 가동중</span>
+                <span class="font-mono text-slate-200">ELEVATOR-A 가동중</span>
               </div>
 
               <div class="flex gap-3 items-stretch">
                 <!-- 엘리베이터 샤프트 & 실시간 위치 마커 -->
-                <div class="w-12 sm:w-14 elevator-shaft bg-slate-950/90 border border-slate-800 rounded-2xl relative shrink-0 py-2">
-                  <div class="absolute left-1.5 right-1.5 h-[15%] rounded-xl bg-blue-600 border-2 border-amber-300 shadow-[0_0_15px_rgba(59,130,246,0.6)] flex flex-col items-center justify-center transition-all duration-500 ease-out"
+                <div class="w-12 sm:w-14 elevator-shaft bg-slate-300/90 border border-slate-400 rounded-2xl relative shrink-0 py-2">
+                  <div class="absolute left-1.5 right-1.5 h-[15%] rounded-xl bg-blue-600 border-2 border-amber-300 shadow-md flex flex-col items-center justify-center transition-all duration-500 ease-out"
                        style="top: ${elevatorTopPct}%;">
                     <span class="text-[10px] font-mono font-extrabold text-white leading-none">${st.currentFloor}</span>
                     <span class="text-[9px] text-amber-200 leading-none mt-0.5">현위치</span>
@@ -1393,28 +1399,28 @@ tailwind.config = {
                     return `
                       <button type="button" data-loc="${loc.id}" ${visited && !isCur ? 'disabled' : ''}
                         class="loc-btn floor-card w-full text-left p-3 sm:p-3.5 rounded-2xl border-2 relative overflow-hidden ${
-                          isCur ? 'border-amber-300 bg-amber-400/15 shadow-lg' :
-                          visited ? 'border-slate-800 bg-slate-900/40 opacity-50 cursor-not-allowed' :
-                          'border-slate-700/90 bg-[#172033] hover:border-blue-400'
+                          isCur ? 'border-blue-600 bg-blue-50 shadow-md' :
+                          visited ? 'border-slate-300 bg-slate-200/70 opacity-60 cursor-not-allowed' :
+                          'border-slate-300 bg-white hover:border-blue-500 shadow-sm'
                         }">
                         <div class="flex items-center justify-between gap-2 mb-1">
                           <div class="flex items-center gap-2">
-                            <span class="px-2 py-0.5 rounded bg-slate-950 font-mono text-xs font-extrabold ${isHere ? 'text-amber-300 border border-amber-400/50' : 'text-blue-400'}">
+                            <span class="px-2 py-0.5 rounded bg-slate-800 font-mono text-xs font-extrabold ${isHere ? 'text-amber-300' : 'text-sky-300'}">
                               ${loc.floorCode}
                             </span>
-                            <span class="text-sm sm:text-base font-bold text-white">${loc.zoneIcon} ${loc.title}</span>
+                            <span class="text-sm sm:text-base font-bold text-slate-900">${loc.zoneIcon} ${loc.title}</span>
                           </div>
-                          ${visited ? '<span class="text-[11px] font-bold text-slate-400">탐색 완료</span>' :
-                            isCur ? '<span class="text-[11px] font-bold text-amber-300">● 대화중</span>' :
-                            '<span class="text-[11px] font-bold text-emerald-400">이동 가능</span>'}
+                          ${visited ? '<span class="text-[11px] font-bold text-slate-500">탐색 완료</span>' :
+                            isCur ? '<span class="text-[11px] font-bold text-blue-700">● 대화중</span>' :
+                            '<span class="text-[11px] font-bold text-emerald-700">이동 가능</span>'}
                         </div>
 
                         <div class="flex flex-wrap items-center justify-between gap-2 mt-2">
-                          <span class="text-[11px] text-slate-400">${loc.zoneTag}</span>
+                          <span class="text-[11px] text-slate-600 font-medium">${loc.zoneTag}</span>
                           <div class="flex flex-wrap items-center gap-1">
                             ${loc.badges.map(bk => {
                               const ch = CHARS[bk];
-                              return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold text-white shadow-sm" style="background:${ch.col}cc">
+                              return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold text-white shadow-sm" style="background:${ch.col}">
                                 ${ch.name}
                               </span>`;
                             }).join('')}
@@ -1427,13 +1433,13 @@ tailwind.config = {
               </div>
 
               <!-- 건물 지하 기초 장식 -->
-              <div class="mt-3 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-500 font-mono px-2">
+              <div class="mt-3 pt-2 border-t border-slate-400/60 flex items-center justify-between text-[11px] text-slate-600 font-mono px-2">
                 <span>B1-B3 특수장비 격납고 (출입통제)</span>
                 <span>잔여 행동력: ${st.visitsLeft}회</span>
               </div>
 
               ${st.visitsLeft === 0 && !st.activeLoc ? `
-                <button id="btnEndBoard" type="button" class="w-full py-4 mt-4 rounded-2xl bg-amber-300 hover:bg-amber-200 text-slate-950 font-extrabold text-sm shadow-lg">
+                <button id="btnEndBoard" type="button" class="w-full py-4 mt-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm shadow-lg">
                   ${st.day < 3 ? `${st.day + 1}일차 출근으로 넘어가기 →` : '북쪽 변두리 B-7 문서고로 출발 →'}
                 </button>
               ` : ''}
@@ -1443,39 +1449,39 @@ tailwind.config = {
           <!-- 우측 현장 대화 스테이지 -->
           <div class="lg:col-span-6">
             ${!activeData ? `
-              <div class="h-full min-h-[340px] bg-[#131a26] border border-dashed border-slate-700 rounded-3xl p-6 flex flex-col items-center justify-center text-center">
+              <div class="h-full min-h-[340px] bg-white/85 border-2 border-dashed border-slate-400 rounded-3xl p-6 flex flex-col items-center justify-center text-center shadow-sm">
                 <div class="text-5xl mb-3">🛗</div>
-                <h3 class="text-lg font-bold text-white mb-1.5">본사 단면도에서 층을 선택하세요</h3>
-                <p class="text-sm text-slate-400 max-w-sm leading-relaxed">
+                <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">본사 단면도에서 층을 선택하세요</h3>
+                <p class="text-sm text-slate-600 max-w-sm leading-relaxed">
                   왼쪽 건물 단면도에서 원하는 층을 누르면 엘리베이터가 이동하며 해당 구역에 머물고 있는 동료들과 대화를 나눌 수 있습니다.
-                  ${st.visitsLeft === 0 ? '<br><b class="text-amber-300 mt-3 block">오늘의 행동력을 모두 사용했습니다. 왼쪽 하단 버튼을 눌러 다음 일정으로 넘어가세요.</b>' : ''}
+                  ${st.visitsLeft === 0 ? '<br><b class="text-blue-700 mt-3 block">오늘의 행동력을 모두 사용했습니다. 왼쪽 하단 버튼을 눌러 다음 일정으로 넘어가세요.</b>' : ''}
                 </p>
               </div>
             ` : `
-              <div class="bg-[#131a26] border border-slate-700 rounded-3xl p-5 sm:p-6 shadow-xl fade-in">
-                <div class="flex items-center justify-between text-xs font-mono text-amber-300 mb-1">
+              <div class="bg-white border border-slate-300 rounded-3xl p-5 sm:p-6 shadow-lg fade-in">
+                <div class="flex items-center justify-between text-xs font-mono font-bold text-blue-700 mb-1">
                   <span>${activeData.floor}</span>
                   <span>${activeData.zoneTag}</span>
                 </div>
-                <h3 class="text-xl font-bold text-white mb-1">${activeData.zoneIcon} ${activeData.title}</h3>
-                <p class="text-xs text-slate-400 pb-4 mb-4 border-b border-slate-800 leading-relaxed">${activeData.desc}</p>
+                <h3 class="text-xl font-extrabold text-slate-950 mb-1">${activeData.zoneIcon} ${activeData.title}</h3>
+                <p class="text-xs text-slate-600 pb-4 mb-4 border-b border-slate-200 leading-relaxed">${activeData.desc}</p>
 
                 <div class="space-y-3 mb-5">
                   ${scene.talk.map(t => renderChatLine(t[0], t[1])).join('')}
                 </div>
 
                 ${!st.locAnswered ? `
-                  <div class="space-y-2 pt-3 border-t border-slate-800">
+                  <div class="space-y-2 pt-3 border-t border-slate-200">
                     ${scene.choices.map((ch, idx) => `
-                      <button type="button" data-lch="${idx}" class="loc-ch w-full text-left p-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-amber-300 text-sm font-bold text-white transition">
+                      <button type="button" data-lch="${idx}" class="loc-ch w-full text-left p-3.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-300 hover:border-blue-500 text-sm font-bold text-slate-900 transition">
                         ${ch.label}
                       </button>
                     `).join('')}
                   </div>
                 ` : `
-                  <div class="pt-3 border-t border-slate-800 space-y-3">
+                  <div class="pt-3 border-t border-slate-200 space-y-3">
                     ${renderChatLine(st.locResult[0], st.locResult[1])}
-                    <button id="btnLeaveLoc" type="button" class="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm">
+                    <button id="btnLeaveLoc" type="button" class="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow">
                       ${st.visitsLeft > 0 ? '복도로 돌아가기 (다른 층으로 이동)' : (st.day < 3 ? `${st.day + 1}일차 출근으로 넘어가기 →` : '북쪽 변두리 B-7 문서고로 출발 →')}
                     </button>
                   </div>
@@ -1556,7 +1562,7 @@ tailwind.config = {
     render();
   }
 
-  // 4. Phase C: 북쪽 변두리 폐문서고(B-7) 180초 카운트다운 미션
+  // 4. Phase C: 북쪽 변두리 폐문서고(B-7) 180초 카운트다운 미션 (중명도 스틸·화이트 카드 조합)
   function renderB7() {
     const app = document.getElementById('app');
     const task = B7_TASKS[st.b7Idx];
@@ -1566,29 +1572,29 @@ tailwind.config = {
 
     app.innerHTML = `
       <div class="fade-in">
-        <!-- 긴급 카운트다운 상단 배너 -->
-        <div class="bg-gradient-to-r from-red-950/90 via-[#181f2e] to-slate-900 border-2 ${isDanger ? 'border-red-500 alarm-pulse' : 'border-amber-400/60'} rounded-2xl p-4 sm:p-5 mb-6 shadow-2xl">
+        <!-- 긴급 카운트다운 상단 배너 (중명도 슬레이트·레드 포인트) -->
+        <div class="bg-gradient-to-r from-slate-800 via-slate-700 to-slate-800 border-2 ${isDanger ? 'border-red-500 alarm-pulse' : 'border-amber-400'} rounded-2xl p-4 sm:p-5 mb-6 shadow-lg">
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div class="inline-flex items-center gap-2 text-xs font-bold text-red-400 mb-1">
+              <div class="inline-flex items-center gap-2 text-xs font-bold text-amber-300 mb-1">
                 <span>🚨 PHASE C · 북쪽 변두리 폐문서고 (B-7)</span>
               </div>
               <h2 class="text-xl sm:text-2xl font-bold text-white">본부 추적 발동 전 남은 시간</h2>
-              <p class="text-xs text-slate-300 mt-0.5">채선우 팀장과 함께 제한 시간 안에 기밀 서류를 확보하고 탈출하세요.</p>
+              <p class="text-xs text-slate-200 mt-0.5">채선우 팀장과 함께 제한 시간 안에 기밀 서류를 확보하고 탈출하세요.</p>
             </div>
 
             <div class="flex items-center gap-3">
-              <div class="px-4 py-2 rounded-xl bg-black/60 border border-slate-700 text-center">
-                <div class="text-[10px] text-slate-400 font-bold">TIME LEFT</div>
+              <div class="px-4 py-2 rounded-xl bg-slate-900/80 border border-slate-500 text-center">
+                <div class="text-[10px] text-slate-300 font-bold">TIME LEFT</div>
                 <div id="b7Clock" class="font-mono text-3xl sm:text-4xl font-extrabold ${isDanger ? 'text-red-400' : 'text-amber-300'}">
                   ${mins}:${secs}
                 </div>
               </div>
               <div class="flex flex-col gap-1.5">
-                <button id="btnPauseB7" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white border border-slate-600">
+                <button id="btnPauseB7" type="button" class="px-3 py-1.5 rounded-lg bg-slate-600 hover:bg-slate-500 text-xs font-bold text-white border border-slate-400">
                   ${st.b7Paused ? '▶ 재개' : '⏸ 일시정지'}
                 </button>
-                <button id="btnSpeedB7" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono font-bold text-amber-300 border border-slate-600">
+                <button id="btnSpeedB7" type="button" class="px-3 py-1.5 rounded-lg bg-slate-600 hover:bg-slate-500 text-xs font-mono font-bold text-amber-300 border border-slate-400">
                   ${st.b7Speed === 1 ? '1x 속도' : '2x 배속'}
                 </button>
               </div>
@@ -1600,21 +1606,21 @@ tailwind.config = {
           <!-- 현재 현장 작전 카드 -->
           <div class="lg:col-span-7">
             ${task ? `
-              <div class="bg-[#131a26] border border-slate-700 rounded-2xl p-5 sm:p-6 shadow-xl">
-                <div class="flex items-center justify-between text-xs font-bold text-amber-300 mb-2">
+              <div class="bg-white border border-slate-300 rounded-2xl p-5 sm:p-6 shadow-md">
+                <div class="flex items-center justify-between text-xs font-extrabold text-blue-700 mb-2">
                   <span>작전 구간 ${st.b7Idx + 1} / ${B7_TASKS.length}</span>
                   <span>수집 단서 ${st.clues.length} / 5개</span>
                 </div>
-                <h3 class="text-xl font-bold text-white mb-2">${task.title}</h3>
-                <p class="text-sm text-slate-300 leading-relaxed mb-5 bg-slate-950/60 p-4 rounded-xl border border-slate-800">
+                <h3 class="text-xl font-extrabold text-slate-950 mb-2">${task.title}</h3>
+                <p class="text-sm text-slate-800 leading-relaxed mb-5 bg-slate-100 p-4 rounded-xl border border-slate-300 font-medium">
                   ${task.desc}
                 </p>
 
                 <div class="space-y-3">
                   ${task.options.map((opt, idx) => `
-                    <button type="button" data-b7opt="${idx}" class="b7-opt w-full text-left p-4 rounded-xl bg-[#1a2436] hover:bg-[#233149] border border-slate-700 hover:border-amber-300 transition">
-                      <div class="text-sm sm:text-base font-bold text-white mb-1">${opt.label}</div>
-                      <div class="text-xs font-mono text-amber-300">소모 시간: -${opt.cost}초</div>
+                    <button type="button" data-b7opt="${idx}" class="b7-opt w-full text-left p-4 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-300 hover:border-blue-500 transition shadow-sm">
+                      <div class="text-sm sm:text-base font-bold text-slate-900 mb-1">${opt.label}</div>
+                      <div class="text-xs font-mono font-bold text-amber-700">소모 시간: -${opt.cost}초</div>
                     </button>
                   `).join('')}
                 </div>
@@ -1624,21 +1630,21 @@ tailwind.config = {
 
           <!-- 우측 현장 무전 로그 & 단서 인벤토리 -->
           <div class="lg:col-span-5 space-y-4">
-            <div class="bg-[#131a26] border border-slate-800 rounded-2xl p-4">
-              <div class="text-xs font-bold text-slate-400 mb-2">📻 현장 기록 로그</div>
-              <div class="space-y-2 max-h-52 overflow-y-auto text-xs text-slate-300">
+            <div class="bg-white border border-slate-300 rounded-2xl p-4 shadow-sm">
+              <div class="text-xs font-extrabold text-slate-700 mb-2">📻 현장 기록 로그</div>
+              <div class="space-y-2 max-h-52 overflow-y-auto text-xs text-slate-800">
                 ${st.b7Logs.length === 0 ? '<p class="text-slate-500 italic">채선우: "서쪽 서랍부터 확인하죠. 제가 망을 보겠습니다."</p>' :
-                  st.b7Logs.map(l => `<div class="p-2.5 rounded-lg bg-slate-900 border-l-2 border-amber-300">${l}</div>`).join('')}
+                  st.b7Logs.map(l => `<div class="p-2.5 rounded-lg bg-slate-100 border-l-4 border-blue-600 font-medium">${l}</div>`).join('')}
               </div>
             </div>
 
-            <div class="bg-[#131a26] border border-slate-800 rounded-2xl p-4">
-              <div class="text-xs font-bold text-amber-300 mb-2">🗂 확보한 B-7 기밀 단서 (${st.clues.length}/5)</div>
+            <div class="bg-white border border-slate-300 rounded-2xl p-4 shadow-sm">
+              <div class="text-xs font-extrabold text-amber-800 mb-2">🗂 확보한 B-7 기밀 단서 (${st.clues.length}/5)</div>
               <div class="space-y-1.5">
                 ${CLUES.map(c => {
                   const has = st.clues.includes(c.id);
                   return `
-                    <div class="p-2 rounded-lg text-xs border ${has ? 'bg-amber-400/10 border-amber-400/40 text-amber-100' : 'bg-slate-950/50 border-slate-800 text-slate-600'}">
+                    <div class="p-2 rounded-lg text-xs border ${has ? 'bg-amber-50 border-amber-400 text-amber-950' : 'bg-slate-100 border-slate-200 text-slate-400'}">
                       <b>${has ? '✔ ' + c.title : '🔒 미확인 기밀 단서'}</b>
                     </div>
                   `;
@@ -1726,7 +1732,7 @@ tailwind.config = {
     render();
   }
 
-  // 5. 결말 3종 & 수집 도감 렌더링
+  // 5. 결말 3종 & 수집 도감 렌더링 (밝은 주간 인사기록 스타일)
   function renderEnding() {
     stopB7Timer();
     const end = ENDINGS.find(e => e.id === st.endingId) || ENDINGS[0];
@@ -1737,10 +1743,10 @@ tailwind.config = {
       const fe = ENDINGS.find(e => e.id === st.sharedFrom.end);
       if (!fe) return '';
       return `
-        <div class="bg-blue-950/90 border border-blue-500/50 rounded-2xl p-4 mb-5">
-          <div class="text-xs font-bold text-blue-300 mb-1">💞 친구와의 결말 비교</div>
-          <p class="text-sm font-bold text-white m-0">
-            ${st.sharedFrom.name || '친구'}(<span class="text-amber-300">${fe.title}</span>) vs ${st.name || '나'}(<span class="text-emerald-300">${end.title}</span>)
+        <div class="bg-blue-50 border border-blue-300 rounded-2xl p-4 mb-5 shadow-sm">
+          <div class="text-xs font-bold text-blue-700 mb-1">💞 친구와의 결말 비교</div>
+          <p class="text-sm font-bold text-slate-900 m-0">
+            ${st.sharedFrom.name || '친구'}(<span class="text-amber-700">${fe.title}</span>) vs ${st.name || '나'}(<span class="text-emerald-700">${end.title}</span>)
           </p>
         </div>
       `;
@@ -1750,14 +1756,14 @@ tailwind.config = {
       <div class="max-w-3xl mx-auto fade-in space-y-6">
         ${sharedCompareHtml}
 
-        <div class="bg-gradient-to-br from-[#182236] to-[#0d121c] border border-slate-700 rounded-3xl p-6 sm:p-8 shadow-2xl">
-          <div class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold mb-3">
+        <div class="bg-gradient-to-br from-white to-[#e8eef5] border border-slate-300 rounded-3xl p-6 sm:p-8 shadow-xl">
+          <div class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-extrabold mb-3">
             ${end.badge}
           </div>
-          <h2 class="font-disp text-3xl sm:text-5xl text-white mb-2">${end.title}</h2>
-          <p class="text-base sm:text-lg text-amber-200/90 font-medium mb-5">${end.sub}</p>
+          <h2 class="font-disp text-3xl sm:text-5xl text-slate-950 mb-2">${end.title}</h2>
+          <p class="text-base sm:text-lg text-blue-800 font-bold mb-5">${end.sub}</p>
 
-          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-5 text-sm sm:text-base text-slate-200 leading-relaxed mb-5">
+          <div class="bg-white border border-slate-300 rounded-2xl p-5 text-sm sm:text-base text-slate-800 leading-relaxed mb-5 shadow-sm">
             ${end.desc}
           </div>
 
@@ -1766,9 +1772,9 @@ tailwind.config = {
           </div>
 
           ${st.clues.length >= 5 ? `
-            <div class="bg-amber-400/10 border border-amber-400/50 rounded-2xl p-4 sm:p-5 mb-6">
-              <div class="text-xs font-bold text-amber-300 mb-1">🔓 비밀 기록 5/5 완전 해독 · B-7 서쪽 캐비닛 최하단 메모</div>
-              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed m-0">
+            <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 sm:p-5 mb-6">
+              <div class="text-xs font-extrabold text-amber-800 mb-1">🔓 비밀 기록 5/5 완전 해독 · B-7 서쪽 캐비닛 최하단 메모</div>
+              <p class="text-xs sm:text-sm text-slate-800 leading-relaxed m-0">
                 모든 단서를 맞춘 당신만이 서랍 맨 아래 이중 바닥의 낡은 명부를 발견했습니다. 16년 전 불탄 보육원의 생존 아동 명단 끝줄, 까맣게 지워진 잉크 아래로 [한겨울]과 [크로우]의 초기 등록 번호가 나란히 적혀 있었습니다.
               </p>
             </div>
@@ -1776,29 +1782,29 @@ tailwind.config = {
 
           <!-- 최종 스탯 요약 -->
           <div class="grid grid-cols-3 gap-3 text-center mb-6">
-            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
-              <div class="text-xs text-slate-400">최종 인사점수</div>
-              <div class="font-mono text-2xl font-bold text-blue-400 mt-0.5">${st.score}점</div>
+            <div class="bg-white border border-slate-300 rounded-xl p-3 shadow-sm">
+              <div class="text-xs font-bold text-slate-500">최종 인사점수</div>
+              <div class="font-mono text-2xl font-extrabold text-blue-700 mt-0.5">${st.score}점</div>
             </div>
-            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
-              <div class="text-xs text-slate-400">3팀 동료 유대</div>
-              <div class="font-mono text-2xl font-bold text-emerald-400 mt-0.5">${st.bond}</div>
+            <div class="bg-white border border-slate-300 rounded-xl p-3 shadow-sm">
+              <div class="text-xs font-bold text-slate-500">3팀 동료 유대</div>
+              <div class="font-mono text-2xl font-extrabold text-emerald-700 mt-0.5">${st.bond}</div>
             </div>
-            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
-              <div class="text-xs text-slate-400">B-7 단서 수집</div>
-              <div class="font-mono text-2xl font-bold text-amber-300 mt-0.5">${st.clues.length} / 5</div>
+            <div class="bg-white border border-slate-300 rounded-xl p-3 shadow-sm">
+              <div class="text-xs font-bold text-slate-500">B-7 단서 수집</div>
+              <div class="font-mono text-2xl font-extrabold text-amber-700 mt-0.5">${st.clues.length} / 5</div>
             </div>
           </div>
 
           <!-- 액션 버튼 -->
           <div class="flex flex-wrap gap-3">
-            <button id="btnSaveCard" type="button" class="flex-1 min-w-[180px] py-3.5 px-4 rounded-xl bg-amber-300 hover:bg-amber-200 text-slate-950 font-extrabold text-sm">
+            <button id="btnSaveCard" type="button" class="flex-1 min-w-[180px] py-3.5 px-4 rounded-xl bg-amber-300 hover:bg-amber-400 text-slate-950 font-extrabold text-sm border border-amber-400 shadow-sm">
               📸 결과 카드 이미지 저장
             </button>
-            <button id="btnCopyShare" type="button" class="flex-1 min-w-[180px] py-3.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm">
+            <button id="btnCopyShare" type="button" class="flex-1 min-w-[180px] py-3.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm">
               🔗 결과 문구 복사
             </button>
-            <button id="btnRestart" type="button" class="py-3.5 px-5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm border border-slate-700">
+            <button id="btnRestart" type="button" class="py-3.5 px-5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 font-bold text-sm border border-slate-300">
               🔄 다시 플레이
             </button>
           </div>
@@ -1806,43 +1812,43 @@ tailwind.config = {
         </div>
 
         <!-- 원작 세계관 연결 섹션 -->
-        <div class="bg-gradient-to-r from-[#111827] to-[#172033] border border-amber-400/40 rounded-2xl p-5 sm:p-6 shadow-xl">
-          <div class="text-xs font-bold text-amber-300 mb-1">📖 이 결말 다음, 원작 소설 『카코토피아』에서는</div>
-          <h3 class="text-lg font-bold text-white mb-2">세금 등급으로 사람을 세는 도시의 진짜 이야기</h3>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">${end.novelHook}</p>
+        <div class="bg-white border border-blue-300 rounded-2xl p-5 sm:p-6 shadow-md">
+          <div class="text-xs font-extrabold text-blue-700 mb-1">📖 이 결말 다음, 원작 소설 『카코토피아』에서는</div>
+          <h3 class="text-lg font-extrabold text-slate-950 mb-2">세금 등급으로 사람을 세는 도시의 진짜 이야기</h3>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-4">${end.novelHook}</p>
           <div class="flex flex-wrap gap-2.5 text-xs">
-            <a href="${TEST_URL}" class="px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-bold">
+            <a href="${TEST_URL}" class="px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold">
               1편: 나의 9대 능력자 성향 테스트 →
             </a>
-            <a href="${PREV_URL}" class="px-4 py-2.5 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 border border-blue-400/40 text-blue-200 font-bold">
+            <a href="${PREV_URL}" class="px-4 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-300 text-blue-800 font-bold">
               2편: 유니밋 관제실 수습 3주 →
             </a>
           </div>
         </div>
 
         <!-- 결말 수집 도감 (3종) -->
-        <div class="bg-[#131a26] border border-slate-800 rounded-2xl p-5 sm:p-6">
+        <div class="bg-white border border-slate-300 rounded-2xl p-5 sm:p-6 shadow-sm">
           <div class="flex items-center justify-between mb-4">
-            <h3 class="text-lg font-bold text-white">📚 유니밋의 하루 결말 도감</h3>
-            <span class="font-mono text-sm font-bold text-amber-300">${unlocked.length} / 3 수집</span>
+            <h3 class="text-lg font-extrabold text-slate-950">📚 유니밋의 하루 결말 도감</h3>
+            <span class="font-mono text-sm font-extrabold text-blue-700">${unlocked.length} / 3 수집</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             ${ENDINGS.map(item => {
               const isGot = unlocked.includes(item.id);
               return `
-                <div class="p-4 rounded-xl border ${isGot ? 'bg-blue-500/10 border-blue-500/50' : 'bg-slate-950/60 border-slate-800 opacity-60'}">
-                  <div class="text-xs font-bold ${isGot ? 'text-amber-300' : 'text-slate-500'} mb-1">
+                <div class="p-4 rounded-xl border ${isGot ? 'bg-blue-50 border-blue-300' : 'bg-slate-100 border-slate-200 opacity-70'}">
+                  <div class="text-xs font-bold ${isGot ? 'text-blue-700' : 'text-slate-500'} mb-1">
                     ${isGot ? '✔ 해금 완료' : '🔒 미해금 결말'}
                   </div>
-                  <div class="font-bold text-white text-base mb-1">${isGot ? item.title : '???'}</div>
-                  <p class="text-xs text-slate-400 m-0">${isGot ? item.sub : '다른 선택과 단서 조합으로 열립니다.'}</p>
+                  <div class="font-bold text-slate-900 text-base mb-1">${isGot ? item.title : '???'}</div>
+                  <p class="text-xs text-slate-600 m-0">${isGot ? item.sub : '다른 선택과 단서 조합으로 열립니다.'}</p>
                 </div>
               `;
             }).join('')}
           </div>
-          <div class="mt-5 pt-4 border-t border-slate-800 flex flex-wrap gap-3 justify-between text-xs">
-            <a href="${PREV_URL}" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold">← 2편: 유니밋 관제실 수습 3주</a>
-            <a href="${HOME_URL}" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold">카코토피아 게임 전체 목록 →</a>
+          <div class="mt-5 pt-4 border-t border-slate-200 flex flex-wrap gap-3 justify-between text-xs">
+            <a href="${PREV_URL}" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold border border-slate-300">← 2편: 유니밋 관제실 수습 3주</a>
+            <a href="${HOME_URL}" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-blue-700 font-bold border border-slate-300">카코토피아 게임 전체 목록 →</a>
           </div>
         </div>
       </div>
@@ -1886,7 +1892,7 @@ tailwind.config = {
     document.getElementById('btnSaveCard').onclick = () => generateResultImage(end);
   }
 
-  // Canvas 결과 이미지 생성
+  // Canvas 결과 이미지 생성 (밝은 중명도 쿨그레이 & 화이트 인사카드)
   async function generateResultImage(end) {
     try {
       await Promise.all([
@@ -1901,48 +1907,51 @@ tailwind.config = {
     cv.width = W; cv.height = H;
     const c = cv.getContext('2d');
 
-    c.fillStyle = '#0b0f17';
+    c.fillStyle = '#dce4ee';
     c.fillRect(0, 0, W, H);
 
-    // 격자 배경
-    c.strokeStyle = '#1e293b';
+    // 밝은 블루그레이 격자 배경
+    c.strokeStyle = 'rgba(15, 23, 42, 0.06)';
     c.lineWidth = 2;
     for (let i = 0; i < 15; i++) {
       c.beginPath(); c.moveTo(0, i * 100); c.lineTo(W, i * 100); c.stroke();
       c.beginPath(); c.moveTo(i * 90, 0); c.lineTo(i * 90, H); c.stroke();
     }
 
-    c.fillStyle = '#ffd84a';
+    c.fillStyle = '#1d4ed8';
     c.font = 'bold 30px "IBM Plex Sans KR", sans-serif';
     c.fillText('카코토피아 · 유니밋의 하루', 80, 105);
 
-    c.fillStyle = '#94a3b8';
+    c.fillStyle = '#475569';
     c.font = '28px "IBM Plex Sans KR", sans-serif';
     c.fillText(`3팀 행정 지원 요원: ${st.name || '신입'} · ${end.badge}`, 80, 155);
 
-    c.fillStyle = '#ffffff';
+    c.fillStyle = '#0f172a';
     c.font = '86px "Black Han Sans", sans-serif';
     c.fillText(end.title, 80, 270);
 
-    c.fillStyle = '#cbd5e1';
+    c.fillStyle = '#334155';
     c.font = '32px "IBM Plex Sans KR", sans-serif';
     c.fillText(end.sub, 80, 330);
 
     // 스탯 박스 3개
     const stats = [
-      ['최종 인사점수', st.score + '점', '#60a5fa'],
-      ['3팀 동료 유대', String(st.bond), '#34d399'],
-      ['B-7 단서 수집', `${st.clues.length} / 5`, '#ffd84a']
+      ['최종 인사점수', st.score + '점', '#1d4ed8'],
+      ['3팀 동료 유대', String(st.bond), '#047857'],
+      ['B-7 단서 수집', `${st.clues.length} / 5`, '#b45309']
     ];
     stats.forEach(([lb, vl, col], idx) => {
       const bx = 80 + idx * 312;
-      c.fillStyle = 'rgba(255,255,255,0.06)';
+      c.fillStyle = '#ffffff';
+      c.strokeStyle = '#94a3b8';
+      c.lineWidth = 2;
       c.beginPath();
       c.roundRect(bx, 390, 292, 160, 20);
       c.fill();
+      c.stroke();
 
-      c.fillStyle = '#94a3b8';
-      c.font = '24px "IBM Plex Sans KR", sans-serif';
+      c.fillStyle = '#475569';
+      c.font = 'bold 24px "IBM Plex Sans KR", sans-serif';
       c.fillText(lb, bx + 26, 440);
 
       c.fillStyle = col;
@@ -1951,23 +1960,26 @@ tailwind.config = {
     });
 
     // 포스트잇 인용구 박스
-    c.fillStyle = '#fff07a';
+    c.fillStyle = '#fef08a';
+    c.strokeStyle = '#eab308';
+    c.lineWidth = 2;
     c.beginPath();
     c.roundRect(80, 610, 920, 200, 16);
     c.fill();
+    c.stroke();
 
     c.fillStyle = '#242112';
     c.font = '46px "Nanum Pen Script", cursive';
     c.fillText(end.quote, 115, 725);
 
-    c.fillStyle = '#64748b';
+    c.fillStyle = '#475569';
     c.font = '26px "IBM Plex Sans KR", sans-serif';
     c.fillText('유니밋의 하루 · 웹소설 『카코토피아』 세계관 게임', 80, H - 60);
 
     const url = cv.toDataURL('image/png');
     document.getElementById('imgPreviewBox').innerHTML = `
-      <img src="${url}" alt="결과 카드 이미지" class="w-full rounded-2xl border border-slate-700 shadow-lg mt-2">
-      <p class="text-xs text-slate-400 text-center mt-2">자동 다운로드가 시작되었습니다. 모바일에서는 이미지를 길게 눌러 저장할 수 있습니다.</p>
+      <img src="${url}" alt="결과 카드 이미지" class="w-full rounded-2xl border border-slate-300 shadow-lg mt-2">
+      <p class="text-xs text-slate-600 text-center mt-2">자동 다운로드가 시작되었습니다. 모바일에서는 이미지를 길게 눌러 저장할 수 있습니다.</p>
     `;
     const a = document.createElement('a');
     a.download = `유니밋의-하루-${end.title}.png`;
