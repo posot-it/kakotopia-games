@@ -30,7 +30,8 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3p
 @media(max-width:600px){.hud .tl span{font-size:11px;padding:2px 7px;white-space:nowrap}.hud .tl{flex-wrap:wrap}}
 .st{display:flex;gap:6px;flex-wrap:wrap}.st i{font-style:normal;font-size:12px;background:var(--win);border:1px solid var(--line);border-radius:12px;padding:2px 10px}.st b{margin-left:3px}
 /* 모니터 */
-.mon{background:#1b1e24;border-radius:18px;padding:14px 14px 0;box-shadow:0 18px 40px rgba(0,0,0,.35);animation:on .5s ease-out}
+.mon{background:#1b1e24;border-radius:18px;padding:14px 14px 0;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.mon.boot{animation:on .5s ease-out}
 @keyframes on{from{transform:scaleY(.02);filter:brightness(3)}}
 .scr{border-radius:6px;overflow:hidden;background:linear-gradient(160deg,#20418f,#0f2254 60%,#0b1838);position:relative;min-height:560px;display:flex;flex-direction:column}
 .scr::before{content:"UNIMIT";position:absolute;right:24px;bottom:56px;font:700 64px/1 "IBM Plex Sans KR";color:rgba(255,255,255,.06)}
@@ -72,7 +73,8 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3p
 .task button.up{border:0;border-radius:6px;background:var(--gold);color:#141414;font-weight:700;font-size:13px;min-height:32px;padding:2px 12px}
 .task button.up:disabled{background:#3a4152;color:#8a93a6;cursor:default}
 /* 본사 층 안내도 */
-.floor{background:var(--board);border-radius:18px;padding:14px;box-shadow:0 14px 40px rgba(0,0,0,.25);animation:in .45s ease-out}
+.floor{background:var(--board);border-radius:18px;padding:14px;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.floor.boot{animation:in .45s ease-out}
 @keyframes in{from{opacity:0;transform:translateY(10px)}}
 .floor h2{margin:0 0 2px;font-size:22px}.floor .sub{margin:0 0 10px;color:var(--soft);font-size:14px}
 .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
@@ -84,7 +86,8 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3p
 .ppl{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
 .ppl span{font-size:12px;background:rgba(255,255,255,.2);border-radius:10px;padding:1px 8px;white-space:nowrap}
 .rum{position:absolute;top:-8px;right:-6px;background:var(--gold);color:#1d2230;font-weight:700;font-size:12px;border-radius:12px;padding:1px 9px;transform:rotate(6deg)}
-.card{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;animation:flip .45s ease-out;transform-origin:top}
+.card{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;transform-origin:top}
+.card.flip{animation:flip .45s ease-out}
 @keyframes flip{from{transform:rotateX(70deg);opacity:0}}
 .card.rumor{border:2px solid var(--gold)}
 .card .k{font-size:12px;font-weight:700;color:var(--soft);margin:0}
@@ -166,19 +169,19 @@ function phase(){
   st.items=its.map((x,i)=>({id:i,tab:x[0],from:x[1],ti:x[2],bd:x[3],acts:x[4],done:null,story:st.ph===0&&i===0}));
   const b=BOARD.slice();st.items.push({id:9,tab:'게시판',from:'사내 게시판',ti:take(b),bd:'',acts:null,done:-1});
   if(st.ph===2){const ln=LOGN.slice();st.logs=[take(ln),take(ln)].map(t=>({t,sus:0,m:0}));st.logs.splice(1,0,{t:DAY[st.day].sus[0],sus:1,c:DAY[st.day].sus[1],m:0})}else st.logs=[];
-  tab=st.items[0].tab;cur=st.items[0];pc();
+  tab=st.items[0].tab;cur=st.items[0];pc(1);
  }else{
   shown=null;deal={};const r=RUMOR[st.day];
   const busy=new Set();if(r.ph===st.ph){deal[r.loc]={...r,rum:1};r.p.forEach(x=>busy.add(x))}
   for(const k of Object.keys(LOC).sort(()=>Math.random()-.5)){if(deal[k]||(LOC[k].only&&!LOC[k].only.includes(st.ph)))continue;const free=CARDS[k].filter(c=>!c[1].some(x=>busy.has(x)));const fresh2=free.filter(c=>!st.used.includes(c[0]));const pool=fresh2.length?fresh2:free;if(!pool.length)continue;const c=pool[Math.floor(Math.random()*pool.length)];c[1].forEach(x=>busy.add(x));deal[k]={ti:c[0],p:c[1],who:c[2],tx:c[3],ch:c[4]}}
-  floor();
+  floor(1);
  }
 }
-function pc(){
+function pc(boot){
  const left=st.items.filter(i=>i.acts&&i.done===null).length+(st.logs.length&&!st.logs.some(l=>l.m)?1:0);
  const cnt=t=>t==='로그'?st.logs.filter(l=>!l.m).length:st.items.filter(i=>i.tab===t&&i.done===null).length;
  const tabs=['메일','결재','게시판'].concat(st.logs.length?['로그']:[]);
- $('#root').innerHTML=hud()+`<div class="mon"><div class="scr"><div class="wnd"><div class="wt"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><b>UNIMIT 사내망 v3.2 — ${esc(st.n)} (3팀 내부 요원)</b></div>
+ $('#root').innerHTML=hud()+`<div class="mon${boot?' boot':''}"><div class="scr"><div class="wnd"><div class="wt"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><b>UNIMIT 사내망 v3.2 — ${esc(st.n)} (3팀 내부 요원)</b></div>
  <div class="app"><nav class="tabs">${tabs.map(t=>`<button class="tab ${t===tab?'on':''}" data-t="${t}">${t==='로그'?'출입·무전 로그':t}${cnt(t)&&t!=='게시판'?`<em>${cnt(t)}</em>`:''}</button>`).join('')}</nav>
  <div class="list">${tab==='로그'?`<div class="view log"><p style="margin:0 0 6px;font-size:13px;color:var(--soft)">이상한 기록을 하나 이상 표시하세요. 맞으면 단서가 돼요.</p>${st.logs.map((l,i)=>`<div><span class="mono">${l.t.slice(0,5)}</span><span>${fill(l.t.slice(6))}</span>${l.m?(l.sus?'<span class="hit">단서</span>':'<span class="okk">이상 없음</span>'):`<button data-l="${i}">표시</button>`}</div>`).join('')}</div>`:st.items.filter(i=>i.tab===tab).map(i=>`<button class="it ${cur===i?'on':''} ${i.done===null?'new':''} ${i.done!==null&&i.done!==-1?'done':''}" data-i="${i.id}"><small>${esc(i.from)}${i.story?' <span class="flag">· 중요</span>':''}</small><b>${fill(i.ti)}</b></button>`).join('')}</div>
  <section class="view">${tab==='로그'?`<h2>찾은 단서</h2><ul>${st.clues.map(c=>`<li>${c}</li>`).join('')||'<li style="color:var(--soft)">없음</li>'}</ul>`:cur&&cur.tab===tab?view(cur):''}</section></div></div>
@@ -194,9 +197,9 @@ function view(i){
  return `<h2>${fill(i.ti)}</h2><div class="meta">${i.tab==='게시판'?'사내 게시판':`보낸 사람: ${esc(i.from)}`}</div><div class="body">${fill(i.bd)}</div>${i.bd.includes('자동 반려')?'<div class="stamp">자동 반려</div>':''}
  ${i.acts?(done?`<div class="res">${i.acts[i.done][2]||'처리 완료.'}</div>`:`<div class="acts">${i.acts.map((a,k)=>`<button class="${k?'':'pri'}" data-a="${k}">${a[0]}</button>`).join('')}</div>`):''}`;
 }
-function floor(){
+function floor(boot){
  const p=PH[st.ph];
- $('#root').innerHTML=hud()+`<div class="floor"><h2 class="disp">${p[0]} · ${p[1]}</h2><p class="sub">본사 층별 안내. 지금 누가 어디 있는지 보고 한 곳을 고르세요.${RUMOR[st.day].ph===st.ph?' 노란 <b>소문</b>이 붙은 곳은 오늘 이 시간에만 들을 수 있어요.':''}</p>
+ $('#root').innerHTML=hud()+`<div class="floor${boot?' boot':''}"><h2 class="disp">${p[0]} · ${p[1]}</h2><p class="sub">본사 층별 안내. 지금 누가 어디 있는지 보고 한 곳을 고르세요.${RUMOR[st.day].ph===st.ph?' 노란 <b>소문</b>이 붙은 곳은 오늘 이 시간에만 들을 수 있어요.':''}</p>
  <div class="tiles">${Object.entries(LOC).map(([k,L])=>{const d=deal[k];return `<button class="tile" data-k="${k}" style="background:${L.c}" ${!d||shown?'disabled':''}>${d&&d.rum?'<span class="rum">소문</span>':''}<span class="fl">${L.f}</span><b>${L.n}</b>${d?`<span class="ppl">${d.p.map(x=>`<span>${x}</span>`).join('')}</span>`:`<span class="ppl"><span>${L.only&&!L.only.includes(st.ph)?'닫힘':'아무도 없음'}</span></span>`}</button>`}).join('')}</div>
  ${shown?card(shown):''}</div>`;
  document.querySelectorAll('.tile:not([disabled])').forEach(b=>b.onclick=()=>{const k=b.dataset.k;shown={...deal[k],k,res:null};if(!shown.rum)st.used.push(shown.ti);floor()});
@@ -205,7 +208,7 @@ function floor(){
 }
 function card(c){
  const fx=e=>Object.entries(e).map(([k,v])=>({rep:'평판',bond:'친분',q:'의문'})[k]+(v>0?' +':' ')+v).join(' · ');
- return `<div class="card ${c.rum?'rumor':''}"><p class="k">${LOC[c.k].n}${c.rum?' · 소문':''}</p><h3>${c.ti}</h3><q><small>${c.who}</small>${c.tx}</q>
+ return `<div class="card ${c.rum?'rumor':''} ${c.res?'':'flip'}"><p class="k">${LOC[c.k].n}${c.rum?' · 소문':''}</p><h3>${c.ti}</h3><q><small>${c.who}</small>${c.tx}</q>
  ${c.res?`<div class="res">${c.res}${c.rum?`<br><b>소문 획득: ${c.clue}</b>`:''}</div><button class="go" id="nc">${st.ph===1?'자리로 돌아가기':st.day<2?'퇴근하기':'내일, 북쪽 종점으로'}</button>`:`<div class="ch">${c.ch.map((x,i)=>`<button data-c="${i}">${x[0]}<small>${fx(x[1])}</small></button>`).join('')}</div>`}</div>`;
 }
 function next(){st.ph++;if(st.ph>3){st.ph=0;st.day++;if(st.day>2){field();return}}phase();scrollTo({top:0})}
