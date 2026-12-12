@@ -211,7 +211,7 @@ button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 
 <script>
 {
-const KEY='unimit-sim-v6',EKEY='unimit-endings';
+const KEY='unimit-sim-v6',NEXTU='../unimit-day/',EKEY='unimit-endings';
 const M={
  gh:{n:'이가현',ab:'불',g:'A',t:['불','제압'],c:'#e0532f'},
  ms:{n:'김민석',ab:'염력',g:'A',t:['붕괴','제압']},
@@ -649,7 +649,7 @@ function ending(){
   <div class="ana"><small style="color:var(--soft)">${esc(st.name)} 관제관의 유형</small><h3>${pn}</h3><p style="margin:4px 0 0">${pd}</p><p style="margin:8px 0 0;font-size:14px;color:var(--soft)">닮은 인물: <b style="color:var(--ink)">${pc}</b></p>
    <div class="bars">${bar('규정 준수율',rate,100,rate+'%')}${bar('회색 동네 출동',st.grey,8,st.grey+'회')}${bar('3팀과의 친분',st.bond,10,st.bond)}${bar('훔의 관심',st.hum,10,st.hum)}${bar('수첩의 숫자',st.unc,30,st.unc+'명')}</div></div>
   <div class="tease"><h3>이 결말 다음, 소설에서는</h3><p>${E.tz}</p>
-   <div class="row"><a href="../hero-test/">능력자 성향 테스트 해 보기</a><span>소설 『카코토피아』 · 연재처 준비 중</span><span>다음 게임 「${E.next}」 · 준비 중</span></div></div>
+   <div class="row"><a href="../hero-test/">능력자 성향 테스트 해 보기</a><span>소설 『카코토피아』 · 연재처 준비 중</span>${E.next==='유니밋의 하루'?`<a href="${NEXTU}">다음 이야기: 「유니밋의 하루」 하러 가기</a>`:`<span>다음 이야기: 「훔의 하루」 · 준비 중</span>`}</div></div>
   <h3 style="margin:16px 0 0">결말 수집 ${ENDS.filter(e=>got.includes(e[0])).length}/5</h3>
   <div class="coll">${ENDS.map(e=>`<div class="${got.includes(e[0])?'got':''}"><b>${got.includes(e[0])?e[1]:'???'}</b><small>${e[2]}</small></div>`).join('')}</div>
   <div class="report"><h4>3주의 주요 기록</h4><ul>${st.log.filter(l=>!/오전|오후/.test(l)).slice(-10).map(l=>`<li>${fill(l)}</li>`).join('')||'<li>기록 없음</li>'}</ul></div>
