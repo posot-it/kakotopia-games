@@ -152,7 +152,7 @@ const CARDS={
 };
 const RUMOR=[
  {loc:'off',ph:3,ti:'공란의 공문',p:['채선우','이희진'],who:'채선우 · 3팀 팀장',tx:'(아침 공문을 들고) 지원 내용이 공란이에요. 실장님도 모른대요. 북쪽 변두리라는 것만.',ch:[['"B-7은 뭐예요?"',{q:1},'"오래된 서류가 다 가는 데요. 가 본 사람은 없어요."'],['"같이 알아봐요."',{bond:1,q:1},'"…고마워요. 칭찬은 사흘 걸리는데, 고맙다는 건 지금 할게요."']],clue:'공란의 공문'},
- {loc:'roof',ph:1,ti:'반려된 연차',p:['채선우'],who:'채선우 · 3팀 팀장',tx:'(따지 않은 캔커피를 들고) 출장지가 제 고향이에요. 연차는 "출장 대체"로 반려됐고요.',ch:[['"우연 아니죠."',{q:1,bond:1},'"그 생각은 아무도 안 했어요. 저도요."'],['캔을 대신 따 준다',{bond:2},'"…그건 제 버릇이었는데."']],clue:'선우의 고향'},
+ {loc:'roof',ph:1,ti:'반려된 연차',p:['채선우'],who:'채선우 · 3팀 팀장',tx:'출장지가 제 고향이에요. 연차는 "출장 대체"로 반려됐고요.',ch:[['"우연 아니죠."',{q:1,bond:1},'"그 생각은 아무도 안 했어요. 저도요."'],['"고향엔 뭐가 있어요?"',{bond:2},'"평상이요. 할아버지들이 앉아 있는. …다녀오면 얘기해 줄게요."']],clue:'선우의 고향'},
  {loc:'med',ph:3,ti:'명단 속의 아이',p:['윤영','채선우'],who:'윤영 · 치유',tx:'선우 팀장님이 진통제를 받아 가셨어요. 내일 출장이래요. 명단도 봤대요. 열두 명. 그중 한 명은… 아홉 살이래요.',ch:[['"그 명단, 나도 볼 수 있어?"',{q:1},'윤영이 카드를 뒤집는다. 뒷면에 선우 글씨로 "12 — 9세 1".'],['윤영을 안심시킨다',{bond:1},'"…관제관님도 가세요? 그럼 조금 덜 무서워요."']],clue:'아홉 살'}
 ];
 let st,cur,tab,shown,deal;
@@ -180,11 +180,12 @@ function pc(boot){
  const left=st.items.filter(i=>i.acts&&i.done===null).length+(st.logs.length&&!st.logs.some(l=>l.m)?1:0);
  const cnt=t=>t==='로그'?st.logs.filter(l=>!l.m).length:st.items.filter(i=>i.tab===t&&i.done===null).length;
  const tabs=['메일','결재','게시판'].concat(st.logs.length?['로그']:[]);
- $('#root').innerHTML=hud()+`<div class="mon${boot?' boot':''}"><div class="scr"><div class="wnd"><div class="wt"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><b>UNIMIT 사내망 v3.2 — ${esc(st.n)} (3팀 내부 요원)</b></div>
- <div class="app"><nav class="tabs">${tabs.map(t=>`<button class="tab ${t===tab?'on':''}" data-t="${t}">${t==='로그'?'출입·무전 로그':t}${cnt(t)&&t!=='게시판'?`<em>${cnt(t)}</em>`:''}</button>`).join('')}</nav>
+ if(boot||!$('#app'))$('#root').innerHTML=`<div id="hudw"></div><div class="mon boot"><div class="scr"><div class="wnd"><div class="wt"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><b>UNIMIT 사내망 v3.2 — ${esc(st.n)} (3팀 내부 요원)</b></div><div class="app" id="app"></div></div><div class="task" id="task"></div></div></div><div class="stand"></div>`;
+ $('#hudw').innerHTML=hud();
+ $('#app').innerHTML=`<nav class="tabs">${tabs.map(t=>`<button class="tab ${t===tab?'on':''}" data-t="${t}">${t==='로그'?'출입·무전 로그':t}${cnt(t)&&t!=='게시판'?`<em>${cnt(t)}</em>`:''}</button>`).join('')}</nav>
  <div class="list">${tab==='로그'?`<div class="view log"><p style="margin:0 0 6px;font-size:13px;color:var(--soft)">이상한 기록을 하나 이상 표시하세요. 맞으면 단서가 돼요.</p>${st.logs.map((l,i)=>`<div><span class="mono">${l.t.slice(0,5)}</span><span>${fill(l.t.slice(6))}</span>${l.m?(l.sus?'<span class="hit">단서</span>':'<span class="okk">이상 없음</span>'):`<button data-l="${i}">표시</button>`}</div>`).join('')}</div>`:st.items.filter(i=>i.tab===tab).map(i=>`<button class="it ${cur===i?'on':''} ${i.done===null?'new':''} ${i.done!==null&&i.done!==-1?'done':''}" data-i="${i.id}"><small>${esc(i.from)}${i.story?' <span class="flag">· 중요</span>':''}</small><b>${fill(i.ti)}</b></button>`).join('')}</div>
- <section class="view">${tab==='로그'?`<h2>찾은 단서</h2><ul>${st.clues.map(c=>`<li>${c}</li>`).join('')||'<li style="color:var(--soft)">없음</li>'}</ul>`:cur&&cur.tab===tab?view(cur):''}</section></div></div>
- <div class="task"><span class="start">UNIMIT</span>${tabs.map(t=>`<span class="ic ${t===tab?'on':''}" title="${t}">${t[0]}</span>`).join('')}<span class="sp"></span><span class="clock mono">${PH[st.ph][0]}<br>${['월','화','수'][st.day]}요일</span><button class="up" id="up" ${left?'disabled':''}>${left?`남은 일 ${left}`:'자리에서 일어나기'}</button></div></div></div><div class="stand"></div>`;
+ <section class="view">${tab==='로그'?`<h2>찾은 단서</h2><ul>${st.clues.map(c=>`<li>${c}</li>`).join('')||'<li style="color:var(--soft)">없음</li>'}</ul>`:cur&&cur.tab===tab?view(cur):''}</section></div>`;
+ $('#task').innerHTML=`<span class="start">UNIMIT</span>${tabs.map(t=>`<span class="ic ${t===tab?'on':''}" title="${t}">${t[0]}</span>`).join('')}<span class="sp"></span><span class="clock mono">${PH[st.ph][0]}<br>${['월','화','수'][st.day]}요일</span><button class="up" id="up" ${left?'disabled':''}>${left?`남은 일 ${left}`:'자리에서 일어나기'}</button>`;
  document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tab=b.dataset.t;cur=st.items.find(i=>i.tab===tab)||null;pc()});
  document.querySelectorAll('.it').forEach(b=>b.onclick=()=>{cur=st.items.find(i=>i.id===+b.dataset.i);pc()});
  document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const l=st.logs[+b.dataset.l];l.m=1;if(l.sus){st.q++;st.clues.push(l.c)}pc()});
@@ -198,9 +199,11 @@ function view(i){
 }
 function floor(boot){
  const p=PH[st.ph];
- $('#root').innerHTML=hud()+`<div class="floor${boot?' boot':''}"><h2 class="disp">${p[0]} · ${p[1]}</h2><p class="sub">본사 층별 안내. 지금 누가 어디 있는지 보고 한 곳을 고르세요.${RUMOR[st.day].ph===st.ph?' 노란 <b>소문</b>이 붙은 곳은 오늘 이 시간에만 들을 수 있어요.':''}</p>
+ if(boot||!$('#floorw'))$('#root').innerHTML='<div id="hudw"></div><div class="floor boot" id="floorw"></div>';
+ $('#hudw').innerHTML=hud();
+ $('#floorw').innerHTML=`<h2 class="disp">${p[0]} · ${p[1]}</h2><p class="sub">본사 층별 안내. 지금 누가 어디 있는지 보고 한 곳을 고르세요.${RUMOR[st.day].ph===st.ph?' 노란 <b>소문</b>이 붙은 곳은 오늘 이 시간에만 들을 수 있어요.':''}</p>
  <div class="tiles">${Object.entries(LOC).map(([k,L])=>{const d=deal[k];return `<button class="tile" data-k="${k}" style="background:${L.c}" ${!d||shown?'disabled':''}>${d&&d.rum?'<span class="rum">소문</span>':''}<span class="fl">${L.f}</span><b>${L.n}</b>${d?`<span class="ppl">${d.p.map(x=>`<span>${x}</span>`).join('')}</span>`:`<span class="ppl"><span>${L.only&&!L.only.includes(st.ph)?'닫힘':'아무도 없음'}</span></span>`}</button>`}).join('')}</div>
- ${shown?card(shown):''}</div>`;
+ ${shown?card(shown):''}`;
  document.querySelectorAll('.tile:not([disabled])').forEach(b=>b.onclick=()=>{const k=b.dataset.k;shown={...deal[k],k,res:null};if(!shown.rum)st.used.push(shown.ti);floor()});
  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const c=shown.ch[+b.dataset.c],e=c[1];st.rep+=e.rep||0;st.bond+=e.bond||0;st.q+=e.q||0;if(shown.rum)st.rum.push(shown.clue);shown.res=c[2];floor()});
  const nb=$('#nc');if(nb)nb.onclick=next;
