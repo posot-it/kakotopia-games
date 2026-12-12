@@ -7,3 +7,5 @@
 - `control-room/` — 유니밋 관제실 수습 3주 (판정 시뮬레이션)
 
 정적 HTML이라 GitHub Pages로 바로 배포돼요. (Settings → Pages → Branch: main / root)
+
+spp-test 는 gemini에서 만든 hero-test의 업그레이드 버젼입니다.
