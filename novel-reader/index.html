@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>카코토피아 · 리벤지 (KAKOTOPIA · REVENGE) — 기록철 메인 허브</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       [1] 《기록번호 404》 저채도 종이 물성 & 야간 먹지 테마 변수
+       - GPU 안전성: mix-blend-mode 및 filter: blur() 완전 배제
+       ========================================================================== */
+    :root {
+      --desk-bg: #E7E3DA;
+      --desk-border: #D2CCC0;
+      --paper-bg: #F2EFE9;
+      --paper-sub: #EAE5DC;
+      --paper-edge: #D5CEC2;
+      --ink-main: #2B2927;
+      --ink-sub: #5E5953;
+      --ink-muted: #8C857B;
+      --seal-red: #8B3A3A;
+      --seal-red-soft: rgba(139, 58, 58, 0.10);
+      --part1-ink: #365068;
+      --part1-soft: rgba(54, 80, 104, 0.10);
+      --part2-ink: #8B3A3A;
+      --part2-soft: rgba(139, 58, 58, 0.10);
+      --shadow-book: rgba(34, 31, 28, 0.12);
+    }
+
+    body.night-carbon {
+      --desk-bg: #131416;
+      --desk-border: #24262B;
+      --paper-bg: #1C1E22;
+      --paper-sub: #22252A;
+      --paper-edge: #2F333A;
+      --ink-main: #DCD8D0;
+      --ink-sub: #A29C92;
+      --ink-muted: #726D65;
+      --seal-red: #C8645E;
+      --seal-red-soft: rgba(200, 100, 94, 0.14);
+      --part1-ink: #7CA4C7;
+      --part1-soft: rgba(124, 164, 199, 0.14);
+      --part2-ink: #C8645E;
+      --part2-soft: rgba(200, 100, 94, 0.14);
+      --shadow-book: rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--desk-bg);
+      color: var(--ink-main);
+      font-family: 'Noto Serif KR', 'Gowun Batang', serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ==========================================================================
+       [2] 단행본 종이 시트 & 왼쪽 책등 입체 페이드아웃
+       ========================================================================== */
+    .book-sheet {
+      position: relative;
+      background-color: var(--paper-bg);
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(140, 133, 123, 0.024) 0px,
+          rgba(140, 133, 123, 0.024) 1px,
+          transparent 1px,
+          transparent 5px
+        );
+      border-top: 1px solid var(--paper-edge);
+      border-right: 1px solid var(--paper-edge);
+      border-bottom: 1px solid var(--paper-edge);
+      border-left: none;
+      box-shadow:
+        10px 14px 32px var(--shadow-book),
+        3px 0 0 var(--paper-edge),
+        6px 2px 0 rgba(140, 133, 123, 0.22);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+      overflow: hidden;
+    }
+
+    body.night-carbon .book-sheet {
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.014) 0px,
+          rgba(255, 255, 255, 0.014) 1px,
+          transparent 1px,
+          transparent 5px
+        );
+      box-shadow:
+        12px 18px 40px var(--shadow-book),
+        3px 0 0 #262930,
+        6px 2px 0 #181A1E;
+    }
+
+    /* 좌측 다단계 제본 음영 */
+    .book-spine-curve {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 36px;
+      pointer-events: none;
+      z-index: 6;
+      background: linear-gradient(
+        90deg,
+        rgba(20, 18, 16, 0.22) 0%,
+        rgba(20, 18, 16, 0.10) 28%,
+        rgba(255, 255, 255, 0.05) 56%,
+        rgba(20, 18, 16, 0.02) 82%,
+        transparent 100%
+      );
+    }
+
+    body.night-carbon .book-spine-curve {
+      background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.56) 0%,
+        rgba(0, 0, 0, 0.26) 32%,
+        rgba(255, 255, 255, 0.025) 58%,
+        transparent 100%
+      );
+    }
+
+    /* 책상 배경으로 자연스럽게 스며드는 좌측 페이드아웃 */
+    .book-left-fade {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 14px;
+      pointer-events: none;
+      z-index: 7;
+      background: linear-gradient(90deg, var(--desk-bg) 0%, transparent 100%);
+      opacity: 0.72;
+    }
+
+    .sheet-inner {
+      position: relative;
+      z-index: 4;
+      padding: 2rem 1.45rem 2.2rem 2.2rem;
+    }
+
+    @media (min-width: 640px) {
+      .sheet-inner {
+        padding: 2.8rem 3.2rem 2.8rem 3.8rem;
+      }
+    }
+
+    /* ==========================================================================
+       [3] 붉은 인장 스탬프, 목차 카드 & 먹줄 검열선 연출
+       ========================================================================== */
+    .red-seal {
+      display: inline-block;
+      padding: 2px 9px;
+      border: 1.5px solid var(--seal-red);
+      color: var(--seal-red);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      border-radius: 3px;
+      transform: rotate(-1.5deg);
+    }
+
+    .chapter-card {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 1rem 1.15rem;
+      border: 1px solid var(--paper-edge);
+      background-color: rgba(140, 133, 123, 0.045);
+      border-radius: 6px;
+      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+      position: relative;
+    }
+
+    .chapter-card:hover {
+      border-color: var(--seal-red);
+      background-color: var(--seal-red-soft);
+      transform: translateX(4px);
+    }
+
+    .chapter-card.is-draft {
+      opacity: 0.84;
+    }
+
+    .chapter-card.is-draft:hover {
+      border-color: var(--ink-muted);
+      background-color: rgba(140, 133, 123, 0.09);
+    }
+
+    .redacted-line {
+      display: inline;
+      padding: 1px 4px;
+      color: var(--ink-muted);
+      background-image: linear-gradient(
+        transparent 18%,
+        var(--ink-main) 18%,
+        var(--ink-main) 82%,
+        transparent 82%
+      );
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 고정 책갈피 바 -->
+  <header class="sticky top-0 z-30 border-b transition-colors"
+          style="background-color: var(--desk-bg); border-color: var(--desk-border);">
+    <div class="max-w-[840px] mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- 좌측: 서지 번호 & 시점 선택 탭 -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="mono text-[11px] font-semibold px-2 py-0.5 rounded border"
+              style="border-color: var(--paper-edge); background-color: var(--paper-bg); color: var(--ink-sub);">
+          기록철 No. KAKOTOPIA-00
+        </span>
+
+        <div class="flex items-center rounded-lg p-0.5 border text-xs"
+             style="border-color: var(--desk-border); background-color: var(--paper-sub);">
+          <button id="btnViewHyunsoo" type="button"
+                  class="px-2.5 py-1 rounded-md font-semibold transition">
+            강현수 시점
+          </button>
+          <button id="btnViewSeonwoo" type="button"
+                  class="px-2.5 py-1 rounded-md font-medium transition">
+            채선우 시점 · 예정
+          </button>
+        </div>
+      </div>
+
+      <!-- 우측: 주간/먹지 토글 & 읽기 기록 모달 -->
+      <div class="flex items-center gap-1.5">
+        <button id="btnThemeToggle" type="button"
+                class="px-2.5 py-1 rounded-lg border text-xs font-medium transition flex items-center gap-1"
+                style="border-color: var(--desk-border); background-color: var(--paper-bg); color: var(--ink-main);">
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel">주간</span>
+        </button>
+
+        <button id="btnHistoryOpen" type="button"
+                class="px-2.5 py-1 rounded-lg border text-xs font-semibold transition flex items-center gap-1"
+                style="border-color: var(--seal-red); background-color: var(--seal-red); color: #F2EFE9;">
+          <span>읽기 기록</span>
+          <span class="mono text-[11px]">(<span id="historyBadgeCount">0</span>)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 책상 & 단행본 속표지 · 목차 시트 -->
+  <main class="max-w-[820px] mx-auto px-3 sm:px-6 py-6 sm:py-10">
+    <article class="book-sheet rounded-r-xl rounded-l-sm">
+      <!-- 왼쪽 책등 입체 음영 및 페이드아웃 -->
+      <div class="book-spine-curve" aria-hidden="true"></div>
+      <div class="book-left-fade" aria-hidden="true"></div>
+
+      <div class="sheet-inner">
+        <!-- 서지 헤더 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b text-[11px]"
+             style="border-color: var(--paper-edge); color: var(--ink-muted);">
+          <span class="mono tracking-wider uppercase">UNIMIT ARCHIVE & 2R FIELD LEDGER · INDEX</span>
+          <span id="sheetCornerMeta" class="mono">제1부 5권 · 제2부 5권 · 총 10권 수록</span>
+        </div>
+
+        <!-- ====================================================================
+             [A] 강현수 시점 뷰 (기본 표지 · 서문 · 제1부 & 제2부 전체 권별 목차)
+             ==================================================================== -->
+        <div id="viewHyunsoo">
+          <!-- 책 표지 & 작품 개요(서문) -->
+          <section class="pb-7 border-b" style="border-color: var(--paper-edge);">
+            <div class="flex flex-wrap items-center gap-2.5 mb-3">
+              <span class="red-seal">1인칭 현장 수첩</span>
+              <span class="mono text-xs" style="color: var(--ink-muted);">KAKOTOPIA · REVENGE</span>
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl font-bold tracking-tight leading-snug" style="color: var(--ink-main);">
+              카코토피아 · 리벤지
+            </h1>
+            <p class="text-sm sm:text-base font-medium mt-1.5 italic" style="color: var(--seal-red);">
+              “세상을 바꾸러 가자, 세상을 구하러 가자”
+            </p>
+
+            <div class="mt-5 space-y-3 text-sm sm:text-[15.5px] leading-[1.95]" style="color: var(--ink-main);">
+              <p>
+                열세 살 무렵 능력이 발현되는 도시. 등록하면 국가 공인 히어로 기업 <b>‘유니밋(UNIMIT)’</b>의 요원이 되고,
+                숨거나 등을 돌리면 <b>‘훔(HOOM)’</b>이 된다. 출동은 세금 등급 순서이며, 납세 등급이 없는 변두리는 관제 지도에서 회색으로 칠해져 있다.
+              </p>
+              <p style="color: var(--ink-sub);">
+                이 기록철은 방탄복조차 지급받지 못한 17살 재생형 신입 요원 <b>강현수</b>의 1인칭 현장 수첩을 따라가는 인터랙티브 종이책 연재 허브입니다.
+                제1부 〈카코토피아〉에서 균열과 추락을, 제2부 〈리벤지〉에서 3년의 공백 뒤 되찾은 목소리의 기록을 차례로 펼칠 수 있습니다.
+              </p>
+            </div>
+
+            <!-- 이용 안내 박스 -->
+            <div class="mt-6 p-4 rounded-lg border"
+                 style="border-color: var(--paper-edge); background-color: var(--paper-sub);">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="mono text-xs font-bold" style="color: var(--ink-main);">📖 종이책 리더 이용 안내</span>
+                <span class="mono text-[11px]" style="color: var(--ink-muted);">독립 하위 폴더 연결 구조</span>
+              </div>
+              <ul class="text-xs sm:text-[13.5px] space-y-1.5 leading-relaxed list-disc pl-4" style="color: var(--ink-sub);">
+                <li>각 권(<code>1-1/</code>, <code>1-2/</code> 등)은 독립된 하위 폴더 페이지로 연결되며, 클릭 시 해당 권의 종이책 리더로 이동합니다.</li>
+                <li>본문 내부에서는 <b>3D 책장 넘김</b>, 장면에 따른 <b>5단계 지질(갱지·신문지·표백지·긴장 지면·침묵 여백) 변화</b>, 체제 은폐 문장 위의 <b>먹줄 검열선</b>, 결정적 분기 선택과 <b>현장 수첩 단서 수집</b> 기능을 지원합니다.</li>
+                <li>이미 열람하거나 완독한 권은 이 브라우저의 <code>localStorage</code>에 자동 표시되며, 상단 <b>[읽기 기록]</b>에서 확인할 수 있습니다.</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- 제1부 · KAKOTOPIA 목차 섹션 -->
+          <section class="pt-7 pb-7 border-b" style="border-color: var(--paper-edge);">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+              <div>
+                <span class="mono text-[11px] font-bold uppercase tracking-wider" style="color: var(--part1-ink);">
+                  PART I · KAKOTOPIA (총 5권)
+                </span>
+                <h2 class="text-lg sm:text-xl font-bold mt-0.5" style="color: var(--ink-main);">
+                  제1부 · 카코토피아 <span class="text-xs sm:text-sm font-normal" style="color: var(--ink-sub);">— 세상을 바꾸러 가자, 세상을 구하러 가자</span>
+                </h2>
+              </div>
+              <span class="mono text-[11px]" style="color: var(--ink-muted);">입사 ~ 하수로의 밤</span>
+            </div>
+
+            <div id="part1ChapterList" class="space-y-3"></div>
+          </section>
+
+          <!-- 제2부 · REVENGE 목차 섹션 -->
+          <section class="pt-7">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+              <div>
+                <span class="mono text-[11px] font-bold uppercase tracking-wider" style="color: var(--part2-ink);">
+                  PART II · REVENGE (총 5권)
+                </span>
+                <h2 class="text-lg sm:text-xl font-bold mt-0.5" style="color: var(--ink-main);">
+                  제2부 · 리벤지 <span class="text-xs sm:text-sm font-normal" style="color: var(--ink-sub);">— 세 번의 겨울 뒤, 지워진 이름들의 반격</span>
+                </h2>
+              </div>
+              <span class="mono text-[11px]" style="color: var(--ink-muted);">공백 ~ 대단원</span>
+            </div>
+
+            <div id="part2ChapterList" class="space-y-3"></div>
+          </section>
+        </div>
+
+        <!-- ====================================================================
+             [B] 채선우 시점 · 예정 뷰 (21층 관제실과 14층 차단 전파 대칭 외전 예고)
+             ==================================================================== -->
+        <div id="viewSeonwoo" class="hidden">
+          <section class="py-4">
+            <div class="flex flex-wrap items-center gap-2.5 mb-3">
+              <span class="red-seal">대칭 기록철 · 집필 예정</span>
+              <span class="mono text-xs" style="color: var(--ink-muted);">SIDE B · CHAE SEON-WOO</span>
+            </div>
+
+            <h2 class="text-xl sm:text-3xl font-bold tracking-tight" style="color: var(--ink-main);">
+              채선우 시점 : 21층 관제실과 14층의 전파
+            </h2>
+            <p class="text-sm font-medium mt-1.5 italic" style="color: var(--part1-ink);">
+              “끝을 먼저 알아야 중간에 누가 다쳐도 버틸 수 있거든요.”
+            </p>
+
+            <div class="mt-6 space-y-4 text-sm sm:text-[15.5px] leading-[1.98]" style="color: var(--ink-main);">
+              <p>
+                강현수가 1층 로비와 회색 골목의 아스팔트 위에서 몸으로 부딪힐 때, 유니밋 3팀장 <b>채선우</b>는 21층 중앙 관제실 유리벽 너머로 출동 신호의 숫자를 세고 있었습니다.
+              </p>
+              <p>
+                최대 세 사람의 신경을 잇는 정신 연결 능력. 안경을 벗고 흰자가 먹물처럼 검게 번지는 순간, 타인의 시야와 떨리는 심박수, 그리고 <span class="redacted-line">14층 감사실의 차단 전파 너머로 지워진 보고서 원본</span>까지 그의 관자놀이 안쪽으로 흘러들어옵니다.
+              </p>
+              <p style="color: var(--ink-sub);">
+                제2전쟁의 안개 속에서 스물두 명의 이름을 수첩 끝에 옮겨 적던 밤부터, 6년 뒤 북부 연구분원 기록고와 목요일 오후 2시 주조정실 콘솔 앞에 앉기까지—강현수의 현장 수첩과 맞물리는 대칭 기록철이 이곳에 수록될 예정입니다.
+              </p>
+            </div>
+
+            <div class="mt-7 p-4 rounded-lg border space-y-2"
+                 style="border-color: var(--paper-edge); background-color: var(--paper-sub);">
+              <div class="mono text-xs font-bold" style="color: var(--part1-ink);">
+                📋 수록 예정 목차 초안 (준비 중)
+              </div>
+              <div class="text-xs sm:text-sm space-y-1.5" style="color: var(--ink-sub);">
+                <div>• <b>외전 1</b> — 21층 유리벽과 따지 않은 캔커피 세 개</div>
+                <div>• <b>외전 2</b> — 14층 차단 전파, 그리고 마지막 장부터 읽는 소설책</div>
+                <div>• <b>외전 3</b> — 문턱 바깥의 숫자 마흔둘</div>
+              </div>
+            </div>
+
+            <div class="mt-6">
+              <button id="btnBackToHyunsoo" type="button"
+                      class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition"
+                      style="background-color: var(--ink-main); color: var(--paper-bg);">
+                ← 강현수 시점 목차로 돌아가기
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- 하단 판권지 -->
+        <footer class="mt-10 pt-4 border-t flex flex-wrap items-center justify-between gap-2 text-[11px]"
+                style="border-color: var(--paper-edge); color: var(--ink-muted);">
+          <span>© 『카코토피아 · 리벤지』 인터랙티브 종이책 아카이브</span>
+          <span class="mono">FOLDER ROUTING READY · LOCAL STORAGE SYNC</span>
+        </footer>
+      </div>
+    </article>
+  </main>
+
+  <!-- 미연결 권 안내 토스트 배너 -->
+  <div id="toastBanner"
+       class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92vw] sm:max-w-md w-full px-4">
+    <div class="p-3.5 rounded-xl border shadow-xl flex flex-col gap-2"
+         style="background-color: var(--paper-bg); border-color: var(--seal-red); color: var(--ink-main);">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="mono text-[10px] font-bold uppercase" style="color: var(--seal-red);">ARCHIVE NOTICE</span>
+          <p id="toastMessage" class="text-xs sm:text-sm font-medium mt-0.5 leading-snug"></p>
+        </div>
+        <button id="btnToastClose" type="button" class="text-xs px-2 py-0.5 rounded border"
+                style="border-color: var(--paper-edge); color: var(--ink-muted);">✕</button>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <a id="btnToastForceOpen" href="#"
+           class="mono text-[11px] font-semibold px-2.5 py-1 rounded border transition"
+           style="border-color: var(--paper-edge); background-color: var(--paper-sub); color: var(--ink-main);">
+          경로 직접 열기 →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 읽기 기록 모달 -->
+  <div id="historyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4"
+       style="background-color: rgba(12, 12, 14, 0.72);">
+    <div class="w-full max-w-lg max-h-[84vh] rounded-xl border flex flex-col overflow-hidden shadow-2xl"
+         style="background-color: var(--paper-bg); border-color: var(--paper-edge); color: var(--ink-main);">
+      <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color: var(--paper-edge);">
+        <div>
+          <span class="mono text-[10px] font-bold uppercase tracking-wider" style="color: var(--seal-red);">
+            READING LOG · BROWSER STORAGE
+          </span>
+          <h3 class="text-base font-bold mt-0.5">내 열람 기록 및 진도</h3>
+        </div>
+        <button id="btnHistoryClose" type="button" class="px-3 py-1 rounded-lg border text-xs font-semibold"
+                style="border-color: var(--paper-edge);">닫기 ✕</button>
+      </div>
+
+      <div id="historyModalBody" class="p-5 overflow-y-auto space-y-2.5 text-xs sm:text-sm"></div>
+
+      <div class="px-5 py-3.5 border-t flex items-center justify-between gap-2"
+           style="border-color: var(--paper-edge); background-color: var(--paper-sub);">
+        <span class="text-[11px]" style="color: var(--ink-muted);">기록은 현재 브라우저에만 저장됩니다.</span>
+        <button id="btnHistoryReset" type="button"
+                class="px-3 py-1.5 rounded-lg border text-xs font-semibold transition"
+                style="border-color: var(--seal-red); color: var(--seal-red);">
+          기록 초기화
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       [1] 권별 목차 & 하위 폴더 연결 데이터 (사용자가 쉽게 수정 가능)
+       - 각 권의 독립 HTML 페이지를 업로드한 뒤 ready: true 로 변경하세요.
+       - href 는 index.html 기준 상대 폴더 경로입니다. (예: "1-1/", "1-2/")
+       ========================================================================== */
+    const CHAPTERS = [
+      // -------------------- 제1부 · KAKOTOPIA (5권) --------------------
+      {
+        id: "1-1",
+        part: 1,
+        code: "1-(1)",
+        href: "1-1/",
+        ready: true,
+        title: "질문",
+        subchapters: "강 · 첫만남 · 지급품 · 첫 월급 · 체육대회 · 서관 경비 · 순찰 · 시계 소리 · 씨앗 · 빈칸 · 비 오는 밤 · 구내식당 · 포스터 · 장날 · C 판정 · 회색 동네"
+      },
+      {
+        id: "1-2",
+        part: 1,
+        code: "1-(2)",
+        href: "1-2/",
+        ready: false,
+        title: "제2전쟁",
+        subchapters: "언덕 아래 빵집 · 세탁실 · 막내 · 야식 내기 · 장기 · 반쪽 · 평가 · 열이 많은 사람 · 사흘 전 · 전날 밤 · 안개 · 규정 · 남의 꿈 · 타는 밤"
+      },
+      {
+        id: "1-3",
+        part: 1,
+        code: "1-(3)",
+        href: "1-3/",
+        ready: false,
+        title: "균열",
+        subchapters: "일주일 · 빌런 · 자판기 · 북쪽 변두리 · 개구리 · 철수 불가 · 태엽 · 정기 검진 · 서리 · 야근 · 검은 우산 · 후퇴 · 계단참"
+      },
+      {
+        id: "1-4",
+        part: 1,
+        code: "1-(4)",
+        href: "1-4/",
+        ready: false,
+        title: "가면 아래",
+        subchapters: "3단계 · 포장마차 · 웃지 않는 얼굴 · 진눈깨비 · 진실과의 대면 · 참회 · 진눈깨비 다음 · 명절 당직 · 세 번째 · 밀고 · 고문"
+      },
+      {
+        id: "1-5",
+        part: 1,
+        code: "1-(5)",
+        href: "1-5/",
+        ready: false,
+        title: "미끼",
+        subchapters: "장보기 당번 · 빈 식탁 · 최종장 · 남겨진 사람들"
+      },
+
+      // -------------------- 제2부 · REVENGE (5권) --------------------
+      {
+        id: "2-1",
+        part: 2,
+        code: "2-(1)",
+        href: "2-1/",
+        ready: false,
+        title: "공백",
+        subchapters: "세 번의 겨울 · 둘의 만남"
+      },
+      {
+        id: "2-2",
+        part: 2,
+        code: "2-(2)",
+        href: "2-2/",
+        ready: false,
+        title: "동행",
+        subchapters: "둘의 여정 · 재회 · 사수 · 왕궁 · 기억 없는 사람"
+      },
+      {
+        id: "2-3",
+        part: 2,
+        code: "2-(3)",
+        href: "2-3/",
+        ready: false,
+        title: "인쇄소",
+        subchapters: "문 앞 · 평상 · 회수 · 손수건 · 대비책 · 전달 · 남쪽 소포 · 기록고 · 세지 않는 밤 · 마시기 좋은 온도 · 아는 얼굴 · 설계도 · 보통의 날"
+      },
+      {
+        id: "2-4",
+        part: 2,
+        code: "2-(4)",
+        href: "2-4/",
+        ready: false,
+        title: "미끼",
+        subchapters: "엄마 · 덫과 맨홀 · 생중계 · 식기 좋은 온도"
+      },
+      {
+        id: "2-5",
+        part: 2,
+        code: "2-(5)",
+        href: "2-5/",
+        ready: false,
+        title: "목소리",
+        subchapters: "대조군 · 그 후"
+      }
+    ];
+
+    /* ==========================================================================
+       [2] 로컬 스토리지 키 & 상태 관리
+       ========================================================================== */
+    const THEME_KEY = "kakotopia_theme";
+    const HISTORY_KEY = "kakotopia_read_history";
+
+    function loadReadHistory() {
+      try {
+        const raw = localStorage.getItem(HISTORY_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return typeof parsed === "object" && parsed !== null ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveReadHistory(map) {
+      try {
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function markChapterVisited(chapterId) {
+      const history = loadReadHistory();
+      history[chapterId] = {
+        visitedAt: new Date().toLocaleDateString("ko-KR", {
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        })
+      };
+      saveReadHistory(history);
+      updateHistoryBadge();
+    }
+
+    function updateHistoryBadge() {
+      const history = loadReadHistory();
+      const count = Object.keys(history).length;
+      document.getElementById("historyBadgeCount").textContent = String(count);
+    }
+
+    /* ==========================================================================
+       [3] 테마(주간 / 야간 먹지) 초기화 및 전환
+       ========================================================================== */
+    const btnThemeToggle = document.getElementById("btnThemeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
+
+    function applyTheme(mode) {
+      const isNight = mode === "night";
+      document.body.classList.toggle("night-carbon", isNight);
+      themeIcon.textContent = isNight ? "🌙" : "☀️";
+      themeLabel.textContent = isNight ? "먹지" : "주간";
+      try {
+        localStorage.setItem(THEME_KEY, isNight ? "night" : "day");
+      } catch (e) {}
+    }
+
+    btnThemeToggle.addEventListener("click", () => {
+      const nextMode = document.body.classList.contains("night-carbon") ? "day" : "night";
+      applyTheme(nextMode);
+    });
+
+    /* ==========================================================================
+       [4] 목차 카드 렌더링 & 폴더 링크 연결
+       ========================================================================== */
+    const part1ListEl = document.getElementById("part1ChapterList");
+    const part2ListEl = document.getElementById("part2ChapterList");
+    const toastBanner = document.getElementById("toastBanner");
+    const toastMessage = document.getElementById("toastMessage");
+    const btnToastForceOpen = document.getElementById("btnToastForceOpen");
+    let toastTimer = null;
+
+    function showDraftToast(ch) {
+      toastMessage.textContent = `${ch.code} 「${ch.title}」 권은 현재 원고 제본 중 (폴더 연결 예정: ${ch.href})입니다.`;
+      btnToastForceOpen.href = ch.href;
+      btnToastForceOpen.onclick = () => {
+        markChapterVisited(ch.id);
+      };
+      toastBanner.classList.remove("hidden");
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastBanner.classList.add("hidden");
+      }, 6500);
+    }
+
+    document.getElementById("btnToastClose").addEventListener("click", () => {
+      toastBanner.classList.add("hidden");
+    });
+
+    function buildChapterCardHtml(ch, historyMap) {
+      const visited = Boolean(historyMap[ch.id]);
+      const partColor = ch.part === 1 ? "var(--part1-ink)" : "var(--part2-ink)";
+
+      const statusBadge = ch.ready
+        ? `<span class="mono text-[11px] font-semibold px-2 py-0.5 rounded border"
+                 style="border-color: ${partColor}; color: ${partColor};">
+             열람 가능 →
+           </span>`
+        : `<span class="mono text-[11px] px-2 py-0.5 rounded border"
+                 style="border-color: var(--paper-edge); color: var(--ink-muted);">
+             원고 제본 중 (폴더 연결 예정)
+           </span>`;
+
+      const visitedBadge = visited
+        ? `<span class="mono text-[10px] font-semibold px-1.5 py-0.5 rounded"
+                 style="background-color: var(--seal-red-soft); color: var(--seal-red);">
+             열람 기록 있음
+           </span>`
+        : "";
+
+      return `
+        <a href="${ch.href}"
+           data-chapter-id="${ch.id}"
+           class="chapter-card ${ch.ready ? "" : "is-draft"}">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <div class="flex items-center gap-2">
+              <span class="mono text-xs sm:text-sm font-bold" style="color: ${partColor};">${ch.code}</span>
+              <h3 class="text-base sm:text-lg font-bold" style="color: var(--ink-main);">${ch.title}</h3>
+              ${visitedBadge}
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="mono text-[10px] hidden sm:inline" style="color: var(--ink-muted);">${ch.href}</span>
+              ${statusBadge}
+            </div>
+          </div>
+          <p class="text-xs sm:text-[13px] leading-relaxed" style="color: var(--ink-sub);">
+            ${ch.subchapters}
+          </p>
+        </a>
+      `;
+    }
+
+    function renderChapterLists() {
+      const historyMap = loadReadHistory();
+      const p1 = CHAPTERS.filter(c => c.part === 1);
+      const p2 = CHAPTERS.filter(c => c.part === 2);
+
+      part1ListEl.innerHTML = p1.map(ch => buildChapterCardHtml(ch, historyMap)).join("");
+      part2ListEl.innerHTML = p2.map(ch => buildChapterCardHtml(ch, historyMap)).join("");
+
+      document.querySelectorAll(".chapter-card").forEach(card => {
+        card.addEventListener("click", (e) => {
+          const id = card.getAttribute("data-chapter-id");
+          const ch = CHAPTERS.find(item => item.id === id);
+          if (!ch) return;
+
+          if (!ch.ready) {
+            e.preventDefault();
+            showDraftToast(ch);
+            return;
+          }
+          markChapterVisited(ch.id);
+        });
+      });
+    }
+
+    /* ==========================================================================
+       [5] 시점 전환 ([강현수 시점] / [채선우 시점 · 예정])
+       ========================================================================== */
+    const btnViewHyunsoo = document.getElementById("btnViewHyunsoo");
+    const btnViewSeonwoo = document.getElementById("btnViewSeonwoo");
+    const viewHyunsoo = document.getElementById("viewHyunsoo");
+    const viewSeonwoo = document.getElementById("viewSeonwoo");
+    const sheetCornerMeta = document.getElementById("sheetCornerMeta");
+
+    function setPerspective(mode) {
+      const isHyunsoo = mode === "hyunsoo";
+      viewHyunsoo.classList.toggle("hidden", !isHyunsoo);
+      viewSeonwoo.classList.toggle("hidden", isHyunsoo);
+
+      if (isHyunsoo) {
+        btnViewHyunsoo.style.backgroundColor = "var(--paper-bg)";
+        btnViewHyunsoo.style.color = "var(--ink-main)";
+        btnViewHyunsoo.style.fontWeight = "700";
+
+        btnViewSeonwoo.style.backgroundColor = "transparent";
+        btnViewSeonwoo.style.color = "var(--ink-muted)";
+        btnViewSeonwoo.style.fontWeight = "500";
+
+        sheetCornerMeta.textContent = "제1부 5권 · 제2부 5권 · 총 10권 수록";
+      } else {
+        btnViewSeonwoo.style.backgroundColor = "var(--paper-bg)";
+        btnViewSeonwoo.style.color = "var(--ink-main)";
+        btnViewSeonwoo.style.fontWeight = "700";
+
+        btnViewHyunsoo.style.backgroundColor = "transparent";
+        btnViewHyunsoo.style.color = "var(--ink-muted)";
+        btnViewHyunsoo.style.fontWeight = "500";
+
+        sheetCornerMeta.textContent = "대칭 외전 · 21층 관제실 기록 예고";
+      }
+    }
+
+    btnViewHyunsoo.addEventListener("click", () => setPerspective("hyunsoo"));
+    btnViewSeonwoo.addEventListener("click", () => setPerspective("seonwoo"));
+    document.getElementById("btnBackToHyunsoo").addEventListener("click", () => {
+      setPerspective("hyunsoo");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    /* ==========================================================================
+       [6] 읽기 기록 모달 렌더링 및 초기화
+       ========================================================================== */
+    const historyModal = document.getElementById("historyModal");
+    const historyModalBody = document.getElementById("historyModalBody");
+
+    function openHistoryModal() {
+      const history = loadReadHistory();
+      historyModalBody.innerHTML = CHAPTERS.map(ch => {
+        const rec = history[ch.id];
+        return `
+          <div class="p-3 rounded-lg border flex items-center justify-between gap-2"
+               style="border-color: var(--paper-edge); background-color: ${rec ? "var(--seal-red-soft)" : "transparent"};">
+            <div class="min-w-0">
+              <div class="font-bold truncate">
+                <span class="mono mr-1.5" style="color: var(--seal-red);">${ch.code}</span>${ch.title}
+              </div>
+              <div class="mono text-[11px] mt-0.5" style="color: var(--ink-muted);">
+                ${rec ? `열람일: ${rec.visitedAt}` : "아직 펼쳐보지 않은 권"}
+              </div>
+            </div>
+            <span class="mono text-[11px] font-semibold shrink-0"
+                  style="color: ${rec ? "var(--seal-red)" : "var(--ink-muted)"};">
+              ${rec ? "✓ 열람됨" : "미열람"}
+            </span>
+          </div>
+        `;
+      }).join("");
+
+      historyModal.classList.remove("hidden");
+      historyModal.classList.add("flex");
+    }
+
+    document.getElementById("btnHistoryOpen").addEventListener("click", openHistoryModal);
+    document.getElementById("btnHistoryClose").addEventListener("click", () => {
+      historyModal.classList.add("hidden");
+      historyModal.classList.remove("flex");
+    });
+    historyModal.addEventListener("click", (e) => {
+      if (e.target === historyModal) {
+        historyModal.classList.add("hidden");
+        historyModal.classList.remove("flex");
+      }
+    });
+
+    document.getElementById("btnHistoryReset").addEventListener("click", () => {
+      saveReadHistory({});
+      updateHistoryBadge();
+      renderChapterLists();
+      openHistoryModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !historyModal.classList.contains("hidden")) {
+        historyModal.classList.add("hidden");
+        historyModal.classList.remove("flex");
+      }
+    });
+
+    /* ==========================================================================
+       [7] 초기 실행
+       ========================================================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      let savedTheme = "day";
+      try {
+        savedTheme = localStorage.getItem(THEME_KEY) || "day";
+      } catch (e) {}
+      applyTheme(savedTheme);
+      setPerspective("hyunsoo");
+      updateHistoryBadge();
+      renderChapterLists();
+    });
+  </script>
+</body>
+</html>
