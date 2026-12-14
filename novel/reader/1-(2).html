@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>카코토피아 · 리벤지 — 분권 리더 표준 UI/UX</title>
+  <title>카코토피아 (KAKOTOPIA) — 제1부 1-(2) 제2전쟁</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;500;600;700&family=Pretendard:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -474,6 +474,24 @@
       margin-bottom: 6px;
     }
 
+    .gahyun-hand {
+      font-weight: 700;
+      color: var(--accent-crimson);
+    }
+
+    .redacted-mark {
+      background-color: var(--ink-main);
+      color: var(--ink-main);
+      padding: 0 4px;
+      border-radius: 2px;
+      user-select: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .redacted-mark:hover {
+      background-color: var(--accent-crimson-soft);
+      color: var(--accent-crimson);
+    }
+
     /* 인터랙티브 기록 박스 (눌러서 확인) */
     .interactive-artifact {
       margin: 1.8em 0;
@@ -517,6 +535,29 @@
 
     .artifact-reveal { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-paper); }
     .artifact-reveal.hidden { display: none; }
+
+    .blueprint-box {
+      padding: 14px 16px;
+      background-color: var(--paper-bg);
+      border: 1px solid var(--border-paper);
+      border-radius: 7px;
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      line-height: 1.8;
+    }
+
+    .blueprint-stamp {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 2px 8px;
+      border: 1.5px solid var(--accent-crimson);
+      color: var(--accent-crimson);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+    }
 
     /* ==========================================================================
        7. 하단 페이지 넘김 푸터 (← 이전 쪽 | N / M 쪽 | 다음 쪽 →)
@@ -627,8 +668,7 @@
     <div class="top-bar-inner">
       <div class="nav-group">
         <a href="../index.html" class="ui-btn" title="전체 목차집으로 이동">← 목차집 (HOME)</a>
-        <!-- 각 분권에 맞게 텍스트만 수정하세요 (예: 1-(1) · 질문) -->
-        <span class="chapter-pill-static" id="topVolBadge">1-(1) · 질문</span>
+        <span class="chapter-pill-static" id="topVolBadge">1-(2) · 제2전쟁</span>
       </div>
 
       <div class="nav-group">
@@ -637,7 +677,7 @@
         <button type="button" class="ui-btn" id="soundToggleBtn">🔊 지면음</button>
         <button type="button" class="ui-btn" id="themeToggleBtn">🌙 먹지</button>
         <button type="button" class="ui-btn" id="notebookOpenBtn">
-          기록 수첩 <span class="ui-btn-badge" id="clueCountBadge">0</span>
+          기록 수첩 <span class="ui-btn-badge" id="clueCountBadge">0/3</span>
         </button>
       </div>
     </div>
@@ -659,24 +699,24 @@
           <div class="sheet-header">
             <div class="header-left-group">
               <span class="record-tag">《기록번호 404》</span>
-              <span class="sheet-vol-caption" id="sheetVolCaption">1-(1) 「질문 : 첫 출근 · 첫만남 · 회색 동네」</span>
+              <span class="sheet-vol-caption" id="sheetVolCaption">1-(2) 「제2전쟁」</span>
             </div>
-            <span class="part-pill" id="sheetPartPill">제1부 · KAKOTOPIA</span>
+            <span class="part-pill" id="sheetPartPill">제1부 · 1-(2)</span>
           </div>
 
           <!-- ① 속표지 (Chapter Leaf) -->
           <div class="chapter-leaf-box" id="chapterLeafBox" style="display: none;">
-            <div class="leaf-kicker" id="leafKicker">제 1 부 · KAKOTOPIA · 제 1 권</div>
-            <h1 class="leaf-main-title" id="leafMainTitle">질문 : 첫 출근 · 첫만남 · 회색 동네</h1>
-            <p class="leaf-epigraph" id="leafEpigraph">“세상을 바꾸러 가자, 세상을 구하러 가자.”</p>
+            <div class="leaf-kicker" id="leafKicker">제 1 부 · 제 2 권</div>
+            <h1 class="leaf-main-title" id="leafMainTitle">제2전쟁</h1>
+            <p class="leaf-epigraph" id="leafEpigraph">“회복은 늦게 돌아왔다. 상처가 아물 때마다 뼈마디가 먼저 식었다.”</p>
             <div class="leaf-hint">[다음 쪽 →]을 눌러 본문을 펼치십시오</div>
           </div>
 
           <!-- ② 본문 소챕터 표제 -->
           <div class="chapter-title-block" id="chapterTitleBlock">
-            <div class="chapter-kicker" id="chapterKicker">제1부 · 1-(1) · 제1장</div>
-            <h1 class="chapter-main-title" id="chapterMainTitle">I. 질문</h1>
-            <div class="chapter-sub-info" id="chapterSubInfo">소챕터 부제 입력 영역</div>
+            <div class="chapter-kicker" id="chapterKicker">제1부 · 1-(2) 제2전쟁 · I. 평가</div>
+            <h1 class="chapter-main-title" id="chapterMainTitle">1. 11월 분기 능력 평가</h1>
+            <div class="chapter-sub-info" id="chapterSubInfo">강현수 시점 · 11월 마지막 주 수요일 · 지하 2층 제2훈련장</div>
           </div>
 
           <!-- ③ 산문 & 포인트 인용 & 인터랙티브 기록 컨테이너 -->
@@ -685,7 +725,7 @@
           <!-- 하단 페이지 넘김 푸터 -->
           <footer class="sheet-footer">
             <button type="button" class="page-btn" id="prevPageBtn">← 이전 쪽</button>
-            <span class="page-indicator-num" id="pageIndicator">1 / 2 쪽</span>
+            <span class="page-indicator-num" id="pageIndicator">1 / 9 쪽</span>
             <button type="button" class="page-btn primary" id="nextPageBtn">다음 쪽 →</button>
           </footer>
         </div>
@@ -728,47 +768,226 @@
        - stock 종류: 'rough'(미색 갱지), 'tense'(긴장), 'silence'(침묵), 'newsprint'(신문지), 'official'(관공서)
        ========================================================================== */
     const VOLUME_CONFIG = {
-      volKey: '1-1',                                         // localStorage 진척도 키 ('1-1', '1-2', ..., '2-5')
-      topBadge: '1-(1) · 질문',                              // 상단 바 배지 문구
-      partLabel: '제1부 · KAKOTOPIA',                        // 지면 우측 상단 배지 ('제1부 · KAKOTOPIA' 또는 '제2부 · REVENGE')
-      volCaption: '1-(1) 「질문 : 첫 출근 · 첫만남 · 회색 동네」' // 지면 상단 《기록번호 404》 옆 제목
+      volKey: '1-2',
+      topBadge: '1-(2) · 제2전쟁',
+      partLabel: '제1부 · 1-(2)',
+      volCaption: '1-(2) 「제2전쟁」'
+    };
+
+    const CLUE_DATA = {
+      clue1: {
+        prompt: '채선우 팀장의 조언과 태블릿 비고란의 ‘우선’이라는 글자 앞에서, 현수는—',
+        options: [
+          {
+            label: '1. 소매를 내리며 규정 조항을 속으로 되뇌고, ‘우선’이라는 표식의 의미를 캐묻는다.',
+            clueTitle: '단서 I · 부설 연구소 비고란 [비고란 ‘우선’ 표식과 평가 규정 4장 11조]',
+            resultText: '“평가 규정 4장 11조요.” 나는 아문 지 얼마 안 되어 욱신거리는 왼팔 소매를 천천히 내렸다. 팀장은 대답 대신 복도 끝 방화문을 한 번 쳐다보았다. 연구소가 ‘우선’ 순위로 분류하는 건 대개 두 부류였다. 가장 먼저 전선에 세울 소모품이거나, 가장 먼저 해부대에 올릴 표본이거나. 나는 젖은 거즈를 주머니 깊숙이 구겨 넣었다. — 부설 연구소는 강현수의 재생 속도(41초)를 반복 침습으로 측정하고 채혈한 뒤 비고란에 ‘우선’이라 표기했다. 채선우 팀장은 규정 4장 11조를 들어 다음 거부권을 일러주었다.'
+          },
+          {
+            label: '2. 아무 내색 없이 고개만 끄덕이고, 아직 피 냄새가 남은 왼팔을 묵묵히 쥔다.',
+            clueTitle: '단서 I · 41초의 재생 기록 [반복 측정과 은폐된 ‘우선’ 분류]',
+            resultText: '“알겠습니다, 팀장님.” 나는 목소리가 흔들리지 않게 눌러 대답했다. 규정을 들이민다고 해서 이미 태블릿에 찍힌 <span class="redacted-mark">‘우선’</span>이라는 분류가 지워질 리 없었다. 두 번 째어진 왼팔 안쪽이 늦게서야 쓰라렸다. 여기서 버티려면 규정을 외우는 것보다, 다음 칼날이 들어오기 전에 살아남는 편이 빨랐다. — 부설 연구소 연구원들은 41초 만에 아문 상처를 일부러 더 깊게 그어 재측정했다. 현수의 이름 옆에는 외부에 공개되지 않는 ‘우선’ 등급이 찍혀 있었다.'
+          }
+        ]
+      },
+      clue2: {
+        prompt: '조명이 눈을 찌르고 카메라가 구조 동선을 막아선 순간, 현수는—',
+        options: [
+          {
+            label: '1. 어깨로 카메라를 거칠게 밀쳐내며 욕설을 내뱉고 아이부터 끌어낸다.',
+            clueTitle: '단서 II · B구역 생중계 충돌 [구조 현장을 가로막은 홍보팀 카메라]',
+            resultText: '“비켜, 이 개새끼들아!” 나는 피가 뚝뚝 떨어지는 어깨로 카메라 삼각대를 그대로 들이받아 밀쳐냈다. 렌즈가 바닥에 부딪혀 긁히는 소리가 났다. 피디가 헛숨을 들이켜며 뒤로 물러나는 사이, 나는 한 손으로 콘크리트 틈을 더 벌려 아이의 겨드랑이를 잡아챘다. 카메라 프레임 따위에 목숨값을 재단당할 시간은 1초도 없었다. — 붕괴된 상가 아래에서 아이를 구출하던 현수의 앞을 홍보팀 피디와 조명이 가로막으며 연출 각도를 요구했다. 현수는 욕설과 함께 카메라를 밀쳐내고 구조를 강행했다.'
+          },
+          {
+            label: '2. 조명을 등진 채 낮은 욕설을 뱉으며 카메라를 손등으로 쳐내고 슬래브를 들어 올린다.',
+            clueTitle: '단서 II · 생방송 송출 사고 [차단되지 않은 라이브 송출과 현장 갈등]',
+            resultText: '“꺼져, 찍지 말고 비키라고!” 나는 눈을 찌르는 조명 판을 피 묻은 손등으로 후려쳐 꺾어버렸다. 홍보팀 스태프들이 당황해 주춤거리는 틈에 이를 악물고 콘크리트 판을 한 뼘 더 들어 올렸다. 팔뚝 근육이 끊어졌다가 다시 붙는 열기가 치밀었다. 남자와 아이가 틈을 빠져나오는 순간까지 나는 카메라 쪽을 단 한 번도 돌아보지 않았다. — 홍보팀은 구조 현장을 기업 홍보 영상으로 생중계하려 했으나, 현수가 욕설과 함께 촬영 장비를 물리적으로 밀쳐내면서 정제되지 않은 화면이 그대로 송출되었다.'
+          }
+        ]
+      },
+      clue3: {
+        prompt: '중환자실 유리창 앞에서 자신의 살아남은 몸을 마주한 현수는—',
+        options: [
+          {
+            label: '1. ‘순서’라는 잔인한 우연을 삼키며, 형들이 남긴 자리를 끝까지 기억하기로 다짐한다.',
+            clueTitle: '단서 III · 47명 중 22명 [영결식 국화 뒤에 가려진 소모의 순서]',
+            resultText: '가온 형이 손바닥으로 쓸어내린 난간도, 우명 형이 코피를 흘리며 덮어준 방어막도 결국 그들을 지켜주지 못했다. 출력이 낮아서도, 방어막이 약해서도 아니었다. 다만 순서가 그렇게 돌아갔을 뿐이다. 나는 유리창에 닿을 듯 손을 뻗었다가 거두었다. 살아남은 자의 몫은, 이 스물두 개의 이름을 숫자로 지워지게 두지 않는 것이었다. — 본사는 47명 중 22명의 전사를 ‘숭고한 희생’으로 포장했으나, 현수는 가온과 우명의 부재, 중환자실의 가현 선배를 보며 살아남은 순서의 무게를 가슴에 새겼다.'
+          },
+          {
+            label: '2. 다 아물어버린 자신의 왼팔을 내려다보며, 왜 자신만 상처 없이 돌아왔는지 묻는다.',
+            clueTitle: '단서 III · 살아남은 자의 기록 [재생 능력자의 생존과 남겨진 부채감]',
+            resultText: '칼에 베여도 마흔한 초 만에 붙고, 콘크리트에 깔려도 뼈가 다시 맞춰지는 몸. 부설 연구소가 ‘우선’이라 표시했던 그 기이한 회복력 덕분에 나는 오늘도 국화 냄새를 맡으며 걸어 다닌다. 유리창 너머 가현 선배의 얕은 숨소리가 들리는 듯했다. 다음 순서가 오면, 그때는 내가 누구의 앞을 막아설 수 있을까. — 부설 연구소가 ‘우선’으로 분류했던 재생 능력 덕에 현수는 무사히 돌아왔지만, 반쪽만 남은 셔터 경사로와 가온·우명의 빈자리는 지워지지 않는 부채로 남았다.'
+          }
+        ]
+      }
     };
 
     const PAGES = [
-      // 1쪽: 권별 속표지 예시
+      // 1쪽: 속표지
       {
         isLeaf: true,
         chapterCode: '속표지',
-        leafKicker: '제 1 부 · KAKOTOPIA · 제 1 권',
-        leafTitle: '질문 : 첫 출근 · 첫만남 · 회색 동네',
-        leafEpigraph: '“세상을 바꾸러 가자, 세상을 구하러 가자.”',
+        leafKicker: '제 1 부 · 제 2 권',
+        leafTitle: '제2전쟁',
+        leafEpigraph: '“회복은 늦게 돌아왔다. 상처가 아물 때마다 뼈마디가 먼저 식었다.”',
         stock: 'rough'
       },
-      // 2쪽: 일반 본문 + 포인트 박스 + 인터랙티브 기록 예시
+      // 2쪽: I. 평가 — 1. 11월 분기 능력 평가
       {
         isLeaf: false,
-        chapterCode: 'I. 질문',
-        kicker: '제1부 · 1-(1) 질문 · 제1장',
-        title: 'I. 질문',
-        subInfo: '소챕터 부제를 여기에 입력합니다',
+        chapterCode: 'I. 평가',
+        kicker: '제1부 · 1-(2) 제2전쟁 · I. 평가',
+        title: '1. 11월 분기 능력 평가',
+        subInfo: '강현수 시점 · 11월 마지막 주 수요일 · 지하 2층 제2훈련장',
         stock: 'rough',
         showTitleBlock: true,
         html: `
-          <p>이곳에 소설 산문 문단을 넣습니다. 페이지가 열리면 22ms 호흡의 실시간 타이핑 커서와 함께 한 글자씩 출력되며, 본문을 클릭하면 즉시 문장이 완성됩니다.</p>
-          <p class="dialogue">“대사 문단에는 class="dialogue"를 지정합니다.”</p>
+          <p>11월 마지막 주 수요일, 오전 아홉 시. 지하 2층 제2훈련장에는 쇠 냄새와 소독약 냄새가 반씩 섞여 있었다. 분기별 능력 평가는 석 달에 한 번씩 돌아오는 연례행사 같은 것이었지만, 대기석 플라스틱 의자에 앉은 사람들의 어깨는 늘 처음 불려 나온 신입처럼 굳어 있었다.</p>
+          <p>가장 먼저 호명된 건 가현 선배였다. 선배는 중앙 표적대 앞에 서서 한숨 한 번 없이 오른손을 뻗었다. 두께 3센티미터짜리 압연 강판이 하얗게 달아오르더니 촛농처럼 흘러내렸다. 측정관의 태블릿에 붉은 수치가 찍혔다. 출력 상, 열량 초과. 선배는 장갑을 벗으며 손등에 맺힌 땀만 쓱 닦았다.</p>
+          <p>다음은 가온 형이었다. 형은 늘 그렇듯 뒷머리에 덜 씻긴 검은 염색약 자국을 달고 느릿느릿 걸어 나갔다. 형이 손을 대자 굵은 쇠사슬 고리 하나가 소리 없이 뭉개졌다가, 형이 손가락을 까딱하자 다시 원래의 둥근 고리로 되돌아왔다. 단 한 고리. 측정관은 혀를 찼고, 전광판에는 익숙한 글자가 떴다.</p>
           <div class="notebook-excerpt">
-            <span class="note-label">포인트 기록 박스 — 쪽지 · 공책 필적</span>
-            강조하고 싶은 쪽지나 수첩 문구를 이 블록 안에 넣으면 크림슨 세로선과 함께 표시됩니다.
+            <span class="note-label">분기 능력 평가 전광판 기록</span>
+            수검자: 최가온 (현장지원 2팀)<br />
+            판정 결과 — 정밀: 상 / 출력: 하 / 현장 적합도: 보류
           </div>
-          <div class="interactive-artifact">
-            <div class="artifact-header">
-              <span class="artifact-badge">📎 인터랙티브 기록 · 눌러서 확인</span>
-              <button type="button" class="artifact-action-btn" onclick="this.classList.add('unlocked'); this.textContent='확인 완료'; this.closest('.interactive-artifact').querySelector('.artifact-reveal').classList.remove('hidden');">
-                기록 펼치기
-              </button>
-            </div>
-            <div class="artifact-reveal hidden">
-              <p style="margin:0; font-size:14.5px;">독자가 직접 눌러서 해금하는 숨겨진 단서나 메모 내용을 여기에 적습니다.</p>
+          <p>형은 결과표를 보지도 않고 주머니에 손을 찔러 넣은 채 자리로 돌아왔다. 그 뒤를 이은 민석 선배는 허공에 흩어진 실오라기 세 가닥을 한데 엮어 바늘귀에 꿰어 넣었다. 측정관들은 민석 선배의 얇은 손끝을 오래 들여다보았다. 누군가는 깎아내리고, 누군가는 꿰매고, 누군가는 제 살을 깎아 버티는 곳. 이제 마지막 차례가 남았다.</p>
+        `
+      },
+      // 3쪽: I. 평가 — 2. 부설 생명공학연구소와 ‘우선’ 표식
+      {
+        isLeaf: false,
+        chapterCode: 'I. 평가',
+        kicker: '제1부 · 1-(2) 제2전쟁 · I. 평가',
+        title: '2. 부설 생명공학연구소와 ‘우선’ 표식',
+        subInfo: '강현수 시점 · 참관 측정과 평가 규정 4장 11조',
+        stock: 'official',
+        showTitleBlock: true,
+        choiceId: 'clue1',
+        html: `
+          <p class="dialogue">“강현수 씨, 중앙으로.”</p>
+          <p>훈련장 직원 옆에는 평소 보지 못한 흰 가운 차림의 남자 두 명이 서 있었다. 명찰에는 본사 소속이 아니라 ‘부설 생명공학연구소’라는 직인이 찍혀 있었다. 그중 안경을 쓴 연구원이 스테인리스 트레이에서 멸균 포장된 메스를 꺼냈다.</p>
+          <p class="dialogue">“왼팔 걷어주세요. 재생 계수 및 통각 잔존율 측정합니다.”</p>
+          <p>칼날이 왼쪽 팔뚝을 길게 그었다. 살이 벌어지고 붉은 선이 솟았다가, 하얀 김 같은 열기와 함께 피부가 다시 맞붙었다. 연구원의 초시계가 멈췄다. 마흔한 초. 평소보다 삼 초 늦었다. 연구원은 수치를 적더니 고개를 갸웃거렸다.</p>
+          <p class="dialogue">“한 번 더요. 이번엔 깊게.”</p>
+          <p>방금 아문 자리 위로 다시 메스가 들어왔다. 뼈막에 닿을 듯 서늘한 감각이 스쳤고, 이번에는 피가 바닥까지 두 방울 떨어졌다. 뒤이어 굵은 주사바늘이 정맥을 찔러 짙은 혈액 한 통을 뽑아냈다. 연구원의 태블릿 화면이 잠깐 기울었을 때, 현수의 이름 옆 비고란에 찍힌 두 글자가 보였다. 붉은 글씨로 적힌 <span class="redacted-mark">‘우선’</span>이라는 표식이었다.</p>
+          <p>검사를 마치고 차가운 복도로 나왔을 때, 기둥 뒤에 기대서 있던 채선우 팀장이 조용히 다가왔다. 팀장은 현수의 왼팔 소매를 한 번 내려다보고는 낮게 말했다.</p>
+          <p class="dialogue">“다음 분기부터는 부설 연구소 참관 측정은 거부해도 돼요. 본사 평가 규정 4장 11조, 수검자 동의 없는 반복 침습 금지 조항이 있으니까.”</p>
+          <div class="interactive-artifact" data-choice-box="clue1"></div>
+        `
+      },
+      // 4쪽: II. 안개 — 3. 12월 첫 목요일 오전 10시 4분
+      {
+        isLeaf: false,
+        chapterCode: 'II. 안개',
+        kicker: '제1부 · 1-(2) 제2전쟁 · II. 안개',
+        title: '3. 12월 첫 목요일 오전 10시 4분',
+        subInfo: '강현수 시점 · B구역 외곽 시민 대피 지원',
+        stock: 'rough',
+        showTitleBlock: true,
+        html: `
+          <p>12월 첫 목요일, 오전 10시 4분. 겨울 하늘 한가운데서 붉고 하얀 꽃빛이 소리 없이 터졌다. 사이렌이 울리기도 전에 도심 남쪽 지평선에서 짙고 하얀 안개가 밀려와 고층 빌딩의 허리를 삼켰다. 제2전쟁의 시작이었다.</p>
+          <p>비상 소집령이 떨어지자마자 현장지원팀은 B구역 시민 대피 지원에 투입되었다. 이상한 건 출동 차량에 본사 홍보팀 피디와 카메라, 반사판 조명 스태프가 함께 올라탔다는 점이었다. “위기 상황 속 기업의 사회적 책무”를 생중계로 송출한다는 위쪽 지시였다.</p>
+          <p>안개는 매캐한 쇳가루 맛을 품고 골목마다 차올랐다. 아수라장 속에서도 각자의 방식은 분명했다. 가온 형은 무너진 육교의 휘어진 철제 난간을 맨손바닥으로 쭉 쓸어내려 사람들이 잡을 수 있는 매끈한 손잡이로 깎아냈고, 상가 입구를 막은 묵직한 철제 셔터를 반쯤 구부려 노약자들이 기어오를 수 있는 경사로로 세웠다. ‘출력 하’라던 형의 손끝이 수십 명의 발길을 열고 있었다.</p>
+          <p>큰길 쪽에서는 우명 형이 두 팔을 벌린 채 서 있었다. 대피 버스 두 대 위로 투명하고 두꺼운 공기 방어막이 돔처럼 덮여 있었다. 위에서 떨어지는 콘크리트 파편들이 방어막에 부딪힐 때마다 둔탁한 굉음이 울렸고, 그때마다 우명 형의 코밑으로 붉은 코피가 흘러내렸다.</p>
+        `
+      },
+      // 5쪽: II. 안개 — 4. 상가 뒤편의 조명과 카메라
+      {
+        isLeaf: false,
+        chapterCode: 'II. 안개',
+        kicker: '제1부 · 1-(2) 제2전쟁 · II. 안개',
+        title: '4. 상가 뒤편의 조명과 카메라',
+        subInfo: '강현수 시점 · B구역 붕괴 골목',
+        stock: 'tense',
+        showTitleBlock: true,
+        choiceId: 'clue2',
+        html: `
+          <p class="dialogue">“저쪽! 상가 뒤편 골목에 사람 있어요!”</p>
+          <p>반쯤 주저앉은 3층 상가 뒤편, 기울어진 콘크리트 슬래브 아래로 남자의 어깨와 그 품에 안긴 어린아이의 운동화가 보였다. 2차 붕괴 진동이 발바닥을 울렸다. 현수는 망설임 없이 콘크리트 판 밑으로 양팔을 깊숙이 밀어 넣었다. 손목 뼈가 비틀리고 팔뚝 피부가 찢어지는 소리가 났지만, 버텨야 들어 올릴 수 있었다.</p>
+          <p>그 순간, 눈앞에서 하얀 LED 조명이 정면으로 터졌다. 시야가 하얗게 날아갔다. 찢어진 팔에서 흐르는 피와 흙먼지 사이로, 홍보팀 피디가 카메라 앵글을 손짓하며 외쳤다.</p>
+          <p class="dialogue">“현수 씨! 고개 조금만 이쪽으로 돌려주세요! 표정 보여야 그림 살아요, 조금만 왼쪽으로!”</p>
+          <p>카메라 렌즈가 아이의 머리 바로 위, 현수의 앞길을 가로막았다.</p>
+          <div class="interactive-artifact" data-choice-box="clue2"></div>
+        `
+      },
+      // 6쪽: II. 안개 — 5. 생방송 파문과 반쪽 남은 셔터
+      {
+        isLeaf: false,
+        chapterCode: 'II. 안개',
+        kicker: '제1부 · 1-(2) 제2전쟁 · II. 안개',
+        title: '5. 생방송 파문과 반쪽 남은 셔터',
+        subInfo: '강현수 시점 · 사흘 뒤 본사 공문과 끊긴 무전',
+        stock: 'newsprint',
+        showTitleBlock: true,
+        html: `
+          <p>문제는 그 카메라의 송출 스위치가 꺼지지 않은 상태였다는 것이었다. 피투성이가 된 현장 요원이 카메라를 밀쳐내며 욕설을 뱉는 장면은 편집 없이 그대로 전파를 탔다. 당일 저녁 뉴스와 포털 메인에는 구조된 아이 대신 ‘통제 불능 능력자의 욕설 생방송 사고’라는 자막이 걸렸다.</p>
+          <p>사흘 뒤, 현수가 출연하기로 되어 있던 공익 캠페인 광고 계약이 전격 취소되었다. 본사 홍보실에서 내려온 공문에는 단 한 줄의 사유가 적혀 있었다.</p>
+          <div class="notebook-excerpt">
+            <span class="note-label">본사 홍보실 광고 노출 보류 통지서</span>
+            사유: 대외 이미지 재정비 및 <span class="redacted-mark">생중계 편집 지시 불이행</span>에 따른 노출 보류
+          </div>
+          <p>현수는 공문 종이를 접어 주머니에 넣었다. 광고 위약금이나 징계는 아무래도 좋았다. 진짜 이상한 건 통신망이었다. 안개가 짙어진 정오 무렵부터 B구역에 남아 있던 가온 형과 우명 형의 무전이 동시에 끊겨 있었다.</p>
+          <p>해가 붉게 기울 무렵, 현수는 붕괴 잔해를 헤치고 다시 B구역 골목으로 들어섰다. 안개는 옅어져 있었지만 거리는 비정상적으로 조용했다. 그리고 오전 내내 사람들이 기어오르던 상가 입구 앞에서 걸음이 멈췄다. 가온 형이 구부려 세워 두었던 철제 셔터 경사로는, 반쪽은 시커먼 쇠로 남아 있고 나머지 반쪽은 바람에 흩날리는 회색 모래처럼 부서져 내린 채 서 있었다. 형들의 기척은 어디에도 없었다.</p>
+        `
+      },
+      // 7쪽: III. 빈자리 — 6. 스물둘이라는 숫자
+      {
+        isLeaf: false,
+        chapterCode: 'III. 빈자리',
+        kicker: '제1부 · 1-(2) 제2전쟁 · III. 빈자리',
+        title: '6. 스물둘이라는 숫자',
+        subInfo: '강현수 시점 · 임시 의무 천막과 본사 발표문',
+        stock: 'silence',
+        showTitleBlock: true,
+        html: `
+          <p>운동장 한복판에 세워진 임시 의무 천막 안은 소독약 대신 젖은 흙과 피 냄새로 가득했다. 현수는 간이침대 끝에 걸터앉아 다 아문 왼팔을 멍하니 내려다보았다. 상처는 흔적도 없이 매끈했지만, 손끝은 얼음장처럼 식어 있었다.</p>
+          <p>다음 날 아침, 본사 중앙 전광판과 사내 게시판에 제2전쟁 1차 피해 집계 발표문이 게시되었다.</p>
+          <div class="notebook-excerpt">
+            <span class="note-label">제2전쟁 1차 교전 및 대피 작전 결과 보고</span>
+            — 투입 현장 능력자 총원: 47명<br />
+            — 전사 및 실종 처리: 22명<br />
+            — 명단: … 최가온, 남우명 …
+          </div>
+          <p>스물둘. 마흔일곱 명 가운데 거의 절반이었다. 종이 위에서는 단 두 줄의 활자로 나란히 놓인 이름이었다. 최가온. 남우명.</p>
+          <p>임시 분향소 제단 위에 올라간 가온 형의 영정 사진은 입사 첫날 인사팀에서 찍은 증명사진이었다. 평소 늘 뒷머리에 덜 씻긴 염색약을 묻히고 다니던 사람인데, 사진 속 형은 머리 뿌리까지 티 하나 없이 새까맣게 염색된 단정한 얼굴로 정면을 보고 있었다. 그 낯선 단정함이 오히려 가슴을 찔렀다.</p>
+        `
+      },
+      // 8쪽: III. 빈자리 — 7. 합동 영결식과 중환자실 유리창
+      {
+        isLeaf: false,
+        chapterCode: 'III. 빈자리',
+        kicker: '제1부 · 1-(2) 제2전쟁 · III. 빈자리',
+        title: '7. 합동 영결식과 중환자실 유리창',
+        subInfo: '강현수 시점 · 사흘 뒤 본사 대강당과 부속 병원',
+        stock: 'silence',
+        showTitleBlock: true,
+        choiceId: 'clue3',
+        html: `
+          <p>사흘 뒤 본사 대강당에서 합동 영결식이 열렸다. 정문에서 별관 로비까지 하얀 국화 화환이 끝도 없이 늘어섰다. 본사 임원들은 검은 양복 깃에 근조 리본을 달고 나와 ‘숭고한 희생’과 ‘시민의 방패’를 읊었다. 카메라 플래시가 조용히 터졌다.</p>
+          <p>영결식이 끝난 뒤, 현수는 부속 병원 중환자실 유리창 앞에 섰다. 안쪽 침대에는 전신에 화상 거즈를 감은 가현 선배가 산소호흡기를 단 채 누워 있었다. 강판을 녹이던 선배의 오른손은 두꺼운 붕대 속에서 미동도 없었다.</p>
+          <p>유리창에 비친 자신의 얼굴을 보며 현수는 문득 그날 지하 훈련장의 호명 순서를 떠올렸다. 가현 선배, 가온 형, 민석 선배, 그리고 마지막 강현수. 그때는 가장 늦게 불렸고, 이번에는 혼자 멀쩡한 몸으로 유리창 밖에 서 있었다.</p>
+          <div class="interactive-artifact" data-choice-box="clue3"></div>
+        `
+      },
+      // 9쪽: III. 빈자리 — 8. 기록 매듭
+      {
+        isLeaf: false,
+        chapterCode: 'III. 빈자리',
+        kicker: '제1부 · 1-(2) 제2전쟁 · 기록 매듭',
+        title: '8. 비어 있는 두 개의 사물함',
+        subInfo: '강현수 시점 · 그날 이후',
+        stock: 'silence',
+        showTitleBlock: true,
+        html: `
+          <p>국화 향기는 일주일이 지나도록 별관 복도에서 빠지지 않았다.</p>
+          <p>비어 있는 두 개의 사물함 앞을 지나칠 때마다, 현수는 뒷주머니에 접어 넣은 수첩의 모서리를 한 번씩 만져 보았다. 평가실의 메스, 안개 속의 카메라, 그리고 본사 발표문에 적힌 스물둘이라는 숫자. 모든 기록은 종이 위에 남았고, 종이 뒷면에는 지워지지 않는 잉크가 배어 있었다.</p>
+          <div class="notebook-excerpt" style="margin-top:2.2em;">
+            <span class="note-label">제1부 · 1-(2) 「제2전쟁」 강현수 시점 기록 매듭</span>
+            평가실의 메스, 안개 속의 카메라, 그리고 스물둘이라는 숫자가 수첩에 남았습니다.<br />
+            다음 권 예고 · <strong>1-(3) 정기 검진 · 검은 우산</strong> : 4월 본사 7층 연구소 · 비 오는 밤의 우산
+            <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+              <a href="../1-1/index.html" class="ui-btn">← 이전 챕터 1-(1)</a>
+              <a href="../1-3/index.html" class="ui-btn active">다음 챕터 · 1-(3) 〈정기 검진 · 검은 우산〉 →</a>
             </div>
           </div>
         `
@@ -776,12 +995,19 @@
     ];
 
     const CHAPTER_TOC = [
-      { code: '속표지', title: '속표지 · 권 표제', desc: '표제지 열람', pageIndex: 0 },
-      { code: 'I. 질문', title: 'I. 질문', desc: '첫 번째 소챕터 시작', pageIndex: 1 }
+      { code: '속표지', title: '1-(2) 속표지 · 제2전쟁', desc: '제2권 표제지 · “회복은 늦게 돌아왔다. 상처가 아물 때마다 뼈마디가 먼저 식었다.”', pageIndex: 0 },
+      { code: 'I. 평가', title: 'I. 평가 — 1. 11월 분기 능력 평가', desc: '강현수 시점 · 11월 마지막 주 수요일 · 지하 2층 제2훈련장', pageIndex: 1 },
+      { code: 'I. 평가', title: 'I. 평가 — 2. 부설 생명공학연구소와 ‘우선’ 표식', desc: '강현수 시점 · 참관 측정과 평가 규정 4장 11조, 첫 번째 선택 기록', pageIndex: 2 },
+      { code: 'II. 안개', title: 'II. 안개 — 3. 12월 첫 목요일 오전 10시 4분', desc: '강현수 시점 · B구역 외곽 시민 대피 지원', pageIndex: 3 },
+      { code: 'II. 안개', title: 'II. 안개 — 4. 상가 뒤편의 조명과 카메라', desc: '강현수 시점 · B구역 붕괴 골목, 두 번째 선택 기록', pageIndex: 4 },
+      { code: 'II. 안개', title: 'II. 안개 — 5. 생방송 파문과 반쪽 남은 셔터', desc: '강현수 시점 · 사흘 뒤 본사 공문과 끊긴 무전', pageIndex: 5 },
+      { code: 'III. 빈자리', title: 'III. 빈자리 — 6. 스물둘이라는 숫자', desc: '강현수 시점 · 임시 의무 천막과 본사 발표문', pageIndex: 6 },
+      { code: 'III. 빈자리', title: 'III. 빈자리 — 7. 합동 영결식과 중환자실 유리창', desc: '강현수 시점 · 사흘 뒤 본사 대강당과 부속 병원, 세 번째 선택 기록', pageIndex: 7 },
+      { code: 'III. 빈자리', title: 'III. 빈자리 — 8. 비어 있는 두 개의 사물함', desc: '강현수 시점 · 그날 이후, 기록 매듭', pageIndex: 8 }
     ];
 
     /* ==========================================================================
-       [공통 UI/UX 엔진] 수정 없이 그대로 사용하세요
+       [공통 UI/UX 엔진]
        ========================================================================== */
     const FONT_STEPS = [
       { label: '가 · 작게', size: '15.8px' },
@@ -789,7 +1015,12 @@
       { label: '가 · 크게', size: '19.5px' }
     ];
 
-    const state = { currentPage: 0, fontIdx: 1, soundEnabled: true };
+    const state = {
+      currentPage: 0,
+      fontIdx: 1,
+      soundEnabled: true,
+      choices: { clue1: null, clue2: null, clue3: null }
+    };
 
     function loadSavedState() {
       try {
@@ -811,6 +1042,80 @@
         if (pct >= prev) progress[VOLUME_CONFIG.volKey] = pct;
         localStorage.setItem('kakotopia_read_progress', JSON.stringify(progress));
       } catch (e) {}
+    }
+
+    function updateClueUI() {
+      const count = Object.values(state.choices).filter(v => v !== null).length;
+      document.getElementById('clueCountBadge').textContent = `${count}/3`;
+    }
+
+    function renderInteractiveArtifacts(container) {
+      container.querySelectorAll('[data-choice-box]').forEach(box => {
+        const cid = box.getAttribute('data-choice-box');
+        const info = CLUE_DATA[cid];
+        if (!info) return;
+        const pickedIdx = state.choices[cid];
+        const optionsHtml = info.options.map((opt, idx) => `
+          <button type="button"
+                  class="artifact-action-btn ${pickedIdx === idx ? 'unlocked' : ''}"
+                  style="display:block; width:100%; text-align:left; margin-top:8px; line-height:1.55;"
+                  data-pick-clue="${cid}" data-pick-idx="${idx}">
+            ${opt.label}
+          </button>
+        `).join('');
+
+        const revealHtml = pickedIdx !== null
+          ? `<div class="artifact-reveal">
+               <div class="blueprint-box">
+                 <div class="artifact-badge" style="margin-bottom:6px;">📓 ${info.options[pickedIdx].clueTitle}</div>
+                 <div>${info.options[pickedIdx].resultText}</div>
+                 ${info.postHtml || ''}
+                 <span class="blueprint-stamp">기록 수첩 등재 완료</span>
+               </div>
+             </div>`
+          : '';
+
+        box.innerHTML = `
+          <div class="artifact-header">
+            <span class="artifact-badge">INTERACTIVE NOTE · 선택과 기록</span>
+            <span style="font-size:12px; color:var(--ink-sub);">${pickedIdx !== null ? '단서 기록 완료' : '선택 시 수첩에 기록됨'}</span>
+          </div>
+          <div style="font-size:14.5px; line-height:1.7; color:var(--ink-main); margin-bottom:4px;">${info.prompt}</div>
+          ${optionsHtml}
+          ${revealHtml}
+        `;
+      });
+    }
+
+    function renderNotebookModal() {
+      const box = document.getElementById('notebookListContainer');
+      const count = Object.values(state.choices).filter(v => v !== null).length;
+      const entries = Object.keys(CLUE_DATA).map((cid, i) => {
+        const pickedIdx = state.choices[cid];
+        const info = CLUE_DATA[cid];
+        if (pickedIdx === null) {
+          return `
+            <div class="blueprint-box" style="opacity:0.75; border-style:dashed;">
+              <div class="artifact-badge">🔒 미해금 단서 0${i + 1}</div>
+              <div style="font-size:13px; color:var(--ink-sub); margin-top:4px;">본문 중 선택지를 고르면 현장 기록 수첩에 등재됩니다.</div>
+            </div>
+          `;
+        }
+        const opt = info.options[pickedIdx];
+        return `
+          <div class="blueprint-box">
+            <div class="artifact-badge">📓 ${opt.clueTitle}</div>
+            <div style="margin-top:6px;">${opt.resultText}</div>
+          </div>
+        `;
+      }).join('');
+
+      box.innerHTML = `
+        <p style="font-size:13.5px; color:var(--ink-sub); margin:0;">
+          1-(2) 「제2전쟁」에서 해금한 현장 단서 (${count} / 3)
+        </p>
+        ${entries}
+      `;
     }
 
     /* Web Audio API 절차적 종이 넘김 & 타건음 */
@@ -944,7 +1249,7 @@
     };
 
     /* 페이지 렌더링 */
-    function renderPage(index, direction = null) {
+    function renderPage(index, direction = null, skipTyping = false) {
       if (index < 0 || index >= PAGES.length) return;
       TypingEngine.stop();
       if (direction) {
@@ -979,14 +1284,19 @@
           document.getElementById('chapterSubInfo').textContent = page.subInfo;
         }
         proseContainer.innerHTML = page.html;
-        TypingEngine.start(proseContainer);
+        renderInteractiveArtifacts(proseContainer);
+        if (!skipTyping) {
+          TypingEngine.start(proseContainer);
+        }
       }
 
       document.getElementById('pageIndicator').textContent = `${index + 1} / ${PAGES.length} 쪽`;
       document.getElementById('prevPageBtn').disabled = index === 0;
       document.getElementById('nextPageBtn').disabled = index === PAGES.length - 1;
       syncReadProgress();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (!skipTyping) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
 
     function updateThemeButtonUI() {
@@ -1007,9 +1317,20 @@
       document.getElementById('sheetVolCaption').textContent = VOLUME_CONFIG.volCaption;
 
       loadSavedState();
+      updateClueUI();
       renderPage(0, null);
 
       document.getElementById('proseContainer').addEventListener('click', (e) => {
+        const pickBtn = e.target.closest('[data-pick-clue]');
+        if (pickBtn) {
+          const cid = pickBtn.getAttribute('data-pick-clue');
+          const idx = Number(pickBtn.getAttribute('data-pick-idx'));
+          state.choices[cid] = idx;
+          updateClueUI();
+          renderPage(state.currentPage, null, true);
+          showToast('기록 수첩에 단서가 저장되었습니다.');
+          return;
+        }
         if (!e.target.closest('button, a') && TypingEngine.active) TypingEngine.skip();
       });
 
@@ -1041,7 +1362,7 @@
       document.getElementById('tocOpenBtn').addEventListener('click', () => {
         const box = document.getElementById('tocListContainer');
         box.innerHTML = CHAPTER_TOC.map(ch => `
-          <button type="button" class="toc-item ${PAGES[state.currentPage].chapterCode === ch.code ? 'current' : ''}"
+          <button type="button" class="toc-item ${state.currentPage === ch.pageIndex ? 'current' : ''}"
             onclick="document.getElementById('tocModal').classList.remove('open'); renderPage(${ch.pageIndex}, 'next');">
             <div>
               <div class="toc-item-title">${ch.title}</div>
@@ -1054,6 +1375,7 @@
       });
 
       document.getElementById('notebookOpenBtn').addEventListener('click', () => {
+        renderNotebookModal();
         document.getElementById('notebookModal').classList.add('open');
       });
 
