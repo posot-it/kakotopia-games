@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>카코토피아 · 리벤지 — 제2부 2-(5) 목소리 · 완결</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;500;600;700&family=Pretendard:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. 《기록번호 404》 종이 물성 & 5단계 지질(Paper Stock) 변수
+       ========================================================================== */
+    :root {
+      --desk-bg: #E7E3DA;
+      --paper-bg: #F2EFE9;
+      --paper-edge: #E5E0D5;
+      --paper-card: #EAE5DB;
+      --ink-main: #2B2927;
+      --ink-sub: #6E6A63;
+      --ink-faint: #9B958C;
+      --accent-crimson: #8B3A3A;
+      --accent-crimson-soft: rgba(139, 58, 58, 0.10);
+      --accent-crimson-border: rgba(139, 58, 58, 0.34);
+      --border-paper: rgba(43, 41, 39, 0.14);
+      --rule-line: rgba(43, 41, 39, 0.16);
+      --notebook-rule: rgba(43, 41, 39, 0.048);
+      --stack-edge-a: #E3DDD2;
+      --stack-edge-b: #D8D1C4;
+      --stack-edge-c: #CDC5B7;
+      --stack-groove: rgba(43, 41, 39, 0.17);
+      --shadow-book:
+        3px 0 0 var(--stack-edge-a),
+        4px 0 0 var(--stack-groove),
+        7px 0 0 var(--stack-edge-b),
+        8px 0 0 var(--stack-groove),
+        11px 0 0 var(--stack-edge-c),
+        12px 0 0 var(--stack-groove),
+        16px 22px 44px rgba(34, 30, 24, 0.19),
+        0 6px 14px rgba(34, 30, 24, 0.09);
+      --font-serif: 'Noto Serif KR', 'Gowun Batang', Georgia, serif;
+      --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      --reader-font-size: 17.5px;
+      --reader-line-height: 2.0;
+      --sheet-pad-x: 44px;
+    }
+
+    /* 5단계 지질(Paper Stock) — 주간 모드 */
+    .paper-sheet[data-stock="rough"]     { --paper-bg: #F2EFE9; --paper-card: #EAE5DB; --sheet-pad-x: 44px; --reader-line-height: 2.00; }
+    .paper-sheet[data-stock="tense"]     { --paper-bg: #ECE7DC; --paper-card: #E2DCD0; --sheet-pad-x: 32px; --reader-line-height: 1.90; }
+    .paper-sheet[data-stock="silence"]   { --paper-bg: #F6F4EF; --paper-card: #EFECE4; --sheet-pad-x: 56px; --reader-line-height: 2.16; }
+    .paper-sheet[data-stock="newsprint"] { --paper-bg: #E7E8E6; --paper-card: #DCDEDB; --sheet-pad-x: 38px; --reader-line-height: 1.96; }
+    .paper-sheet[data-stock="official"]  { --paper-bg: #F8F7F4; --paper-card: #EFECE6; --sheet-pad-x: 44px; --reader-line-height: 2.00; }
+
+    /* 야간 먹지 테마 (일체형 다크 지면 + 우측 페이지 스택 입체감) */
+    body.theme-carbon {
+      --desk-bg: #131416;
+      --paper-bg: #1C1E22;
+      --paper-edge: #24272C;
+      --paper-card: #22252A;
+      --ink-main: #DFDDD7;
+      --ink-sub: #95928A;
+      --ink-faint: #67645E;
+      --accent-crimson: #C85A53;
+      --accent-crimson-soft: rgba(200, 90, 83, 0.14);
+      --accent-crimson-border: rgba(200, 90, 83, 0.42);
+      --border-paper: rgba(223, 221, 215, 0.12);
+      --rule-line: rgba(223, 221, 215, 0.15);
+      --notebook-rule: rgba(255, 255, 255, 0.036);
+      --stack-edge-a: #23262B;
+      --stack-edge-b: #1E2025;
+      --stack-edge-c: #191B1F;
+      --stack-groove: rgba(0, 0, 0, 0.58);
+      --shadow-book:
+        3px 0 0 var(--stack-edge-a),
+        4px 0 0 var(--stack-groove),
+        7px 0 0 var(--stack-edge-b),
+        8px 0 0 var(--stack-groove),
+        11px 0 0 var(--stack-edge-c),
+        12px 0 0 var(--stack-groove),
+        18px 26px 52px rgba(0, 0, 0, 0.62),
+        0 6px 16px rgba(0, 0, 0, 0.44);
+    }
+    body.theme-carbon .paper-sheet[data-stock="rough"]     { --paper-bg: #1C1E22; --paper-card: #23262B; }
+    body.theme-carbon .paper-sheet[data-stock="tense"]     { --paper-bg: #191A1D; --paper-card: #202226; }
+    body.theme-carbon .paper-sheet[data-stock="silence"]   { --paper-bg: #1F2126; --paper-card: #26292F; }
+    body.theme-carbon .paper-sheet[data-stock="newsprint"] { --paper-bg: #1B1D20; --paper-card: #222529; }
+    body.theme-carbon .paper-sheet[data-stock="official"]  { --paper-bg: #202328; --paper-card: #272B31; }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--desk-bg);
+      color: var(--ink-main);
+      font-family: var(--font-sans);
+      transition: background-color 0.28s ease, color 0.28s ease;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       2. 상단 책갈피 네비게이션 바
+       ========================================================================== */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--desk-bg);
+      border-bottom: 1px solid var(--border-paper);
+      padding: 10px 16px;
+      transition: background-color 0.28s ease, border-color 0.28s ease;
+    }
+
+    .top-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .ui-btn {
+      appearance: none;
+      border: 1px solid var(--border-paper);
+      background-color: var(--paper-bg);
+      color: var(--ink-main);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.1s ease;
+      line-height: 1.2;
+    }
+    .ui-btn:hover { border-color: var(--accent-crimson-border); background-color: var(--paper-card); }
+    .ui-btn:active { transform: translateY(1px); }
+    .ui-btn.active { background-color: var(--accent-crimson); border-color: var(--accent-crimson); color: #F7F4EE; font-weight: 600; }
+
+    .ui-btn-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background-color: var(--accent-crimson-soft);
+      color: var(--accent-crimson);
+    }
+
+    .chapter-pill-static {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background-color: var(--paper-card);
+      border: 1px solid var(--border-paper);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-crimson);
+    }
+
+    /* ==========================================================================
+       3. 책상 위 종이책 스테이지 (줄노트 가로줄 + 좌측 책등 + 우측 페이지 스택)
+       ========================================================================== */
+    .desk-stage {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 22px 14px 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .book-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 780px;
+      padding-right: 12px;
+    }
+
+    .paper-sheet {
+      position: relative;
+      width: 100%;
+      height: auto;
+      min-height: 520px;
+      background-color: var(--paper-bg);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        var(--notebook-rule) 31px,
+        var(--notebook-rule) 32px
+      );
+      background-position: 0 22px;
+      border: 1px solid var(--border-paper);
+      border-radius: 4px 10px 10px 4px;
+      box-shadow: var(--shadow-book);
+      padding: 30px calc(var(--sheet-pad-x) + 6px) 28px calc(var(--sheet-pad-x) + 18px);
+      overflow: hidden;
+      transition: background-color 0.34s ease, border-color 0.28s ease, padding 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* 좌측 제본 곡률 음영 & 페이드아웃 */
+    .book-spine-curve {
+      position: absolute;
+      top: 0; bottom: 0; left: 0;
+      width: 34px;
+      pointer-events: none;
+      z-index: 5;
+      background: linear-gradient(
+        90deg,
+        rgba(20, 18, 16, 0.22) 0%,
+        rgba(20, 18, 16, 0.11) 24%,
+        rgba(255, 255, 255, 0.08) 48%,
+        rgba(20, 18, 16, 0.05) 74%,
+        rgba(20, 18, 16, 0.0) 100%
+      );
+      border-right: 1px solid rgba(43, 41, 39, 0.07);
+    }
+    body.theme-carbon .book-spine-curve {
+      background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.48) 0%,
+        rgba(0, 0, 0, 0.25) 26%,
+        rgba(255, 255, 255, 0.03) 50%,
+        rgba(0, 0, 0, 0.12) 76%,
+        rgba(0, 0, 0, 0.0) 100%
+      );
+      border-right: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .book-left-fade {
+      position: absolute;
+      top: 0; bottom: 0; left: 34px;
+      width: 20px;
+      pointer-events: none;
+      z-index: 4;
+      background: linear-gradient(90deg, rgba(43, 41, 39, 0.038) 0%, rgba(43, 41, 39, 0) 100%);
+    }
+    body.theme-carbon .book-left-fade {
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    /* 우측 가장자리 종이 곡률 및 스택 명암 */
+    .book-right-edge-shade {
+      position: absolute;
+      top: 0; bottom: 0; right: 0;
+      width: 30px;
+      pointer-events: none;
+      z-index: 4;
+      background: linear-gradient(
+        270deg,
+        rgba(43, 41, 39, 0.12) 0%,
+        rgba(43, 41, 39, 0.045) 32%,
+        rgba(255, 255, 255, 0.14) 56%,
+        rgba(43, 41, 39, 0.0) 100%
+      );
+      border-left: 1px solid rgba(43, 41, 39, 0.04);
+    }
+    body.theme-carbon .book-right-edge-shade {
+      background: linear-gradient(
+        270deg,
+        rgba(0, 0, 0, 0.44) 0%,
+        rgba(0, 0, 0, 0.18) 34%,
+        rgba(255, 255, 255, 0.025) 56%,
+        rgba(0, 0, 0, 0.0) 100%
+      );
+      border-left: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .foreground-content { position: relative; z-index: 3; display: flex; flex-direction: column; }
+    .foreground-content.turn-next { animation: subtleTurnNext 0.28s cubic-bezier(0.22, 0.85, 0.36, 1); }
+    .foreground-content.turn-prev { animation: subtleTurnPrev 0.28s cubic-bezier(0.22, 0.85, 0.36, 1); }
+
+    @keyframes subtleTurnNext {
+      0% { opacity: 0.28; transform: translateX(16px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes subtleTurnPrev {
+      0% { opacity: 0.28; transform: translateX(-16px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ==========================================================================
+       4. 지면 상단 러닝 헤더 (《기록번호 404》 + 권 표제 | 우측 제N부 배지)
+       ========================================================================== */
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--rule-line);
+      font-size: 12.5px;
+      color: var(--ink-sub);
+    }
+
+    .header-left-group { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .record-tag {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-sub);
+      letter-spacing: 0.01em;
+    }
+
+    .sheet-vol-caption {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      color: var(--ink-main);
+      font-weight: 500;
+    }
+
+    .part-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 5px;
+      background-color: var(--accent-crimson-soft);
+      border: 1px solid var(--accent-crimson-border);
+      color: var(--accent-crimson);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    /* ==========================================================================
+       5. 권별 속표지 (Chapter Leaf)
+       ========================================================================== */
+    .chapter-leaf-box {
+      padding: 72px 20px 68px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .leaf-kicker {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--accent-crimson);
+      margin-bottom: 18px;
+    }
+
+    .leaf-main-title {
+      font-family: var(--font-serif);
+      font-size: 27px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--ink-main);
+      margin: 0 0 26px;
+      word-break: keep-all;
+    }
+
+    .leaf-epigraph {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 16.5px;
+      line-height: 1.8;
+      color: var(--ink-sub);
+      margin: 0 0 32px;
+      max-width: 520px;
+      word-break: keep-all;
+    }
+
+    .leaf-hint { font-family: var(--font-sans); font-size: 12.5px; color: var(--ink-faint); letter-spacing: 0.03em; }
+
+    /* ==========================================================================
+       6. 본문 표제 · 산문 조판 · 포인트 인용 박스 · 실시간 타이핑 커서
+       ========================================================================== */
+    .chapter-title-block {
+      margin-bottom: 26px;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--border-paper);
+    }
+
+    .chapter-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--accent-crimson);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .chapter-main-title {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink-main);
+      margin: 0;
+    }
+
+    .chapter-sub-info { margin-top: 6px; font-size: 13px; color: var(--ink-sub); }
+
+    .prose-body {
+      font-family: var(--font-serif);
+      font-size: var(--reader-font-size);
+      line-height: var(--reader-line-height);
+      color: var(--ink-main);
+      word-break: keep-all;
+      letter-spacing: -0.008em;
+    }
+
+    .prose-body.is-typing { cursor: pointer; }
+    .prose-body p { margin: 0 0 1.35em; text-align: justify; }
+    .prose-body p.dialogue { margin: 1.15em 0; padding-left: 0.1em; }
+    .prose-body p.thought { color: var(--ink-sub); }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      background-color: var(--accent-crimson);
+      vertical-align: text-bottom;
+      margin-left: 2px;
+      animation: cursorBlink 0.75s step-end infinite;
+    }
+    @keyframes cursorBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    .block-pending { opacity: 0; transform: translateY(6px); pointer-events: none; }
+    .block-revealed { opacity: 1; transform: translateY(0); transition: opacity 0.35s ease, transform 0.35s ease; }
+
+    .scene-break {
+      margin: 2.2em auto;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      letter-spacing: 0.55em;
+      color: var(--ink-faint);
+      user-select: none;
+    }
+
+    /* 공책 / 쪽지 포인트 인용 박스 */
+    .notebook-excerpt {
+      margin: 1.6em 0;
+      padding: 16px 20px;
+      background-color: var(--paper-card);
+      border-left: 3px solid var(--accent-crimson);
+      border-radius: 0 8px 8px 0;
+      font-family: var(--font-serif);
+      font-size: calc(var(--reader-font-size) * 0.94);
+      line-height: 1.85;
+      color: var(--ink-main);
+    }
+
+    .notebook-excerpt .note-label {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent-crimson);
+      margin-bottom: 6px;
+    }
+
+    /* 인터랙티브 기록 박스 (눌러서 확인) */
+    .interactive-artifact {
+      margin: 1.8em 0;
+      padding: 18px 20px;
+      background-color: var(--paper-card);
+      border: 1px dashed var(--accent-crimson-border);
+      border-radius: 10px;
+    }
+
+    .artifact-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .artifact-badge {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-crimson);
+    }
+
+    .artifact-action-btn {
+      appearance: none;
+      border: 1px solid var(--accent-crimson);
+      background-color: var(--paper-bg);
+      color: var(--accent-crimson);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .artifact-action-btn:hover,
+    .artifact-action-btn.unlocked { background-color: var(--accent-crimson); color: #F7F4EE; }
+
+    .artifact-reveal { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-paper); }
+    .artifact-reveal.hidden { display: none; }
+
+    .blueprint-box {
+      padding: 14px 16px;
+      background-color: var(--paper-bg);
+      border: 1px solid var(--border-paper);
+      border-radius: 7px;
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      line-height: 1.8;
+    }
+
+    .blueprint-stamp {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 2px 8px;
+      border: 1.5px solid var(--accent-crimson);
+      color: var(--accent-crimson);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .completion-card {
+      padding: 22px 20px;
+      border: 1.5px solid var(--accent-crimson);
+      border-radius: 10px;
+      background-color: var(--paper-card);
+    }
+
+    .completion-stamp {
+      display: inline-block;
+      padding: 4px 10px;
+      border: 1.5px solid var(--accent-crimson);
+      color: var(--accent-crimson);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    .completion-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+
+    .completion-meta {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      line-height: 1.85;
+      color: var(--ink-sub);
+      margin: 0 0 14px;
+    }
+
+    /* ==========================================================================
+       7. 하단 페이지 넘김 푸터 (← 이전 쪽 | N / M 쪽 | 다음 쪽 →)
+       ========================================================================== */
+    .sheet-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule-line);
+    }
+
+    .page-btn {
+      appearance: none;
+      border: 1px solid var(--border-paper);
+      background-color: var(--paper-card);
+      color: var(--ink-main);
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+      text-decoration: none;
+    }
+    .page-btn:hover:not(:disabled) { border-color: var(--accent-crimson); color: var(--accent-crimson); }
+    .page-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .page-btn.primary { background-color: var(--accent-crimson); border-color: var(--accent-crimson); color: #F7F4EE; }
+    .page-btn.primary:hover:not(:disabled) { opacity: 0.92; color: #FFFFFF; }
+
+    .page-indicator-num {
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      color: var(--ink-sub);
+      letter-spacing: 0.04em;
+    }
+
+    /* ==========================================================================
+       8. 모달 & 토스트 알림
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background-color: rgba(16, 16, 18, 0.56);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-panel {
+      width: 100%; max-width: 620px; max-height: 85vh;
+      background-color: var(--paper-bg); color: var(--ink-main);
+      border: 1px solid var(--border-paper); border-radius: 12px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 16px 20px; border-bottom: 1px solid var(--border-paper);
+      display: flex; align-items: center; justify-content: space-between;
+      background-color: var(--paper-card);
+    }
+
+    .modal-title { font-family: var(--font-serif); font-size: 17px; font-weight: 700; margin: 0; }
+    .modal-body { padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+
+    .toc-item {
+      width: 100%; text-align: left;
+      border: 1px solid var(--border-paper); background-color: var(--paper-bg); color: var(--ink-main);
+      padding: 11px 14px; border-radius: 8px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .toc-item:hover { border-color: var(--accent-crimson-border); background-color: var(--paper-card); }
+    .toc-item.current { border-color: var(--accent-crimson); background-color: var(--accent-crimson-soft); }
+    .toc-item-title { font-family: var(--font-serif); font-size: 14.5px; font-weight: 600; }
+    .toc-item-sub { font-size: 12px; color: var(--ink-sub); }
+
+    .toast-msg {
+      position: fixed; bottom: 22px; left: 50%;
+      transform: translateX(-50%) translateY(16px); z-index: 80;
+      background-color: var(--ink-main); color: var(--paper-bg);
+      padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 500;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 640px) {
+      .book-wrapper { padding-right: 9px; }
+      .paper-sheet { padding: 24px 22px 24px 34px; min-height: 440px; }
+      .book-spine-curve { width: 22px; }
+      .book-left-fade { left: 22px; width: 12px; }
+      .book-right-edge-shade { width: 18px; }
+      .leaf-main-title { font-size: 21px; }
+      .chapter-main-title { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 상단 책갈피 네비게이션 바 -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="nav-group">
+        <a href="../index.html" class="ui-btn" title="전체 목차집으로 이동">← 목차집 (HOME)</a>
+        <span class="chapter-pill-static" id="topVolBadge">2-(5) · 목소리 · 완결</span>
+      </div>
+
+      <div class="nav-group">
+        <button type="button" class="ui-btn" id="tocOpenBtn">소챕터 목차</button>
+        <button type="button" class="ui-btn" id="fontSizeBtn">가 · 보통</button>
+        <button type="button" class="ui-btn" id="soundToggleBtn">🔊 지면음</button>
+        <button type="button" class="ui-btn" id="themeToggleBtn">🌙 먹지</button>
+        <button type="button" class="ui-btn" id="notebookOpenBtn">
+          기록 수첩 <span class="ui-btn-badge" id="clueCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 종이책 메인 스테이지 -->
+  <main class="desk-stage">
+    <div class="book-wrapper">
+      <article class="paper-sheet" id="paperSheet" data-stock="rough">
+        <!-- 좌측 책등 곡률 음영 & 페이드아웃 -->
+        <div class="book-spine-curve" aria-hidden="true"></div>
+        <div class="book-left-fade" aria-hidden="true"></div>
+        <!-- 우측 가장자리 곡률 및 3D 페이지 스택 음영 -->
+        <div class="book-right-edge-shade" aria-hidden="true"></div>
+
+        <!-- 전경 레이어 -->
+        <div class="foreground-content" id="foregroundContent">
+          <!-- 지면 상단 러닝 헤더 -->
+          <div class="sheet-header">
+            <div class="header-left-group">
+              <span class="record-tag">《기록번호 404》</span>
+              <span class="sheet-vol-caption" id="sheetVolCaption">2-(5) 「목소리 : 대조군 · 그 후」</span>
+            </div>
+            <span class="part-pill" id="sheetPartPill">제2부 · REVENGE</span>
+          </div>
+
+          <!-- ① 속표지 (Chapter Leaf) -->
+          <div class="chapter-leaf-box" id="chapterLeafBox" style="display: none;">
+            <div class="leaf-kicker" id="leafKicker">제 2 부 · REVENGE · 제 5 권 · 완결</div>
+            <h1 class="leaf-main-title" id="leafMainTitle">목소리 : 대조군 · 그 후</h1>
+            <p class="leaf-epigraph" id="leafEpigraph">“괜찮아. 천천히 해. 이번엔 내가 다 얘기해줄게.”</p>
+            <div class="leaf-hint">[다음 쪽 →]을 눌러 본문을 펼치십시오</div>
+          </div>
+
+          <!-- ② 본문 소챕터 표제 -->
+          <div class="chapter-title-block" id="chapterTitleBlock">
+            <div class="chapter-kicker" id="chapterKicker">제2부 · 2-(5) 목소리 · 제1장</div>
+            <h1 class="chapter-main-title" id="chapterMainTitle">I. 대조군</h1>
+            <div class="chapter-sub-info" id="chapterSubInfo">생중계 사흘 뒤 지하 3층 · 아버지의 캐비닛 · “이 아이는 사람으로 키운다.”</div>
+          </div>
+
+          <!-- ③ 산문 & 포인트 인용 & 인터랙티브 기록 컨테이너 -->
+          <div class="prose-body" id="proseContainer" title="클릭하면 현재 페이지 문장을 즉시 완성합니다"></div>
+
+          <!-- 하단 페이지 넘김 푸터 -->
+          <footer class="sheet-footer">
+            <button type="button" class="page-btn" id="prevPageBtn">← 이전 쪽</button>
+            <span class="page-indicator-num" id="pageIndicator">1 / 7 쪽</span>
+            <button type="button" class="page-btn primary" id="nextPageBtn">다음 쪽 →</button>
+          </footer>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- 소챕터 목차 모달 -->
+  <div class="modal-backdrop" id="tocModal" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 class="modal-title">소챕터 목차</h2>
+        <button type="button" class="ui-btn" data-close-modal="tocModal">닫기</button>
+      </div>
+      <div class="modal-body" id="tocListContainer"></div>
+    </div>
+  </div>
+
+  <!-- 기록 수첩 모달 -->
+  <div class="modal-backdrop" id="notebookModal" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 class="modal-title">《기록번호 404》 · 현장 기록 수첩</h2>
+        <button type="button" class="ui-btn" data-close-modal="notebookModal">닫기</button>
+      </div>
+      <div class="modal-body" id="notebookListContainer">
+        <p style="font-size:14px; color:var(--ink-sub); margin:0;">
+          각 분권에서 해금한 단서와 수첩 메모가 이곳에 기록됩니다.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 하단 토스트 알림 -->
+  <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       [교체 영역 1] 분권 메타 설정 및 페이지 배열 (PAGES)
+       - stock 종류: 'rough'(미색 갱지), 'tense'(긴장), 'silence'(침묵), 'newsprint'(신문지), 'official'(관공서)
+       ========================================================================== */
+    const VOLUME_CONFIG = {
+      volKey: '2-5',
+      topBadge: '2-(5) · 목소리 · 완결',
+      partLabel: '제2부 · REVENGE',
+      volCaption: '2-(5) 「목소리 : 대조군 · 그 후」'
+    };
+
+    const PAGES = [
+      // 1쪽: 속표지
+      {
+        isLeaf: true,
+        chapterCode: '속표지',
+        leafKicker: '제 2 부 · REVENGE · 제 5 권 · 완결',
+        leafTitle: '목소리 : 대조군 · 그 후',
+        leafEpigraph: '“괜찮아. 천천히 해. 이번엔 내가 다 얘기해줄게.”',
+        stock: 'rough'
+      },
+      // 2쪽: I. 대조군 (1/2)
+      {
+        isLeaf: false,
+        chapterCode: 'I. 대조군',
+        kicker: '제2부 · 2-(5) 목소리 · 제1장',
+        title: 'I. 대조군',
+        subInfo: '생중계 사흘 뒤 지하 3층 · 아버지의 캐비닛 · “이 아이는 사람으로 키운다.”',
+        stock: 'official',
+        showTitleBlock: true,
+        html: `
+          <p>생중계가 끝난 지 사흘 뒤, 유니밋 구관 연구동 지하 3층에는 오성경 혼자 남아 있었다.</p>
+          <p>연구원들은 첫날 밤 모두 짐을 싸서 달아났고, 상부 임원들은 서로 책임을 떠넘기느라 연구동 전화조차 받지 않았다. 내선 전화기가 한 번 울렸다. 윤재헌이었다. 기소장이 곧 청구될 테니 내일 아침까지 연구동 모든 표본과 기록을 소각하라는 짧은 통보였다. 윤재헌은 이미 제 살길을 찾아 증인 거래를 준비하고 있었다.</p>
+          <p>성경은 수화기를 내려놓고 하얀 가운 소매를 정돈했다. 화도 나지 않았다. 다만 숫자가 맞지 않는 계산서를 받아 든 것처럼 머릿속이 서늘했다. 전신용 최종 배치 라벨 ‘09’를 자기 팔에 주사했던 어젯밤 이후, 머릿속의 빠른 회전이 뚝 끊겼던 감각이 아직도 낯설었다.</p>
+          <p>성경은 열쇠 꾸러미를 들고 연구동 맨 끝, 오랫동안 잠겨 있던 옛 소장실 창고로 걸어갔다. 아버지 오정훈이 죽기 전까지 쓰던 철제 캐비닛이었다. 자물쇠를 부수고 맨 아래 서랍을 열자, 누렇게 변색된 개인 관찰 기록철 하나가 나왔다.</p>
+          <p>표지에는 낯익은 이름이 적혀 있었다.</p>
+          <div class="notebook-excerpt">
+            <span class="note-label">옛 연구소장 오정훈의 비공개 관찰 기록철</span>
+            이름: 오성경.<br />
+            발현 시기: 생후 26개월.<br />
+            유형: 인지 가속 (초감각 연산형).<br />
+            경과: 안정. 위험도: 낮음. 본인 미고지.<br /><br />
+            — 이 아이는 사람으로 키운다.
+          </div>
+          <p>성경의 손에서 기록철이 미끄러져 바닥에 떨어졌다. 안대 가장자리 아래의 한쪽 눈이 천천히 종이 위 글씨를 훑었다.</p>
+          <p>능력이 ‘이상하게’ 피는 아이들. 증상을 사람이라고 부르면 치료를 못 한다고 가르쳤던 아버지. 백신 개발 부서에서 일하다 최초의 이상감염체가 되어 아내를 죽이고 사살당했던 그 남자가, 자기 딸의 발현 기록만은 캐비닛 맨 밑바닥에 숨겨 두었던 것이었다.</p>
+        `
+      },
+      // 3쪽: I. 대조군 (2/2)
+      {
+        isLeaf: false,
+        chapterCode: 'I. 대조군',
+        kicker: '제2부 · 2-(5) 목소리 · 제1장',
+        title: 'I. 대조군',
+        subInfo: '구번이 남긴 말 · 실험체 번호 00 · ‘완료’',
+        stock: 'silence',
+        showTitleBlock: false,
+        html: `
+          <p>6년 전, 눈을 붕대로 감은 채 웅크려 있던 열네 살 아이—구번이 했던 말이 그제야 귓가에 돌아왔다.</p>
+          <p class="dialogue">“선생님은 우리랑 같은 냄새 나요.”</p>
+          <p>그때 성경은 차트 비고란에 ‘감별 오류’라고 적고 펜을 던졌었다. 구번의 이름은 끝내 알지 못했다. 1부 시절 현수가 읊조렸던 것처럼, 구번은 이름이 아니었으니까.</p>
+          <p>새 배치마다 자기 몸에 먼저 주사하며 적어 넣었던 ‘정상인 대조군(n=1)’이라는 글자가, 사실은 처음부터 실험체와 같은 종이었다는 뜻이었다. 약 기운이 빠지며 머리가 다시 빠르게 돌아가기 시작했다. 하지만 문제를 푸는 그 빠른 머리가 곧 자신이 평생 도려내려 했던 ‘증상’이었다. 출구는 어디에도 없었다.</p>
+          <p>성경은 책상 위로 돌아와 새 실험체 카드 한 장을 꺼냈다. 번호 칸에는 ‘00’을 적었다. 비고란에는 아버지 캐비닛의 위치와 백신 은폐 전모, 아직 소각되지 않은 원본 보관함 비밀번호를 빽빽하고 단정한 글씨로 모두 적어 내려갔다.</p>
+          <p>맨 마지막, 처분 칸에 펜을 대고 두 글자를 적었다.</p>
+          <p><strong>완료.</strong></p>
+          <div class="scene-break">. . .</div>
+          <p>다음 날 아침 여덟 시, 왕실 감사팀이 지하 3층 문을 열었을 때 오성경은 책상 앞에 고개를 숙인 채 이미 숨을 거둔 뒤였다. 책상 한가운데에는 ‘00번’ 카드가 반듯하게 놓여 있었다.</p>
+          <p>사흘 뒤 발표된 기소장 맨 위에는 오성경의 이름이 올랐고, 이름 옆에는 ‘공소권 없음’이 붙었다. 공식 보도자료에는 연구책임자 사망에 관한 설명이 단 한 줄도 실리지 않았다.</p>
+        `
+      },
+      // 4쪽: II. 그 후 (1/4)
+      {
+        isLeaf: false,
+        chapterCode: 'II. 그 후',
+        kicker: '제2부 · 2-(5) 목소리 · 최종장',
+        title: 'II. 그 후',
+        subInfo: '이튿날 아침 1면 · 고은이 방 도면 · 협력병원 반출 날짜',
+        stock: 'newsprint',
+        showTitleBlock: true,
+        html: `
+          <p>맨홀 사건 이튿날 아침, 모든 조간신문 1면에는 연막탄 연기 속에서 아이의 손을 잡고 걸어 나오는 강현수의 사진이 실렸다. 기사의 문장은 전날 밤 이반 엔카웬이 지분을 사들인 두 언론사에서 가장 먼저 송고되었다. ‘테러리스트’라는 단어는 ‘미끼’와 ‘증언자’로 바뀌어 있었다.</p>
+          <p>왕실 검찰과 감사팀에 넘길 증거 자료를 정리하던 날, 고은은 가방 안쪽 주머니에서 아빠 서태하가 남긴 마지막 도면 한 장을 꺼내 책상 위에 올려놓았다.</p>
+          <div class="interactive-artifact">
+            <div class="artifact-header">
+              <span class="artifact-badge">🗂 인터랙티브 기록 · 증거 분류 책상 위 마지막 도면</span>
+              <div class="choice-row">
+                <button type="button" class="artifact-action-btn" onclick="const box=this.closest('.interactive-artifact'); box.querySelectorAll('.artifact-action-btn').forEach(b=>b.classList.remove('unlocked')); this.classList.add('unlocked'); const rev=box.querySelector('.artifact-reveal'); rev.classList.remove('hidden'); rev.querySelector('.blueprint-box').innerHTML='<strong>[고은의 선택 · 개인 보관]</strong><br />고은은 ‘고은이 방 — 안에서만 열리는 문’ 도면을 공식 증거 상자에서 조용히 빼내어 가방 맨 안쪽 주머니에 다시 넣었다. 남들에게 보여 줄 기록이 아니라, 아빠가 마지막으로 남긴 집의 설계도였기 때문이다.<div><span class=&quot;blueprint-stamp&quot;>고은이 방 도면 · 개인 보관</span></div>';">
+                  청문회 증거 목록에서 제외하고 간직하기
+                </button>
+                <button type="button" class="artifact-action-btn" onclick="const box=this.closest('.interactive-artifact'); box.querySelectorAll('.artifact-action-btn').forEach(b=>b.classList.remove('unlocked')); this.classList.add('unlocked'); const rev=box.querySelector('.artifact-reveal'); rev.classList.remove('hidden'); rev.querySelector('.blueprint-box').innerHTML='<strong>[도면 뒷면 연필 메모 확인]</strong><br />“고은이 방. 바깥에서는 열쇠 구멍이 보이지 않게 마감할 것. 안에서만 열리는 문. 혹시 내가 돌아오지 못하더라도, 이 방 안에서는 아무도 너를 데려가지 못한다.”<div><span class=&quot;blueprint-stamp&quot;>서태하 마지막 설계도</span></div>';">
+                  도면 뒷면 메모 먼저 확인하기
+                </button>
+              </div>
+            </div>
+            <div class="artifact-reveal hidden">
+              <div class="blueprint-box"></div>
+            </div>
+          </div>
+          <p>겨울을 넘기는 동안 여론은 완전히 뒤집혔다. 길거리에서 위치 추적 칩을 떼어 달라고 요구하는 시민들의 행렬이 이어졌고, 유니밋 본사 앞 국화꽃 자리는 진실을 요구하는 대자보로 뒤덮였다. 구관 앞에서 경비를 서던 안우주는 우명의 장부를 품에 안은 채 오랫동안 망설였다. 결국 우주는 상부 지시 대신 왕실 기록원 문을 두드렸다.</p>
+          <p>하지만 청문회 직전, 협력병원 감금 서류를 대조하던 선우는 이상한 날짜 하나를 발견했다. 현수의 어머니가 협력병원에 격리되기 열하루 전, 이미 왕궁 측 정보망으로 병원 도면이 반출된 기록이었다. 이반은 알고도 현수에게 알리지 않은 것이었다. 판을 키우기 위해서.</p>
+          <p>그날 밤, 가현이 왕궁 서쪽 회랑 문을 걷어차듯 열고 들어갔다. 가현의 손이 이반의 옷깃을 쥐자 손가락 사이로 매캐한 연기가 피어올랐다. 이반은 피하지 않았다. 천 타는 냄새가 방에 찼다. 이번에는 이반이 안주머니에서 하얀 손수건을 꺼내 그을린 옷깃을 천천히 닦았다.</p>
+          <p class="dialogue">“저는 약속을 계산에 넣지 않습니다. 그래서 잘 안 합니다.”</p>
+          <p>이반이 처음 만난 날과 같은 차분한 목소리로 말했다. 그날 밤 선우가 이반에게 보낸 보고서 맨 아래에는 짧은 추신이 붙어 있었다. <em>‘알게 되신 날짜를 함께 적어 주십시오.’</em></p>
+        `
+      },
+      // 5쪽: II. 그 후 (2/4)
+      {
+        isLeaf: false,
+        chapterCode: 'II. 그 후',
+        kicker: '제2부 · 2-(5) 목소리 · 최종장',
+        title: 'II. 그 후',
+        subInfo: '36년 봄 청문회 · “저는, 히어로였습니다.” · 성인식 전날 밤의 칙령',
+        stock: 'official',
+        showTitleBlock: false,
+        html: `
+          <p>36년 봄, 의사당 대회의실에서 공개 청문회가 열렸다.</p>
+          <p>첫날 증인석에 앉은 건 강현수였다. 마이크 앞에 앉은 현수는 방청석 맨 앞줄의 고은과 어머니를 한 번 바라본 뒤, 천천히 입을 열었다.</p>
+          <p class="dialogue">“저는, 히어로였습니다.”</p>
+          <p>세 시간에 걸친 증언이었다. 제1전쟁의 방탄복, 제2전쟁의 안개, 크로우 체포 작전, 지하 3번 실험실의 47초, 그리고 이름 없이 사라진 사람들의 이야기까지 현수는 한 번도 말을 멈추지 않았다.</p>
+          <p>청문회 마지막 날 증인석에 앉은 건 선우였다. 그녀는 긴 머리를 뒤로 넘기고, 이 나라에서 정신연결 능력자의 증언이 법적 증거로 채택된 첫 번째 사람이 되었다. 관제관의 기억, 기록 보관소 B-7 서랍, 서태하의 일기장, 그리고 오성경이 마지막 밤에 남긴 ‘00번’ 카드. 쥐 바이러스는 쥐가 아니었다. 백신 은폐와 히어로 산업의 민낯이 그날 전국에 생중계되었다.</p>
+          <div class="scene-break">. . .</div>
+          <p>성인식 전날 밤, 왕궁 집무실.</p>
+          <p>이반 엔카웬은 정교하게 타자기로 찍어 낸 칙령 초안을 황후 이본 앞에 내밀었다. 유니밋의 등록 및 추적 업무를 ‘왕실 직속 구조청’으로 이관한다는 내용이었다. 이본은 그 서류를 끝까지 읽지 않고 조용히 밀어냈다.</p>
+          <p class="dialogue">“그게 유니밋이에요. 간판만 바꾼.”</p>
+          <p>이본은 만년필을 들어 직접 종이 위에 칙령을 적어 내려갔다. 그 모습을 지켜보던 이반의 입가에 아주 옅은 미소가 스쳤다. 속마음은 단 한 단어였다. <em>‘다행이다.’</em></p>
+          <div class="interactive-artifact">
+            <div class="artifact-header">
+              <span class="artifact-badge">📜 인터랙티브 기록 · 36년 봄 황후 이본 엔카웬의 첫 칙령</span>
+              <button type="button" class="artifact-action-btn" onclick="this.classList.add('unlocked'); this.textContent='칙령 열람 완료'; this.closest('.interactive-artifact').querySelector('.artifact-reveal').classList.remove('hidden');">
+                황후의 손글씨 칙령 원문 펼치기
+              </button>
+            </div>
+            <div class="artifact-reveal hidden">
+              <div class="blueprint-box">
+                <strong>[황후 이본 엔카웬 제1호 칙령 — 2R 협약 이행서]</strong><br />
+                하나. 민간 히어로 법인 ‘유니밋(UNIMIT)’을 즉각 해체한다.<br />
+                둘. 능력자 강제 등록제 및 위치 추적 칩 시술을 영구 폐지한다.<br />
+                셋. 부설 연구소 ‘이상감염’ 관련 모든 기록을 전면 공개하고 피해자를 배상한다.<br />
+                넷. 신설 왕실 구조청의 모든 구조 출동에 납세 등급을 묻지 않는다.
+                <div><span class="blueprint-stamp">왕궁 서쪽 회랑의 약속 이행</span></div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      // 6쪽: II. 그 후 (3/4)
+      {
+        isLeaf: false,
+        chapterCode: 'II. 그 후',
+        kicker: '제2부 · 2-(5) 목소리 · 최종장',
+        title: 'II. 그 후',
+        subInfo: '동쪽 외곽 출장소 · 감사관 첫 출근 날의 캔커피 · 각자의 자리',
+        stock: 'rough',
+        showTitleBlock: false,
+        html: `
+          <p>동쪽 외곽, 옛 회색 구역 어귀에 작은 구조 출장소가 문을 열었다. 문 위에는 고은이 페인트 붓으로 직접 쓴 나무 간판이 걸려 있었다. 맞춤법이 한 글자 틀려 있었지만 아무도 고치지 않았다. 개소 첫날 접수된 신고는 반지하 방 보일러가 고장 난 홀몸 할머니의 구조 요청이었다. 출동한 현수와 고은은 납세 등급표 대신 담요와 따뜻한 죽을 들고 골목 계단을 내려갔다.</p>
+          <p>왕실 감사관이 된 선우는 의사당 지붕 위에 얇게 내려앉은 서리를 바라보며 아침 출근길에 올랐다. 감사관 첫 출근 날 점심시간, 구관 옥상 난간 앞에 네 사람이 모였다. 선우, 겨울, 부두 술집 바텐더였던 도윤, 그리고 가현이었다.</p>
+          <p>선우는 서랍에서 가져온 녹슨 소민의 캔을, 겨울은 자기가 얼렸던 캔을, 도윤은 자기가 사 주었던 오래된 캔을 차례로 땄다. 치익, 하고 세 개의 캔이 동시에 열렸다. 가현이 다가와 세 캔을 한 모금씩 뺏어 마시고는 인상을 찌푸리며 뱉었다.</p>
+          <p class="dialogue">“이제 다 땄네요. 이상 없음.”</p>
+          <p>도윤이 웃으며 말했다.</p>
+          <p>다원은 언덕 아래 빵집으로 돌아가 아침마다 갓 구운 단팥빵을 진열했고, 부두 끝 술집에서는 바텐더와 녹색 단발의 박이경이 구석 자리의 재떨이를 치우지 않은 채 잔을 닦았다. 구조청 별관에서는 김민석이 새 현장 지침서를 쓰고 있었고, 왕실 의료원으로 옮긴 윤영과 은재 곁에는 내키는 날마다 들러 점심을 뺏어 먹는 가현이 있었다. 은재는 이제 누군가에게 기대기 전에 꼭 먼저 물었다. <em>“조금만 가져가도 돼요?”</em></p>
+          <p>우주는 우명의 장부를 왕실 기록원에 넘기기 전날 밤, 마지막 장에 한 줄을 더 적었다. 무슨 줄인지는 아무에게도 보여 주지 않았다. 남쪽 항구 사설 구조대에서는 가슴팍의 유니밋 로고를 뜯어낸 자리만 짙게 남은 조끼를 입은 준영이 밧줄을 감고 있었다.</p>
+        `
+      },
+      // 7쪽: II. 그 후 — 완결 (4/4)
+      {
+        isLeaf: false,
+        chapterCode: 'II. 그 후',
+        kicker: '제2부 · 2-(5) 목소리 · 대단원',
+        title: 'II. 그 후 — 완결',
+        subInfo: '비 내리는 저녁 옥상 · 같은 검은 우산 아래',
+        stock: 'silence',
+        showTitleBlock: false,
+        html: `
+          <p>청문회가 모두 끝난 날 저녁, 봄비가 조용히 내리고 있었다.</p>
+          <p>현수는 옛 고등학교 옥상, 혹은 이 도시의 가장 높은 잿빛 난간 위로 걸어 올라갔다. 비 냄새가 섞인 바람이 불어왔다. 난간 끝에 이미 누군가 먼저 서 있었다. 낡은 검은 우산을 쓴 채 아래쪽 불빛들을 내려다보고 있는 사람. 찬솔이었다.</p>
+          <p>현수가 다가가는 발소리에 찬솔이 고개를 돌렸다. 오른쪽 눈의 안대 대신 옅은 화상 자국이 남아 있었고, 입가에는 예전과 닮은 잔잔한 미소가 걸려 있었다. 현수가 우산 아래로 한 걸음 들어가 나란히 섰다. 빗방울이 우산 천을 두드리는 소리만 낮게 이어졌다.</p>
+          <p class="dialogue">“아직 기억은 안 나요. 미안해요. 그런데 이상하게, 이 우산을 이렇게 들고 있는 건 처음이 아닌 것 같아요.”</p>
+          <p>찬솔이 빗속을 바라보며 말했다.</p>
+          <p>현수는 우산 손잡이를 잡은 찬솔의 손 옆에 제 손을 나란히 얹었다. 6년 전 회색 동네 옥상에서, 그리고 생물실 창가에서 건네받았던 질문의 답이 이제야 제자리를 찾은 것 같았다.</p>
+          <p class="dialogue">“괜찮아. 천천히 해. 이번엔 내가 다 얘기해줄게.”</p>
+          <p>찬솔이 고개를 돌려 현수를 보았다. 빗소리 사이로 장난기 어린 목소리가 섞여 나왔다.</p>
+          <p class="dialogue">“그럼 처음부터 해주세요. 같은 학교 다녔다는 거부터.”</p>
+          <p>현수가 소리 내어 웃었다. 비 내리는 저녁 옥상 위, 하나의 검은 우산 아래 두 사람의 그림자가 나란히 겹쳐졌다.</p>
+          <div class="scene-break">. . .</div>
+          <div class="completion-card">
+            <span class="completion-stamp">《기록번호 404》 · 전편 완결</span>
+            <h3 class="completion-title">카코토피아 · 리벤지 (KAKOTOPIA · REVENGE) 완결</h3>
+            <p class="completion-meta">
+              제1부 〈세상을 바꾸러 가자, 세상을 구하러 가자〉부터 제2부 〈REVENGE〉의 마지막 빗소리까지 모든 기록을 열람하셨습니다.
+            </p>
+            <div class="choice-row">
+              <a href="../index.html" class="page-btn primary">
+                ← 전체 목차집 (HOME)으로 돌아가기
+              </a>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    const CHAPTER_TOC = [
+      { code: '속표지', title: '2-(5) 속표지 · 목소리', desc: '제5권 표제지 · “괜찮아. 천천히 해. 이번엔 내가 다 얘기해줄게.”', pageIndex: 0 },
+      { code: 'I. 대조군', title: '2-(5) I. 대조군', desc: '오성경의 마지막 밤 · 아버지의 관찰 기록철 · 00번 카드', pageIndex: 1 },
+      { code: 'II. 그 후', title: '2-(5) II. 그 후 (최종 완결)', desc: '36년 봄 청문회 · 황후 이본의 첫 칙령 · 비 내리는 옥상의 재회', pageIndex: 3 }
+    ];
+
+    /* ==========================================================================
+       [공통 UI/UX 엔진] 수정 없이 그대로 사용하세요
+       ========================================================================== */
+    const FONT_STEPS = [
+      { label: '가 · 작게', size: '15.8px' },
+      { label: '가 · 보통', size: '17.5px' },
+      { label: '가 · 크게', size: '19.5px' }
+    ];
+
+    const state = { currentPage: 0, fontIdx: 1, soundEnabled: true };
+
+    function loadSavedState() {
+      try {
+        const savedTheme = localStorage.getItem('kakotopia_theme');
+        if (savedTheme === 'carbon' || savedTheme === 'dark') {
+          document.body.classList.add('theme-carbon');
+        }
+        updateThemeButtonUI();
+      } catch (e) {}
+    }
+
+    function syncReadProgress() {
+      try {
+        const raw = localStorage.getItem('kakotopia_read_progress');
+        let progress = raw ? JSON.parse(raw) : {};
+        if (typeof progress !== 'object' || progress === null) progress = {};
+        const pct = Math.round(((state.currentPage + 1) / PAGES.length) * 100);
+        const prev = typeof progress[VOLUME_CONFIG.volKey] === 'number' ? progress[VOLUME_CONFIG.volKey] : 0;
+        if (pct >= prev) progress[VOLUME_CONFIG.volKey] = pct;
+        if (state.currentPage === PAGES.length - 1) progress['completed'] = true;
+        localStorage.setItem('kakotopia_read_progress', JSON.stringify(progress));
+      } catch (e) {}
+    }
+
+    /* Web Audio API 절차적 종이 넘김 & 타건음 */
+    let audioCtx = null;
+    let lastTickTime = 0;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function playPageTurnSound() {
+      if (!state.soundEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const duration = 0.22;
+        const buffer = ctx.createBuffer(1, Math.floor(ctx.sampleRate * duration), ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < data.length; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.sin((i / data.length) * Math.PI) * 0.26;
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1150, ctx.currentTime);
+        filter.frequency.exponentialRampToValueAtTime(520, ctx.currentTime + duration);
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.01, ctx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.32, ctx.currentTime + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        noise.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+        noise.start();
+      } catch (e) {}
+    }
+
+    function playSoftTypeTick() {
+      if (!state.soundEnabled) return;
+      const now = performance.now();
+      if (now - lastTickTime < 68) return;
+      lastTickTime = now;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(210 + Math.random() * 45, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(95, ctx.currentTime + 0.022);
+        gain.gain.setValueAtTime(0.028, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.022);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.024);
+      } catch (e) {}
+    }
+
+    /* 실시간 타이핑 모션 엔진 (22ms + 클릭 스킵) */
+    const TypingEngine = {
+      timerId: null, active: false, tasks: [], cursorEl: null,
+      stop() {
+        if (this.timerId) { clearInterval(this.timerId); this.timerId = null; }
+        if (this.cursorEl && this.cursorEl.parentNode) this.cursorEl.remove();
+        this.cursorEl = null; this.active = false; this.tasks = [];
+        const c = document.getElementById('proseContainer');
+        if (c) c.classList.remove('is-typing');
+      },
+      skip() {
+        if (!this.active) return;
+        if (this.timerId) { clearInterval(this.timerId); this.timerId = null; }
+        if (this.cursorEl && this.cursorEl.parentNode) this.cursorEl.remove();
+        this.cursorEl = null;
+        this.tasks.forEach(t => {
+          if (t.type === 'text') t.el.innerHTML = t.fullHtml;
+          else { t.el.classList.remove('block-pending'); t.el.classList.add('block-revealed'); }
+        });
+        this.active = false; this.tasks = [];
+        const c = document.getElementById('proseContainer');
+        if (c) c.classList.remove('is-typing');
+      },
+      start(container) {
+        this.stop();
+        const children = Array.from(container.children);
+        if (!children.length) return;
+        const tasks = children.map(el => {
+          if (el.tagName === 'P') {
+            const fullHtml = el.innerHTML, plainText = el.textContent || '';
+            el.textContent = '';
+            return { type: 'text', el, fullHtml, plainText, pos: 0 };
+          }
+          el.classList.add('block-pending');
+          return { type: 'block', el };
+        });
+        this.tasks = tasks; this.active = true; container.classList.add('is-typing');
+        const cursor = document.createElement('span');
+        cursor.className = 'typing-cursor';
+        this.cursorEl = cursor;
+        let idx = 0;
+        const flushBlocks = () => {
+          while (idx < this.tasks.length && this.tasks[idx].type === 'block') {
+            this.tasks[idx].el.classList.remove('block-pending');
+            this.tasks[idx].el.classList.add('block-revealed');
+            idx++;
+          }
+        };
+        flushBlocks();
+        if (idx >= this.tasks.length) { this.stop(); return; }
+        this.tasks[idx].el.appendChild(cursor);
+        this.timerId = setInterval(() => {
+          if (!this.active) return;
+          flushBlocks();
+          if (idx >= this.tasks.length) { this.stop(); return; }
+          const cur = this.tasks[idx];
+          cur.pos = Math.min(cur.plainText.length, cur.pos + 2);
+          cur.el.textContent = cur.plainText.slice(0, cur.pos);
+          cur.el.appendChild(cursor);
+          playSoftTypeTick();
+          if (cur.pos >= cur.plainText.length) {
+            cur.el.innerHTML = cur.fullHtml;
+            idx++;
+            flushBlocks();
+            if (idx < this.tasks.length) this.tasks[idx].el.appendChild(cursor);
+            else this.stop();
+          }
+        }, 22);
+      }
+    };
+
+    /* 페이지 렌더링 */
+    function renderPage(index, direction = null) {
+      if (index < 0 || index >= PAGES.length) return;
+      TypingEngine.stop();
+      if (direction) {
+        const content = document.getElementById('foregroundContent');
+        content.classList.remove('turn-next', 'turn-prev');
+        void content.offsetWidth;
+        content.classList.add(direction === 'prev' ? 'turn-prev' : 'turn-next');
+        playPageTurnSound();
+      }
+      state.currentPage = index;
+      const page = PAGES[index];
+      document.getElementById('paperSheet').setAttribute('data-stock', page.stock || 'rough');
+
+      const leafBox = document.getElementById('chapterLeafBox');
+      const titleBlock = document.getElementById('chapterTitleBlock');
+      const proseContainer = document.getElementById('proseContainer');
+
+      if (page.isLeaf) {
+        leafBox.style.display = 'flex';
+        titleBlock.style.display = 'none';
+        proseContainer.style.display = 'none';
+        document.getElementById('leafKicker').textContent = page.leafKicker;
+        document.getElementById('leafMainTitle').textContent = page.leafTitle;
+        document.getElementById('leafEpigraph').textContent = page.leafEpigraph;
+      } else {
+        leafBox.style.display = 'none';
+        proseContainer.style.display = 'block';
+        titleBlock.style.display = page.showTitleBlock ? 'block' : 'none';
+        if (page.showTitleBlock) {
+          document.getElementById('chapterKicker').textContent = page.kicker;
+          document.getElementById('chapterMainTitle').textContent = page.title;
+          document.getElementById('chapterSubInfo').textContent = page.subInfo;
+        }
+        proseContainer.innerHTML = page.html;
+        TypingEngine.start(proseContainer);
+      }
+
+      document.getElementById('pageIndicator').textContent = `${index + 1} / ${PAGES.length} 쪽`;
+      document.getElementById('prevPageBtn').disabled = index === 0;
+      document.getElementById('nextPageBtn').disabled = index === PAGES.length - 1;
+      syncReadProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateThemeButtonUI() {
+      const isCarbon = document.body.classList.contains('theme-carbon');
+      document.getElementById('themeToggleBtn').textContent = isCarbon ? '☀️ 주간' : '🌙 먹지';
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastMsg');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('topVolBadge').textContent = VOLUME_CONFIG.topBadge;
+      document.getElementById('sheetPartPill').textContent = VOLUME_CONFIG.partLabel;
+      document.getElementById('sheetVolCaption').textContent = VOLUME_CONFIG.volCaption;
+
+      loadSavedState();
+      renderPage(0, null);
+
+      document.getElementById('proseContainer').addEventListener('click', (e) => {
+        if (!e.target.closest('button, a') && TypingEngine.active) TypingEngine.skip();
+      });
+
+      document.getElementById('prevPageBtn').addEventListener('click', () => {
+        if (state.currentPage > 0) renderPage(state.currentPage - 1, 'prev');
+      });
+      document.getElementById('nextPageBtn').addEventListener('click', () => {
+        if (state.currentPage < PAGES.length - 1) renderPage(state.currentPage + 1, 'next');
+      });
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const isCarbon = document.body.classList.toggle('theme-carbon');
+        try { localStorage.setItem('kakotopia_theme', isCarbon ? 'carbon' : 'light'); } catch (e) {}
+        updateThemeButtonUI();
+      });
+
+      document.getElementById('fontSizeBtn').addEventListener('click', () => {
+        state.fontIdx = (state.fontIdx + 1) % FONT_STEPS.length;
+        const step = FONT_STEPS[state.fontIdx];
+        document.documentElement.style.setProperty('--reader-font-size', step.size);
+        document.getElementById('fontSizeBtn').textContent = step.label;
+      });
+
+      document.getElementById('soundToggleBtn').addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        document.getElementById('soundToggleBtn').textContent = state.soundEnabled ? '🔊 지면음' : '🔇 무음';
+      });
+
+      document.getElementById('tocOpenBtn').addEventListener('click', () => {
+        const box = document.getElementById('tocListContainer');
+        box.innerHTML = CHAPTER_TOC.map(ch => `
+          <button type="button" class="toc-item ${PAGES[state.currentPage].chapterCode === ch.code ? 'current' : ''}"
+            onclick="document.getElementById('tocModal').classList.remove('open'); renderPage(${ch.pageIndex}, 'next');">
+            <div>
+              <div class="toc-item-title">${ch.title}</div>
+              <div class="toc-item-sub">${ch.desc}</div>
+            </div>
+            <span class="toc-item-sub">${ch.pageIndex + 1}쪽 →</span>
+          </button>
+        `).join('');
+        document.getElementById('tocModal').classList.add('open');
+      });
+
+      document.getElementById('notebookOpenBtn').addEventListener('click', () => {
+        document.getElementById('notebookModal').classList.add('open');
+      });
+
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => document.getElementById(btn.dataset.closeModal).classList.remove('open'));
+      });
+      document.querySelectorAll('.modal-backdrop').forEach(bd => {
+        bd.addEventListener('click', (e) => { if (e.target === bd) bd.classList.remove('open'); });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (document.querySelector('.modal-backdrop.open')) {
+          if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+          return;
+        }
+        if (e.key === 'ArrowRight') {
+          if (TypingEngine.active) TypingEngine.skip();
+          else if (state.currentPage < PAGES.length - 1) renderPage(state.currentPage + 1, 'next');
+        } else if (e.key === 'ArrowLeft' && state.currentPage > 0) {
+          renderPage(state.currentPage - 1, 'prev');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
