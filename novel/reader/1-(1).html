@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>카코토피아 · 리벤지 — 분권 리더 표준 UI/UX</title>
+  <title>카코토피아 (KAKOTOPIA) — 제1부 1-(1) 질문 · 첫만남</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;500;600;700&family=Pretendard:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -474,6 +474,24 @@
       margin-bottom: 6px;
     }
 
+    .gahyun-hand {
+      font-weight: 700;
+      color: var(--accent-crimson);
+    }
+
+    .redacted-mark {
+      background-color: var(--ink-main);
+      color: var(--ink-main);
+      padding: 0 4px;
+      border-radius: 2px;
+      user-select: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .redacted-mark:hover {
+      background-color: var(--accent-crimson-soft);
+      color: var(--accent-crimson);
+    }
+
     /* 인터랙티브 기록 박스 (눌러서 확인) */
     .interactive-artifact {
       margin: 1.8em 0;
@@ -517,6 +535,29 @@
 
     .artifact-reveal { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-paper); }
     .artifact-reveal.hidden { display: none; }
+
+    .blueprint-box {
+      padding: 14px 16px;
+      background-color: var(--paper-bg);
+      border: 1px solid var(--border-paper);
+      border-radius: 7px;
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      line-height: 1.8;
+    }
+
+    .blueprint-stamp {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 2px 8px;
+      border: 1.5px solid var(--accent-crimson);
+      color: var(--accent-crimson);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+    }
 
     /* ==========================================================================
        7. 하단 페이지 넘김 푸터 (← 이전 쪽 | N / M 쪽 | 다음 쪽 →)
@@ -627,8 +668,7 @@
     <div class="top-bar-inner">
       <div class="nav-group">
         <a href="../index.html" class="ui-btn" title="전체 목차집으로 이동">← 목차집 (HOME)</a>
-        <!-- 각 분권에 맞게 텍스트만 수정하세요 (예: 1-(1) · 질문) -->
-        <span class="chapter-pill-static" id="topVolBadge">1-(1) · 질문</span>
+        <span class="chapter-pill-static" id="topVolBadge">1-(1) · 질문 · 첫만남</span>
       </div>
 
       <div class="nav-group">
@@ -637,7 +677,7 @@
         <button type="button" class="ui-btn" id="soundToggleBtn">🔊 지면음</button>
         <button type="button" class="ui-btn" id="themeToggleBtn">🌙 먹지</button>
         <button type="button" class="ui-btn" id="notebookOpenBtn">
-          기록 수첩 <span class="ui-btn-badge" id="clueCountBadge">0</span>
+          기록 수첩 <span class="ui-btn-badge" id="clueCountBadge">0/3</span>
         </button>
       </div>
     </div>
@@ -659,24 +699,24 @@
           <div class="sheet-header">
             <div class="header-left-group">
               <span class="record-tag">《기록번호 404》</span>
-              <span class="sheet-vol-caption" id="sheetVolCaption">1-(1) 「질문 : 첫 출근 · 첫만남 · 회색 동네」</span>
+              <span class="sheet-vol-caption" id="sheetVolCaption">1-(1) 「질문 · 첫만남」</span>
             </div>
-            <span class="part-pill" id="sheetPartPill">제1부 · KAKOTOPIA</span>
+            <span class="part-pill" id="sheetPartPill">제1부 · 1-(1)</span>
           </div>
 
           <!-- ① 속표지 (Chapter Leaf) -->
           <div class="chapter-leaf-box" id="chapterLeafBox" style="display: none;">
-            <div class="leaf-kicker" id="leafKicker">제 1 부 · KAKOTOPIA · 제 1 권</div>
-            <h1 class="leaf-main-title" id="leafMainTitle">질문 : 첫 출근 · 첫만남 · 회색 동네</h1>
-            <p class="leaf-epigraph" id="leafEpigraph">“세상을 바꾸러 가자, 세상을 구하러 가자.”</p>
+            <div class="leaf-kicker" id="leafKicker">제 1 부 · 제 1 권</div>
+            <h1 class="leaf-main-title" id="leafMainTitle">질문 · 첫만남</h1>
+            <p class="leaf-epigraph" id="leafEpigraph">“하나만 묻자. 네가 지키고 싶은 세상이 이런 세상이야?”</p>
             <div class="leaf-hint">[다음 쪽 →]을 눌러 본문을 펼치십시오</div>
           </div>
 
           <!-- ② 본문 소챕터 표제 -->
           <div class="chapter-title-block" id="chapterTitleBlock">
-            <div class="chapter-kicker" id="chapterKicker">제1부 · 1-(1) · 제1장</div>
-            <h1 class="chapter-main-title" id="chapterMainTitle">I. 질문</h1>
-            <div class="chapter-sub-info" id="chapterSubInfo">소챕터 부제 입력 영역</div>
+            <div class="chapter-kicker" id="chapterKicker">제1부 · 1-(1) 질문 · 첫만남 · I. 질문</div>
+            <h1 class="chapter-main-title" id="chapterMainTitle">1. 외부팀 맨 끝 책상</h1>
+            <div class="chapter-sub-info" id="chapterSubInfo">강현수 시점 · 3월 오전 09:10 · 유니밋 본사 14층 외부팀</div>
           </div>
 
           <!-- ③ 산문 & 포인트 인용 & 인터랙티브 기록 컨테이너 -->
@@ -685,7 +725,7 @@
           <!-- 하단 페이지 넘김 푸터 -->
           <footer class="sheet-footer">
             <button type="button" class="page-btn" id="prevPageBtn">← 이전 쪽</button>
-            <span class="page-indicator-num" id="pageIndicator">1 / 2 쪽</span>
+            <span class="page-indicator-num" id="pageIndicator">1 / 8 쪽</span>
             <button type="button" class="page-btn primary" id="nextPageBtn">다음 쪽 →</button>
           </footer>
         </div>
@@ -728,47 +768,200 @@
        - stock 종류: 'rough'(미색 갱지), 'tense'(긴장), 'silence'(침묵), 'newsprint'(신문지), 'official'(관공서)
        ========================================================================== */
     const VOLUME_CONFIG = {
-      volKey: '1-1',                                         // localStorage 진척도 키 ('1-1', '1-2', ..., '2-5')
-      topBadge: '1-(1) · 질문',                              // 상단 바 배지 문구
-      partLabel: '제1부 · KAKOTOPIA',                        // 지면 우측 상단 배지 ('제1부 · KAKOTOPIA' 또는 '제2부 · REVENGE')
-      volCaption: '1-(1) 「질문 : 첫 출근 · 첫만남 · 회색 동네」' // 지면 상단 《기록번호 404》 옆 제목
+      volKey: '1-1',
+      topBadge: '1-(1) · 질문 · 첫만남',
+      partLabel: '제1부 · 1-(1)',
+      volCaption: '1-(1) 「질문 · 첫만남」'
+    };
+
+    const CLUE_DATA = {
+      clue1: {
+        prompt: '시계 초침이 째깍거리는 검은 가방 앞에서—',
+        options: [
+          {
+            label: '1. “100미터 11초대요.” 대답보다 먼저 가방 손잡이를 쥔다.',
+            clueTitle: '현수 메모 01 · [첫 출동의 7분]',
+            resultText: '가방이 생각보다 무거웠다. 시계 초침 소리가 손바닥을 타고 팔목까지 울렸다. 구경만 하라던 첫 출동이 7분짜리 시한폭탄일 줄은 몰랐다. 나는 가방을 안고 달렸고, 선배가 앞에서 “비켜요, 유니밋입니다!” 하고 사람들을 갈랐다.'
+          },
+          {
+            label: '2. 가방 안의 탁상시계 장치를 한 번 더 내려다본 뒤 안아 든다.',
+            clueTitle: '현수 메모 01 · [유난히 큰 탁상시계 초침 소리]',
+            resultText: '조잡하게 감긴 전선과 낡은 탁상시계의 초침. 이상할 만큼 소리가 컸다. 숨기려고 만든 폭탄이 아니라, 들으라고 만든 시계처럼. 나는 가방을 가슴에 끌어안고 둑길을 향해 달렸다. 내 심장 소리보다 시계 소리가 느렸다. — 중앙 시장 생선 가게 좌판 밑 사제 폭탄. 숨기려고 만든 폭탄이 아니라, 누군가 일부러 들으라고 소리를 키워 놓은 시계 같았다.'
+          }
+        ]
+      },
+      clue2: {
+        prompt: '물결이 잦아든 둑 아래, 잠깐의 정적 속에서—',
+        options: [
+          {
+            label: '1. 물이 빠진 둑 저편, 다리 밑 그늘을 바라본다.',
+            clueTitle: '현수 메모 02 · [다리 밑 그늘의 하얀 이어폰]',
+            resultText: '다리 밑 그늘에 누가 앉아 있었던 것 같다. 교복 차림이었고, 한쪽 귀에서 하얀 이어폰 줄이 늘어져 있었다. 그때는 신경 쓰지 않았다. 강변에 학생 하나 앉아 있는 게 이상한 일은 아니었으니까. — 강변 둑 저편 다리 밑 그늘에 교복 차림의 학생이 앉아 있었다. 한쪽 귀에서 하얀 이어폰 줄이 늘어져 있었다.'
+          },
+          {
+            label: '2. 가슴에 달린 바디캠의 붉은 녹화등과 흉터 없는 뺨을 만져 본다.',
+            clueTitle: '현수 메모 02 · [고속 재생과 꺼지지 않는 바디캠]',
+            resultText: '붉은 녹화등이 깜빡이고 있었다. 파편이 스친 자리는 이미 매끈하게 닫혀 있었다. 아픈 것도 잠깐이었다. 그때는 다들 내가 안 아픈 줄 알았다. — 파편이 뺨을 스쳤지만 3초도 안 돼 흉터 없이 닫혔다. 아픈 것도 잠깐이었다. 그때는 다들 내가 안 아픈 줄 알았다.'
+          }
+        ]
+      },
+      clue3: {
+        prompt: '차가운 공문서 위의 ‘해당 없음’ 칸을 보며—',
+        options: [
+          {
+            label: '1. 방탄복 지급 ‘해당 없음’ 줄을 손가락으로 짚어 본다.',
+            clueTitle: '관제 수칙 03 · [방탄복 미지급 및 사상자 집계 제외]',
+            resultText: '종이 모서리가 손끝을 베일 듯 매끄러웠다. <span class="redacted-mark">해당 없음 - 규정 제4조 적용</span>. 다쳐도 금방 낫는다는 건, 다쳐도 된다는 뜻과 다르지 않았다. — 재생형 요원은 방탄복 지급 대상에서 제외되며, 경미한 외상은 현장 사상자 통계에서도 자동 누락된다.'
+          },
+          {
+            label: '2. 서류를 접어 서랍 맨 아래 고무줄 옆에 넣어 둔다.',
+            clueTitle: '관제 수칙 03 · [순찰 구역표 맨 아래의 회색 경계선]',
+            resultText: '종이가 반으로 접히며 날카로운 소리를 냈다. 내일 새벽 순찰 구역표 맨 아래에는 여전히 색이 칠해지지 않은 회색 구역 경계선이 그어져 있었다. — 납세 등급에 따라 매일 순찰하는 진한 파랑, 주 2회 연한 파랑, 그리고 칠해지지 않은 회색 구역이 지도 위에 나뉘어 있다.'
+          }
+        ]
+      }
     };
 
     const PAGES = [
-      // 1쪽: 권별 속표지 예시
+      // 1쪽: 속표지
       {
         isLeaf: true,
         chapterCode: '속표지',
-        leafKicker: '제 1 부 · KAKOTOPIA · 제 1 권',
-        leafTitle: '질문 : 첫 출근 · 첫만남 · 회색 동네',
-        leafEpigraph: '“세상을 바꾸러 가자, 세상을 구하러 가자.”',
+        leafKicker: '제 1 부 · 제 1 권',
+        leafTitle: '질문 · 첫만남',
+        leafEpigraph: '“하나만 묻자. 네가 지키고 싶은 세상이 이런 세상이야?”',
         stock: 'rough'
       },
-      // 2쪽: 일반 본문 + 포인트 박스 + 인터랙티브 기록 예시
+      // 2쪽: I. 질문 — 1. 외부팀 맨 끝 책상
       {
         isLeaf: false,
         chapterCode: 'I. 질문',
-        kicker: '제1부 · 1-(1) 질문 · 제1장',
-        title: 'I. 질문',
-        subInfo: '소챕터 부제를 여기에 입력합니다',
+        kicker: '제1부 · 1-(1) 질문 · 첫만남 · I. 질문',
+        title: '1. 외부팀 맨 끝 책상',
+        subInfo: '강현수 시점 · 3월 오전 09:10 · 유니밋 본사 14층 외부팀',
         stock: 'rough',
         showTitleBlock: true,
         html: `
-          <p>이곳에 소설 산문 문단을 넣습니다. 페이지가 열리면 22ms 호흡의 실시간 타이핑 커서와 함께 한 글자씩 출력되며, 본문을 클릭하면 즉시 문장이 완성됩니다.</p>
-          <p class="dialogue">“대사 문단에는 class="dialogue"를 지정합니다.”</p>
+          <p>입사 11일째 아침, 나는 외부팀 사무실 맨 끝 책상에 앉아 있었다. 책상이라고 해도 내 것은 아니었다. 석 달 전에 다른 팀으로 옮겨 간 누군가의 자리였고, 서랍에는 그 사람이 두고 간 고무줄과 영수증 몇 장이 그대로 있었다.</p>
+          <p>보통 신입은 A 판정을 받고 연수원에서 2주 동안 합숙 훈련을 받은 뒤에 들어온다고 했다. 나는 아니었다. 발현이 늦었고, 판정도 늦게 나왔다. 일주일짜리 비정기 압축 훈련에서 배운 건 무전기 켜는 법, 바디캠은 절대 끄면 안 된다는 것, 그리고 카메라 앞에서 손을 흔드는 각도 정도였다.</p>
+          <p>목에 걸린 건 정식 사원증이 아니라 플라스틱 케이스에 낀 임시 출입증이었다. 벽에 붙은 팀 명단에도 내 이름만 볼펜이 아닌 연필로 적혀 있었다. 언제든 지우개로 지울 수 있다는 뜻 같았고, 대여용 점퍼의 짧은 소매 아래로는 교복 셔츠 소매가 삐져나와 있었다.</p>
+          <p>오후가 되면 학교로 뛰어갔고, 야자가 끝나면 다시 회사로 왔다. 어느 쪽이 본업인지 나도 헷갈렸다. 창밖으로는 회색 구름이 낮게 깔려 있었고, 14층 형광등은 이른 아침부터 유난히 희게 빛났다.</p>
+        `
+      },
+      // 3쪽: I. 질문 — 2. 첫 무전, 7분의 질주
+      {
+        isLeaf: false,
+        chapterCode: 'I. 질문',
+        kicker: '제1부 · 1-(1) 질문 · 첫만남 · I. 질문',
+        title: '2. 첫 무전, 7분의 질주',
+        subInfo: '강현수 시점 · 3월 오전 10:42 · 중앙 시장 어귀',
+        stock: 'tense',
+        showTitleBlock: true,
+        choiceId: 'clue1',
+        html: `
+          <p>11일 동안 출동은 한 번도 없었다. 그날 오전, 무전기가 처음으로 내 쪽을 향해 울렸다. 민석 선배가 일어나면서 내 뒷덜미를 같이 잡아 일으켰다. 구경만 하라던 현장까지는 차로 7분이었다.</p>
+          <p>신고는 시장 한가운데서 들어왔다. 생선 가게 좌판 밑에 누가 두고 간 검은 가방 하나. 지퍼를 열어 보니 조잡하게 감긴 전선과 낡은 탁상시계 장치가 붙어 있었다. 남은 시간 7분. 해체반은 20분 거리였고, 장날이라 골목마다 사람이 꽉 차 있었다.</p>
+          <p class="dialogue">“현수야. 너 달리기 몇 초냐.”</p>
+          <p>민석 선배가 가방을 내려다보며 이상하게 차분한 목소리로 물었다. 시계 초침 소리가 좌판 틈새를 울리고 있었다.</p>
+          <div class="interactive-artifact" data-choice-box="clue1"></div>
+        `
+      },
+      // 4쪽: I. 질문 — 3. 다리 밑의 시선
+      {
+        isLeaf: false,
+        chapterCode: 'I. 질문',
+        kicker: '제1부 · 1-(1) 질문 · 첫만남 · I. 질문',
+        title: '3. 다리 밑의 시선',
+        subInfo: '강현수 시점 · 3월 오전 10:52 · 강변 둑 아래',
+        stock: 'silence',
+        showTitleBlock: true,
+        choiceId: 'clue2',
+        html: `
+          <p>둑 끝에서 선배가 소리쳤다. 나는 던졌다. 가방이 강 한가운데로 날아갔고, 물에 닿기 직전에 터졌다. 물기둥이 둑보다 높이 솟았다. 쏟아지는 강물에 나는 흠뻑 젖었다. 파편 하나가 뺨을 긋고 지나갔지만, 피가 났다가 곧 멈췄다. 상처가 닫히는 감각이 아직 낯설었다.</p>
+          <p>선배가 내 뒷덜미를 잡아끌어 헤드락을 걸었다가, 내 머리를 헝클었다. 손이 떨리고 있었다. 나만 떨고 있던 게 아니었다.</p>
+          <p class="dialogue">“잘했어, 막내.”</p>
+          <p>우리는 둑에 주저앉았다. 나는 젖은 운동화를 벗어 물을 쏟았다. 무서웠는데, 웃음이 났다.</p>
+          <div class="interactive-artifact" data-choice-box="clue2"></div>
+        `
+      },
+      // 5쪽: I. 질문 — 4. 이름 없는 한 줄
+      {
+        isLeaf: false,
+        chapterCode: 'I. 질문',
+        kicker: '제1부 · 1-(1) 질문 · 첫만남 · I. 질문',
+        title: '4. 이름 없는 한 줄',
+        subInfo: '강현수 시점 · 다음 날 아침 · 고등학교 교실',
+        stock: 'newsprint',
+        showTitleBlock: true,
+        html: `
+          <p>다음 날 학교에서 그 얘기를 했다. 내가 폭탄을 강에 던졌다고. 아무도 믿지 않았다.</p>
           <div class="notebook-excerpt">
-            <span class="note-label">포인트 기록 박스 — 쪽지 · 공책 필적</span>
-            강조하고 싶은 쪽지나 수첩 문구를 이 블록 안에 넣으면 크림슨 세로선과 함께 표시됩니다.
+            <span class="note-label">조간 뉴스 단신 · 사회면 하단</span>
+            어제 오전 중앙 시장 일대에서 발견된 폭발물을 히어로 전담 기관 ‘유니밋’이 신속히 수거해 인명 피해 없이 처리했습니다.
           </div>
-          <div class="interactive-artifact">
-            <div class="artifact-header">
-              <span class="artifact-badge">📎 인터랙티브 기록 · 눌러서 확인</span>
-              <button type="button" class="artifact-action-btn" onclick="this.classList.add('unlocked'); this.textContent='확인 완료'; this.closest('.interactive-artifact').querySelector('.artifact-reveal').classList.remove('hidden');">
-                기록 펼치기
-              </button>
-            </div>
-            <div class="artifact-reveal hidden">
-              <p style="margin:0; font-size:14.5px;">독자가 직접 눌러서 해금하는 숨겨진 단서나 메모 내용을 여기에 적습니다.</p>
+          <p>뉴스에는 그 한 줄만 나왔다. 내 이름은 없었다. 나는 그게 조금 서운했고, 그 서운함이 조금 부끄러웠다.</p>
+          <p>창가 맨 뒷자리, 늘 한쪽 귀에 이어폰을 꽂고 엎드려 있는 애가 고개를 살짝 돌린 건 그때였다. 칠흑같이 검은 앞머리 아래 보라색 눈이 잠깐 이쪽을 보았다가, 다시 창밖으로 향했다.</p>
+        `
+      },
+      // 6쪽: II. 첫만남 — 5. 3월의 생물실
+      {
+        isLeaf: false,
+        chapterCode: 'II. 첫만남',
+        kicker: '제1부 · 1-(1) 질문 · 첫만남 · II. 첫만남',
+        title: '5. 3월의 생물실',
+        subInfo: '강현수 시점 · 3월 둘째 주 오후 · 본관 3층 생물실',
+        stock: 'rough',
+        showTitleBlock: true,
+        html: `
+          <p>오후 수업은 생물 실험이었다. 창문을 열어 두었는데도 포르말린 냄새가 코끝을 찔렀다. 조 편성은 출석 번호순이었고, 공교롭게도 내 옆자리 실험대에는 창가 맨 뒷자리의 그 애가 섰다.</p>
+          <p>명찰에는 ‘이찬솔’이라고 적혀 있었다. 하얀 실험 가운 소매를 걷어 올린 손목이 유난히 희었다. 늘 한쪽 귀에 꽂혀 있던 이어폰은 주머니에 들어간 상태였다.</p>
+          <p class="dialogue">“어제 강변. 너지.”</p>
+          <p>고개를 돌리자 칠흑같이 검은 앞머리 아래 보라색 눈동자가 나를 똑바로 보고 있었다. 어제 파편에 베였던 내 뺨을 잠깐 훑고 지나간 시선이 다시 메스 끝으로 내려앉았다.</p>
+          <p class="dialogue">“금방 낫더라. 소문대로 재생형인가 보네. 하나만 묻자. 네가 지키고 싶은 세상이 이런 세상이야?”</p>
+          <p>대답할 말이 떠오르지 않았다. 지키고 싶은 세상. 그런 거창한 걸 생각해 본 적은 없었다. 그 질문은 유니밋 입사 교육 매뉴얼 어디에도 답이 적혀 있지 않았다.</p>
+        `
+      },
+      // 7쪽: II. 첫만남 — 6. 방탄복 미지급 확인서
+      {
+        isLeaf: false,
+        chapterCode: 'II. 첫만남',
+        kicker: '제1부 · 1-(1) 질문 · 첫만남 · II. 첫만남',
+        title: '6. 방탄복 미지급 확인서',
+        subInfo: '강현수 시점 · 3월 둘째 주 야간 · 유니밋 본사 14층 결재함',
+        stock: 'official',
+        showTitleBlock: true,
+        choiceId: 'clue3',
+        html: `
+          <p>야간 자율학습이 끝나고 본사로 복귀했을 때, 내 책상 위에는 하얀 관공서 용지 한 장이 놓여 있었다. 정식 사원증 발급 보류 통지서와 장비 불출 내역서였다.</p>
+          <div class="notebook-excerpt">
+            <span class="note-label">유니밋 장비관리과 · 불출 확인서 [제2026-041호]</span>
+            대상자: 외부팀 견습 강현수 (재생형) / 표준 방탄복 지급: [<span class="redacted-mark">해당 없음 - 규정 제4조 적용</span>] / 사유: 외상 자동 복구 능력 보유자에 대한 장비 우선순위 후순위 배정.
+          </div>
+          <p>민석 선배는 서류 끝에 이미 서명을 마친 뒤였다. 선배는 내 어깨를 한 번 툭 치고는 아무 말 없이 내일 새벽 순찰 구역표를 책상 모서리에 내려놓았다.</p>
+          <div class="interactive-artifact" data-choice-box="clue3"></div>
+        `
+      },
+      // 8쪽: II. 첫만남 — 7. 수첩의 첫 줄
+      {
+        isLeaf: false,
+        chapterCode: 'II. 첫만남',
+        kicker: '제1부 · 1-(1) 질문 · 첫만남 · II. 첫만남',
+        title: '7. 수첩의 첫 줄',
+        subInfo: '강현수 시점 · 3월 밤 11:40 · 본사 14층 창가',
+        stock: 'silence',
+        showTitleBlock: true,
+        html: `
+          <p>사무실 불이 하나둘 꺼졌다. 14층 문 위 주황색 차단 전파 표시등만 어둠 속에서 희미하게 켜져 있었다.</p>
+          <p>나는 주머니에서 작은 수첩을 꺼냈다. 바디캠에도 찍히지 않고, 로비 반납함에도 들어가지 않는 내 개인 수첩이었다.</p>
+          <p>강변 다리 밑의 하얀 이어폰, 신문에서 지워진 이름, 그리고 생물실에서 들었던 질문이 머릿속에서 맴돌았다.</p>
+          <p>볼펜 끝이 종이 위를 긁으며 낮은 소리를 냈다. 수첩을 덮자 14층 창밖으로 어두운 강물이 멀리 반짝였다. 열일곱 살의 봄은 이제 막 시작되고 있었다.</p>
+          <div class="notebook-excerpt" style="margin-top:2.2em;">
+            <span class="note-label">제1부 · 1-(1) 「질문 · 첫만남」 강현수 시점 기록 매듭</span>
+            강변 다리 밑의 하얀 이어폰, 신문에서 지워진 이름, 그리고 방탄복 미지급 확인서의 기록이 수첩에 남았습니다.<br />
+            다음 권 예고 · <strong>1-(2) 제2전쟁</strong> : 11월 분기 능력 평가 · B구역 외곽의 짙은 안개
+            <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+              <a href="../index.html" class="ui-btn">← 목차집 (HOME)</a>
+              <a href="../1-2/index.html" class="ui-btn active">다음 챕터 · 1-(2) 〈제2전쟁〉 →</a>
             </div>
           </div>
         `
@@ -776,12 +969,18 @@
     ];
 
     const CHAPTER_TOC = [
-      { code: '속표지', title: '속표지 · 권 표제', desc: '표제지 열람', pageIndex: 0 },
-      { code: 'I. 질문', title: 'I. 질문', desc: '첫 번째 소챕터 시작', pageIndex: 1 }
+      { code: '속표지', title: '1-(1) 속표지 · 질문 · 첫만남', desc: '제1권 표제지 · “하나만 묻자. 네가 지키고 싶은 세상이 이런 세상이야?”', pageIndex: 0 },
+      { code: 'I. 질문', title: 'I. 질문 — 1. 외부팀 맨 끝 책상', desc: '강현수 시점 · 3월 오전 09:10 · 유니밋 본사 14층 외부팀', pageIndex: 1 },
+      { code: 'I. 질문', title: 'I. 질문 — 2. 첫 무전, 7분의 질주', desc: '강현수 시점 · 3월 오전 10:42 · 중앙 시장 어귀, 첫 번째 선택 기록', pageIndex: 2 },
+      { code: 'I. 질문', title: 'I. 질문 — 3. 다리 밑의 시선', desc: '강현수 시점 · 3월 오전 10:52 · 강변 둑 아래, 두 번째 선택 기록', pageIndex: 3 },
+      { code: 'I. 질문', title: 'I. 질문 — 4. 이름 없는 한 줄', desc: '강현수 시점 · 다음 날 아침 · 고등학교 교실', pageIndex: 4 },
+      { code: 'II. 첫만남', title: 'II. 첫만남 — 5. 3월의 생물실', desc: '강현수 시점 · 3월 둘째 주 오후 · 본관 3층 생물실', pageIndex: 5 },
+      { code: 'II. 첫만남', title: 'II. 첫만남 — 6. 방탄복 미지급 확인서', desc: '강현수 시점 · 3월 둘째 주 야간 · 본사 14층 결재함, 세 번째 선택 기록', pageIndex: 6 },
+      { code: 'II. 첫만남', title: 'II. 첫만남 — 7. 수첩의 첫 줄', desc: '강현수 시점 · 3월 밤 11:40 · 본사 14층 창가, 기록 매듭', pageIndex: 7 }
     ];
 
     /* ==========================================================================
-       [공통 UI/UX 엔진] 수정 없이 그대로 사용하세요
+       [공통 UI/UX 엔진]
        ========================================================================== */
     const FONT_STEPS = [
       { label: '가 · 작게', size: '15.8px' },
@@ -789,7 +988,12 @@
       { label: '가 · 크게', size: '19.5px' }
     ];
 
-    const state = { currentPage: 0, fontIdx: 1, soundEnabled: true };
+    const state = {
+      currentPage: 0,
+      fontIdx: 1,
+      soundEnabled: true,
+      choices: { clue1: null, clue2: null, clue3: null }
+    };
 
     function loadSavedState() {
       try {
@@ -811,6 +1015,80 @@
         if (pct >= prev) progress[VOLUME_CONFIG.volKey] = pct;
         localStorage.setItem('kakotopia_read_progress', JSON.stringify(progress));
       } catch (e) {}
+    }
+
+    function updateClueUI() {
+      const count = Object.values(state.choices).filter(v => v !== null).length;
+      document.getElementById('clueCountBadge').textContent = `${count}/3`;
+    }
+
+    function renderInteractiveArtifacts(container) {
+      container.querySelectorAll('[data-choice-box]').forEach(box => {
+        const cid = box.getAttribute('data-choice-box');
+        const info = CLUE_DATA[cid];
+        if (!info) return;
+        const pickedIdx = state.choices[cid];
+        const optionsHtml = info.options.map((opt, idx) => `
+          <button type="button"
+                  class="artifact-action-btn ${pickedIdx === idx ? 'unlocked' : ''}"
+                  style="display:block; width:100%; text-align:left; margin-top:8px; line-height:1.55;"
+                  data-pick-clue="${cid}" data-pick-idx="${idx}">
+            ${opt.label}
+          </button>
+        `).join('');
+
+        const revealHtml = pickedIdx !== null
+          ? `<div class="artifact-reveal">
+               <div class="blueprint-box">
+                 <div class="artifact-badge" style="margin-bottom:6px;">📓 ${info.options[pickedIdx].clueTitle}</div>
+                 <div>${info.options[pickedIdx].resultText}</div>
+                 ${info.postHtml || ''}
+                 <span class="blueprint-stamp">기록 수첩 등재 완료</span>
+               </div>
+             </div>`
+          : '';
+
+        box.innerHTML = `
+          <div class="artifact-header">
+            <span class="artifact-badge">INTERACTIVE NOTE · 선택과 기록</span>
+            <span style="font-size:12px; color:var(--ink-sub);">${pickedIdx !== null ? '단서 기록 완료' : '선택 시 수첩에 기록됨'}</span>
+          </div>
+          <div style="font-size:14.5px; line-height:1.7; color:var(--ink-main); margin-bottom:4px;">${info.prompt}</div>
+          ${optionsHtml}
+          ${revealHtml}
+        `;
+      });
+    }
+
+    function renderNotebookModal() {
+      const box = document.getElementById('notebookListContainer');
+      const count = Object.values(state.choices).filter(v => v !== null).length;
+      const entries = Object.keys(CLUE_DATA).map((cid, i) => {
+        const pickedIdx = state.choices[cid];
+        const info = CLUE_DATA[cid];
+        if (pickedIdx === null) {
+          return `
+            <div class="blueprint-box" style="opacity:0.75; border-style:dashed;">
+              <div class="artifact-badge">🔒 미해금 단서 0${i + 1}</div>
+              <div style="font-size:13px; color:var(--ink-sub); margin-top:4px;">본문 중 선택지를 고르면 현장 기록 수첩에 등재됩니다.</div>
+            </div>
+          `;
+        }
+        const opt = info.options[pickedIdx];
+        return `
+          <div class="blueprint-box">
+            <div class="artifact-badge">📓 ${opt.clueTitle}</div>
+            <div style="margin-top:6px;">${opt.resultText}</div>
+          </div>
+        `;
+      }).join('');
+
+      box.innerHTML = `
+        <p style="font-size:13.5px; color:var(--ink-sub); margin:0;">
+          1-(1) 「질문 · 첫만남」에서 해금한 현장 단서 (${count} / 3)
+        </p>
+        ${entries}
+      `;
     }
 
     /* Web Audio API 절차적 종이 넘김 & 타건음 */
@@ -944,7 +1222,7 @@
     };
 
     /* 페이지 렌더링 */
-    function renderPage(index, direction = null) {
+    function renderPage(index, direction = null, skipTyping = false) {
       if (index < 0 || index >= PAGES.length) return;
       TypingEngine.stop();
       if (direction) {
@@ -979,14 +1257,19 @@
           document.getElementById('chapterSubInfo').textContent = page.subInfo;
         }
         proseContainer.innerHTML = page.html;
-        TypingEngine.start(proseContainer);
+        renderInteractiveArtifacts(proseContainer);
+        if (!skipTyping) {
+          TypingEngine.start(proseContainer);
+        }
       }
 
       document.getElementById('pageIndicator').textContent = `${index + 1} / ${PAGES.length} 쪽`;
       document.getElementById('prevPageBtn').disabled = index === 0;
       document.getElementById('nextPageBtn').disabled = index === PAGES.length - 1;
       syncReadProgress();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (!skipTyping) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
 
     function updateThemeButtonUI() {
@@ -1007,9 +1290,20 @@
       document.getElementById('sheetVolCaption').textContent = VOLUME_CONFIG.volCaption;
 
       loadSavedState();
+      updateClueUI();
       renderPage(0, null);
 
       document.getElementById('proseContainer').addEventListener('click', (e) => {
+        const pickBtn = e.target.closest('[data-pick-clue]');
+        if (pickBtn) {
+          const cid = pickBtn.getAttribute('data-pick-clue');
+          const idx = Number(pickBtn.getAttribute('data-pick-idx'));
+          state.choices[cid] = idx;
+          updateClueUI();
+          renderPage(state.currentPage, null, true);
+          showToast('기록 수첩에 단서가 저장되었습니다.');
+          return;
+        }
         if (!e.target.closest('button, a') && TypingEngine.active) TypingEngine.skip();
       });
 
@@ -1041,7 +1335,7 @@
       document.getElementById('tocOpenBtn').addEventListener('click', () => {
         const box = document.getElementById('tocListContainer');
         box.innerHTML = CHAPTER_TOC.map(ch => `
-          <button type="button" class="toc-item ${PAGES[state.currentPage].chapterCode === ch.code ? 'current' : ''}"
+          <button type="button" class="toc-item ${state.currentPage === ch.pageIndex ? 'current' : ''}"
             onclick="document.getElementById('tocModal').classList.remove('open'); renderPage(${ch.pageIndex}, 'next');">
             <div>
               <div class="toc-item-title">${ch.title}</div>
@@ -1054,6 +1348,7 @@
       });
 
       document.getElementById('notebookOpenBtn').addEventListener('click', () => {
+        renderNotebookModal();
         document.getElementById('notebookModal').classList.add('open');
       });
 
