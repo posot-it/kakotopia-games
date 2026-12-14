@@ -199,10 +199,6 @@
   <canvas id="weatherCanvas" class="fixed inset-0 pointer-events-none z-5"></canvas>
   <div class="film-grain"></div>
 
-  <!-- 숨겨진 파일 입력기 (개별 / 일괄 업로드용) -->
-  <input type="file" id="singleFileInput" accept="image/*" class="hidden" />
-  <input type="file" id="batchFileInput" accept="image/*" multiple class="hidden" />
-
   <!-- 실시간 호감도 · 단서 플로팅 피드백 알약 -->
   <div id="toastArea" class="fixed top-28 right-4 z-50 flex flex-col items-end gap-2 pointer-events-none"></div>
 
@@ -227,62 +223,40 @@
         </p>
       </div>
 
-      <!-- 포트레이트 직접 넣기 컨트롤 바 -->
-      <div class="mb-4 rounded-xl bg-stone-900/95 border border-[#c8a97e]/30 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-        <div class="flex items-center gap-2.5">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#c8a97e] shrink-0"></span>
-          <span id="filmDevText" class="text-xs font-semibold text-[#e5cfa8]">확정 스틸컷 4장 대기 중 — 사진 복사 후 Ctrl+V 또는 드래그하세요</span>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="btnAutoCropGrid" type="button" class="hidden rounded-lg bg-teal-500/20 hover:bg-teal-500/30 border border-teal-400/60 px-3 py-1.5 text-xs font-bold text-teal-200 transition cursor-pointer">
-            🧩 4분할 시트 자동 크롭
-          </button>
-          <button id="btnBatchImportTitle" type="button" class="rounded-lg bg-[#c8a97e]/25 hover:bg-[#c8a97e]/35 border border-[#c8a97e]/60 px-3 py-1.5 text-xs font-bold text-[#f3e3c3] transition cursor-pointer">
-            📸 4장 일괄 선택
-          </button>
-          <button id="btnSwapOrderTitle" type="button" class="rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-600 px-2.5 py-1.5 text-xs font-medium text-stone-300 transition cursor-pointer" title="등록된 4장의 배치를 한 칸씩 순환합니다">
-            ⇄ 순서 바꾸기
-          </button>
-        </div>
-      </div>
-
-      <!-- 4인 실사 스틸컷 카드 -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-2">
-        <div class="title-char-drop rounded-xl bg-stone-950/90 border border-stone-800 hover:border-[#c8a97e]/60 overflow-hidden flex flex-col transition cursor-pointer group" data-char="gyeoul" title="클릭/호버 후 Ctrl+V 붙여넣기 또는 클릭하여 한겨울 스틸컷 적용">
-          <div id="titleCard_gyeoul" class="aspect-[3/4] bg-gradient-to-b from-slate-900 to-stone-950 relative flex flex-col items-center justify-center p-3 text-center"></div>
+      <!-- 4인 캐릭터 외형 묘사 카드 (초기화면) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+        <div class="rounded-xl bg-stone-950/90 border border-stone-800 overflow-hidden flex flex-col justify-between">
+          <div id="titleCard_gyeoul" class="flex-1 bg-gradient-to-b from-slate-900 to-stone-950 p-4 flex flex-col justify-center"></div>
           <div class="p-2.5 text-center border-t border-stone-800/80">
             <div class="text-xs font-bold text-sky-300">한겨울 · 훔(WHOM)</div>
             <div class="text-[10px] text-stone-400 mt-0.5">얼음 · 가짜 미소</div>
           </div>
         </div>
 
-        <div class="title-char-drop rounded-xl bg-stone-950/90 border border-stone-800 hover:border-[#c8a97e]/60 overflow-hidden flex flex-col transition cursor-pointer group" data-char="seonwu" title="클릭/호버 후 Ctrl+V 붙여넣기 또는 클릭하여 채선우 스틸컷 적용">
-          <div id="titleCard_seonwu" class="aspect-[3/4] bg-gradient-to-b from-teal-950/40 to-stone-950 relative flex flex-col items-center justify-center p-3 text-center"></div>
+        <div class="rounded-xl bg-stone-950/90 border border-stone-800 overflow-hidden flex flex-col justify-between">
+          <div id="titleCard_seonwu" class="flex-1 bg-gradient-to-b from-teal-950/40 to-stone-950 p-4 flex flex-col justify-center"></div>
           <div class="p-2.5 text-center border-t border-stone-800/80">
             <div class="text-xs font-bold text-teal-300">채선우 · 유니밋 3팀장</div>
             <div class="text-[10px] text-stone-400 mt-0.5">정신 연결 · 1~3단계</div>
           </div>
         </div>
 
-        <div class="title-char-drop rounded-xl bg-stone-950/90 border border-stone-800 hover:border-[#c8a97e]/60 overflow-hidden flex flex-col transition cursor-pointer group" data-char="hyeonsu" title="클릭/호버 후 Ctrl+V 붙여넣기 또는 클릭하여 강현수 스틸컷 적용">
-          <div id="titleCard_hyeonsu" class="aspect-[3/4] bg-gradient-to-b from-amber-950/35 to-stone-950 relative flex flex-col items-center justify-center p-3 text-center"></div>
+        <div class="rounded-xl bg-stone-950/90 border border-stone-800 overflow-hidden flex flex-col justify-between">
+          <div id="titleCard_hyeonsu" class="flex-1 bg-gradient-to-b from-amber-950/35 to-stone-950 p-4 flex flex-col justify-center"></div>
           <div class="p-2.5 text-center border-t border-stone-800/80">
             <div class="text-xs font-bold text-amber-300">강현수 · 유니밋 외부팀</div>
             <div class="text-[10px] text-stone-400 mt-0.5">자가치유 · 재생</div>
           </div>
         </div>
 
-        <div class="title-char-drop rounded-xl bg-stone-950/90 border border-stone-800 hover:border-[#c8a97e]/60 overflow-hidden flex flex-col transition cursor-pointer group" data-char="chansol" title="클릭/호버 후 Ctrl+V 붙여넣기 또는 클릭하여 이찬솔 스틸컷 적용">
-          <div id="titleCard_chansol" class="aspect-[3/4] bg-gradient-to-b from-purple-950/35 to-stone-950 relative flex flex-col items-center justify-center p-3 text-center"></div>
+        <div class="rounded-xl bg-stone-950/90 border border-stone-800 overflow-hidden flex flex-col justify-between">
+          <div id="titleCard_chansol" class="flex-1 bg-gradient-to-b from-purple-950/35 to-stone-950 p-4 flex flex-col justify-center"></div>
           <div class="p-2.5 text-center border-t border-stone-800/80">
             <div class="text-xs font-bold text-purple-300">이찬솔 · 훔(WHOM)</div>
             <div class="text-[10px] text-stone-400 mt-0.5">능력 복제 · 면역</div>
           </div>
         </div>
       </div>
-      <p class="text-[11px] text-stone-400 text-center mb-5">
-        💡 저장 없이 사진을 우클릭 → <b>[이미지 복사]</b> 후 카드에 마우스를 올리고 <b>Ctrl+V (Mac: Cmd+V)</b>를 누르면 즉시 채워지며 영구 저장됩니다.
-      </p>
 
       <!-- 주인장 이름 및 시작 버튼 -->
       <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-end max-w-xl mx-auto mb-4">
@@ -485,12 +459,6 @@
           <p class="text-[11px] text-stone-400">Day 14 루트 해금 기준: 65점 이상 (공범/진심 단계) · 스틸컷 등록 및 확대</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button id="btnBatchImportModal" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-[#c8a97e]/25 hover:bg-[#c8a97e]/35 border border-[#c8a97e]/60 text-[#f3e3c3] font-bold cursor-pointer">
-            📸 4장 일괄 등록
-          </button>
-          <button id="btnSwapOrderModal" type="button" class="text-xs px-2.5 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-600 text-stone-200 cursor-pointer">
-            ⇄ 순서 바꾸기
-          </button>
           <button id="btnCloseNotebook" type="button" class="text-stone-400 hover:text-white text-sm px-3 py-1.5 rounded-lg bg-stone-900 cursor-pointer">닫기 ✕</button>
         </div>
       </div>
@@ -646,406 +614,45 @@
 
     const CHAR_ORDER = ['gyeoul', 'seonwu', 'hyeonsu', 'chansol'];
     const UNLOCK_THRESHOLD = 65;
-    const LOCAL_STILL_PREFIX = 'kakotopia_comp_still_';
-    const imageMemoryCache = {};
-    let pendingSingleCharId = null;
-    let hoveredCharId = null;
-    let selectedPasteCharId = null;
-    let lastRawPastedDataUrl = null;
 
-    function openPortraitDB() {
-      return new Promise((resolve, reject) => {
-        if (!window.indexedDB) {
-          reject(new Error('IndexedDB not supported'));
-          return;
-        }
-        const req = indexedDB.open('KakotopiaCompleteDB', 1);
-        req.onupgradeneeded = (e) => {
-          const db = e.target.result;
-          if (!db.objectStoreNames.contains('stills')) {
-            db.createObjectStore('stills');
-          }
-        };
-        req.onsuccess = (e) => resolve(e.target.result);
-        req.onerror = (e) => reject(e.target.error);
-      });
-    }
+    // 깃허브 같은 폴더에 올린 고정 이미지 경로
+    const FIXED_PORTRAITS = {
+      gyeoul: './Gemini_한겨울.png',
+      seonwu: './Gemini_채선우.png',
+      hyeonsu: './Gemini_강현수.png',
+      chansol: './Gemini_이찬솔.png'
+    };
 
-    async function readStillFromStorage(key) {
-      if (imageMemoryCache[key]) return imageMemoryCache[key];
-      try {
-        const fromLocal = localStorage.getItem(LOCAL_STILL_PREFIX + key);
-        if (fromLocal && fromLocal.startsWith('data:image/')) {
-          imageMemoryCache[key] = fromLocal;
-          return fromLocal;
-        }
-      } catch (e) {}
-      try {
-        const db = await openPortraitDB();
-        return await new Promise((resolve) => {
-          const tx = db.transaction('stills', 'readonly');
-          const req = tx.objectStore('stills').get(key);
-          req.onsuccess = () => {
-            if (req.result) {
-              imageMemoryCache[key] = req.result;
-              resolve(req.result);
-            } else {
-              resolve(null);
-            }
-          };
-          req.onerror = () => resolve(null);
-        });
-      } catch (e) {
-        return null;
-      }
-    }
+    // 초기화면 카드에 들어갈 게임 속 외형 묘사
+    const CHAR_APPEARANCE = {
+      gyeoul: '연한 푸른빛 은발과 왼쪽 눈 밑의 세로 점 두 개. 늘 입꼬리를 올린 능청스러운 가짜 미소 뒤로 얼음처럼 식은 눈동자를 숨기고 있다.',
+      seonwu: '푸른 남색빛 짧은 단발과 얇은 은테 안경 너머로 짙은 피로가 내려앉은 청록빛 눈. 단정한 울 코트 차림으로 타인과 정중한 거리를 둔다.',
+      hyeonsu: '숱 많은 반곱슬 짙은 갈색 머리와 맑은 호박색 눈을 가진 장신의 청년. 거짓말을 못 해 감정이 드러나면 귀 끝부터 순식간에 붉어진다.',
+      chansol: '칠흑 같은 투블럭 흑발, 보랏빛이 감도는 어두운 눈, 그리고 오른쪽 눈을 덮은 하얀 의료용 안대. 소리 없이 다가와 상대를 가만히 관찰한다.'
+    };
 
-    async function writeStillToStorage(key, dataUrl) {
-      imageMemoryCache[key] = dataUrl;
-      try {
-        localStorage.setItem(LOCAL_STILL_PREFIX + key, dataUrl);
-      } catch (e) {}
-      try {
-        const db = await openPortraitDB();
-        await new Promise((resolve) => {
-          const tx = db.transaction('stills', 'readwrite');
-          tx.objectStore('stills').put(dataUrl, key);
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => resolve();
-        });
-      } catch (e) {}
-    }
-
-    function renderTitleCardPlaceholder(charId) {
-      const meta = CHARACTERS[charId];
-      const idxLabel = String(CHAR_ORDER.indexOf(charId) + 1).padStart(2, '0');
-      const faction = (charId === 'gyeoul' || charId === 'chansol') ? '훔 · WHOM' : '유니밋 · UNIMIT';
-      const el = document.getElementById(`titleCard_${charId}`);
-      if (!el) return;
-      el.innerHTML = `
-        <span class="text-[10px] tracking-[0.18em] ${meta.colorClass} opacity-85 uppercase mb-1">${idxLabel} · ${faction}</span>
-        <span class="font-serif-kr text-base font-bold text-stone-100">${meta.name}</span>
-        <span class="text-[10px] text-stone-400 mt-0.5">${meta.eng}</span>
-        <span class="text-[10px] text-[#e5cfa8] mt-2.5 px-2.5 py-1 rounded-md bg-stone-900/95 border border-[#c8a97e]/35 leading-tight">
-          클릭 후 Ctrl+V 붙여넣기<br/>또는 사진 드래그
-        </span>
-      `;
-    }
-
-    function applyTitleCardImage(charId, dataUrl) {
-      const el = document.getElementById(`titleCard_${charId}`);
-      if (!el) return;
-      if (dataUrl) {
-        el.innerHTML = `<img src="${dataUrl}" alt="${CHARACTERS[charId].name}" class="portrait-photo" />`;
-      } else {
-        renderTitleCardPlaceholder(charId);
-      }
-    }
-
-    function refreshAllPortraitViews() {
+    function renderTitleAppearanceCards() {
       for (const cid of CHAR_ORDER) {
-        applyTitleCardImage(cid, imageMemoryCache[`char_${cid}`] || null);
-      }
-      if (!document.getElementById('notebookModal').classList.contains('hidden')) {
-        renderNotebookModal();
-      }
-      const sc = SCENES[gameState.sceneId];
-      if (sc && sc.cast && !gameScreen.classList.contains('hidden')) {
-        renderCastStage(sc.cast, sc.active);
-      }
-    }
-
-    function optimizeImageFileToDataUrl(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = reject;
-        reader.onload = () => {
-          const img = new Image();
-          img.onerror = () => resolve(reader.result);
-          img.onload = () => {
-            const maxH = 900;
-            let w = img.width;
-            let h = img.height;
-            if (h > maxH) {
-              w = Math.round((w * maxH) / h);
-              h = maxH;
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL('image/jpeg', 0.9));
-          };
-          img.src = reader.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function splitFourPanelGridDataUrl(sourceUrl) {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.onerror = reject;
-        img.onload = () => {
-          const halfW = Math.floor(img.width / 2);
-          const halfH = Math.floor(img.height / 2);
-          const quadrants = [
-            { cid: 'gyeoul', sx: 0, sy: 0 },
-            { cid: 'seonwu', sx: halfW, sy: 0 },
-            { cid: 'hyeonsu', sx: 0, sy: halfH },
-            { cid: 'chansol', sx: halfW, sy: halfH }
-          ];
-          const result = {};
-          for (const q of quadrants) {
-            const canvas = document.createElement('canvas');
-            const targetH = Math.min(900, halfH);
-            const targetW = Math.round((halfW * targetH) / halfH);
-            canvas.width = targetW;
-            canvas.height = targetH;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, q.sx, q.sy, halfW, halfH, 0, 0, targetW, targetH);
-            result[q.cid] = canvas.toDataURL('image/jpeg', 0.9);
-          }
-          resolve(result);
-        };
-        img.src = sourceUrl;
-      });
-    }
-
-    function splitFourPanelGridFile(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = reject;
-        reader.onload = () => splitFourPanelGridDataUrl(reader.result).then(resolve).catch(reject);
-        reader.readAsDataURL(file);
-      });
-    }
-
-    async function assignUserImageToChar(charId, file, rawProbeUrl = null) {
-      if (!file || !file.type.startsWith('image/')) return;
-      if (rawProbeUrl) {
-        lastRawPastedDataUrl = rawProbeUrl;
-      } else {
-        const r = new FileReader();
-        r.onload = () => { lastRawPastedDataUrl = r.result; };
-        r.readAsDataURL(file);
-      }
-      const cropBtn = document.getElementById('btnAutoCropGrid');
-      if (cropBtn) cropBtn.classList.remove('hidden');
-
-      const dataUrl = await optimizeImageFileToDataUrl(file);
-      await writeStillToStorage(`char_${charId}`, dataUrl);
-      refreshAllPortraitViews();
-      updateFilmBannerStatus();
-      showToast(`📸 ${CHARACTERS[charId].name} 스틸컷이 영구 저장되었습니다.`, 'border-[#c8a97e]/70 text-[#f3e3c3]');
-    }
-
-    async function assignBatchUserImages(fileList) {
-      const files = Array.from(fileList).filter(f => f.type.startsWith('image/'));
-      if (files.length === 0) return;
-
-      if (files.length === 1) {
-        const probeUrl = await new Promise((res) => {
-          const r = new FileReader();
-          r.onload = () => res(r.result);
-          r.readAsDataURL(files[0]);
-        });
-        const img = await new Promise((res) => {
-          const i = new Image();
-          i.onload = () => res(i);
-          i.src = probeUrl;
-        });
-        if (img.width / img.height >= 0.85 && img.width >= 600) {
-          const splitMap = await splitFourPanelGridFile(files[0]);
-          for (const cid of CHAR_ORDER) {
-            await writeStillToStorage(`char_${cid}`, splitMap[cid]);
-          }
-          refreshAllPortraitViews();
-          updateFilmBannerStatus();
-          showToast('🧩 4분할 시트가 한겨울·채선우·강현수·이찬솔 4장으로 자동 분할 저장되었습니다.', 'border-teal-400/60 text-teal-200');
-          return;
-        }
-      }
-
-      const unmatched = [];
-      const assignedChars = new Set();
-
-      for (const f of files) {
-        const lower = f.name.toLowerCase();
-        let target = null;
-        if (lower.includes('겨울') || lower.includes('gyeoul')) target = 'gyeoul';
-        else if (lower.includes('선우') || lower.includes('seonwu')) target = 'seonwu';
-        else if (lower.includes('현수') || lower.includes('hyeonsu')) target = 'hyeonsu';
-        else if (lower.includes('찬솔') || lower.includes('chansol')) target = 'chansol';
-
-        if (target && !assignedChars.has(target)) {
-          assignedChars.add(target);
-          const dataUrl = await optimizeImageFileToDataUrl(f);
-          await writeStillToStorage(`char_${target}`, dataUrl);
-        } else {
-          unmatched.push(f);
-        }
-      }
-
-      for (const cid of CHAR_ORDER) {
-        if (!assignedChars.has(cid) && unmatched.length > 0) {
-          const f = unmatched.shift();
-          const dataUrl = await optimizeImageFileToDataUrl(f);
-          await writeStillToStorage(`char_${cid}`, dataUrl);
-        }
-      }
-
-      refreshAllPortraitViews();
-      updateFilmBannerStatus();
-      showToast(`📸 스틸컷 ${Math.min(files.length, 4)}장이 영구 저장되었습니다.`, 'border-teal-400/60 text-teal-200');
-    }
-
-    async function rotatePortraitOrder() {
-      const current = CHAR_ORDER.map(cid => imageMemoryCache[`char_${cid}`] || null);
-      if (current.every(v => !v)) {
-        showToast('먼저 스틸컷 이미지를 등록해 주세요.', 'border-stone-600 text-stone-300');
-        return;
-      }
-      const rotated = [current[3], current[0], current[1], current[2]];
-      for (let i = 0; i < CHAR_ORDER.length; i++) {
-        const cid = CHAR_ORDER[i];
-        if (rotated[i]) {
-          await writeStillToStorage(`char_${cid}`, rotated[i]);
-        } else {
-          delete imageMemoryCache[`char_${cid}`];
-          try { localStorage.removeItem(LOCAL_STILL_PREFIX + `char_${cid}`); } catch (e) {}
-        }
-      }
-      refreshAllPortraitViews();
-      updateFilmBannerStatus();
-      showToast('⇄ 4인 스틸컷 배치를 한 칸씩 순환했습니다.', 'border-[#c8a97e]/70 text-[#f3e3c3]');
-    }
-
-    function updateFilmBannerStatus() {
-      const readyCount = CHAR_ORDER.filter(cid => Boolean(imageMemoryCache[`char_${cid}`])).length;
-      const bannerText = document.getElementById('filmDevText');
-      if (!bannerText) return;
-      if (readyCount === 4) {
-        bannerText.textContent = '확정 스틸컷 4장 영구 보존됨 — 즉시 플레이 가능 (개별 교체 가능)';
-      } else if (readyCount > 0) {
-        bannerText.textContent = `확정 스틸컷 ${readyCount}/4장 등록됨 — 복사 후 Ctrl+V 누르면 다음 빈 칸에 자동 채워집니다`;
-      } else {
-        bannerText.textContent = '확정 스틸컷 4장 대기 중 — 사진 복사 후 Ctrl+V 또는 드래그하세요';
+        const meta = CHARACTERS[cid];
+        const idxLabel = String(CHAR_ORDER.indexOf(cid) + 1).padStart(2, '0');
+        const faction = (cid === 'gyeoul' || cid === 'chansol') ? '훔 · WHOM' : '유니밋 · UNIMIT';
+        const el = document.getElementById(`titleCard_${cid}`);
+        if (!el) continue;
+        el.innerHTML = `
+          <div class="text-center mb-2.5">
+            <span class="block text-[10px] tracking-[0.18em] ${meta.colorClass} opacity-85 uppercase mb-1">${idxLabel} · ${faction}</span>
+            <span class="block font-serif-kr text-base font-bold text-stone-100">${meta.name}</span>
+            <span class="block text-[10px] text-stone-400 mt-0.5">${meta.eng}</span>
+          </div>
+          <p class="font-batang text-xs text-stone-300/90 leading-relaxed text-left border-t border-stone-800/80 pt-2.5">
+            ${CHAR_APPEARANCE[cid]}
+          </p>
+        `;
       }
     }
-
-    async function loadSavedPortraitsInstantly() {
-      for (const cid of CHAR_ORDER) {
-        const saved = await readStillFromStorage(`char_${cid}`);
-        applyTitleCardImage(cid, saved || null);
-      }
-      updateFilmBannerStatus();
-    }
-
-    document.addEventListener('paste', async (e) => {
-      const items = e.clipboardData?.items;
-      if (!items) return;
-      const imageFiles = [];
-      for (const item of items) {
-        if (item.type && item.type.startsWith('image/')) {
-          const f = item.getAsFile();
-          if (f) imageFiles.push(f);
-        }
-      }
-      if (imageFiles.length === 0) return;
-      e.preventDefault();
-
-      if (imageFiles.length > 1) {
-        await assignBatchUserImages(imageFiles);
-        return;
-      }
-
-      const file = imageFiles[0];
-      const targetChar =
-        hoveredCharId ||
-        selectedPasteCharId ||
-        CHAR_ORDER.find(cid => !imageMemoryCache[`char_${cid}`]) ||
-        'gyeoul';
-
-      await assignUserImageToChar(targetChar, file);
-    });
-
-    document.getElementById('btnAutoCropGrid').addEventListener('click', async () => {
-      if (!lastRawPastedDataUrl) return;
-      const splitMap = await splitFourPanelGridDataUrl(lastRawPastedDataUrl);
-      for (const cid of CHAR_ORDER) {
-        await writeStillToStorage(`char_${cid}`, splitMap[cid]);
-      }
-      refreshAllPortraitViews();
-      updateFilmBannerStatus();
-      showToast('🧩 4분할 시트가 한겨울·채선우·강현수·이찬솔 4장으로 자동 분할 저장되었습니다.', 'border-teal-400/60 text-teal-200');
-    });
-
-    const singleFileInput = document.getElementById('singleFileInput');
-    const batchFileInput = document.getElementById('batchFileInput');
-
-    singleFileInput.addEventListener('change', async (e) => {
-      if (pendingSingleCharId && e.target.files?.[0]) {
-        await assignUserImageToChar(pendingSingleCharId, e.target.files[0]);
-      }
-      singleFileInput.value = '';
-    });
-
-    batchFileInput.addEventListener('change', async (e) => {
-      if (e.target.files?.length) {
-        await assignBatchUserImages(e.target.files);
-      }
-      batchFileInput.value = '';
-    });
-
-    document.getElementById('btnBatchImportTitle').addEventListener('click', () => batchFileInput.click());
-    document.getElementById('btnBatchImportModal').addEventListener('click', () => batchFileInput.click());
-    document.getElementById('btnSwapOrderTitle').addEventListener('click', rotatePortraitOrder);
-    document.getElementById('btnSwapOrderModal').addEventListener('click', rotatePortraitOrder);
-
-    document.querySelectorAll('.title-char-drop').forEach(card => {
-      const cid = card.getAttribute('data-char');
-      card.addEventListener('mouseenter', () => { hoveredCharId = cid; });
-      card.addEventListener('mouseleave', () => { if (hoveredCharId === cid) hoveredCharId = null; });
-      card.addEventListener('click', () => {
-        selectedPasteCharId = cid;
-        document.querySelectorAll('.title-char-drop').forEach(c => c.classList.remove('ring-2', 'ring-[#c8a97e]'));
-        card.classList.add('ring-2', 'ring-[#c8a97e]');
-        pendingSingleCharId = cid;
-        singleFileInput.click();
-      });
-      card.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        card.classList.add('drop-active');
-      });
-      card.addEventListener('dragleave', () => card.classList.remove('drop-active'));
-      card.addEventListener('drop', async (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        card.classList.remove('drop-active');
-        if (e.dataTransfer?.files?.length) {
-          if (e.dataTransfer.files.length > 1) {
-            await assignBatchUserImages(e.dataTransfer.files);
-          } else {
-            await assignUserImageToChar(cid, e.dataTransfer.files[0]);
-          }
-        }
-      });
-    });
-
-    const titleDropContainer = document.getElementById('titleDropContainer');
-    titleDropContainer.addEventListener('dragover', (e) => e.preventDefault());
-    titleDropContainer.addEventListener('drop', async (e) => {
-      e.preventDefault();
-      if (e.dataTransfer?.files?.length) {
-        await assignBatchUserImages(e.dataTransfer.files);
-      }
-    });
 
     window.addEventListener('DOMContentLoaded', () => {
-      loadSavedPortraitsInstantly();
+      renderTitleAppearanceCards();
       updateEndingCollectionBadges();
     });
 
@@ -2114,7 +1721,7 @@
         const stateClass = activeId ? (isSpeaking ? 'speaking' : 'dimmed') : 'speaking';
         const pts = gameState.aff[cid] || 0;
         const relLabel = `${getRelationStage(pts)} (${pts}점)`;
-        const cachedUrl = imageMemoryCache[`char_${cid}`];
+        const cachedUrl = FIXED_PORTRAITS[cid];
         const faction = (cid === 'gyeoul' || cid === 'chansol') ? '훔 · WHOM' : '유니밋 · UNIMIT';
 
         return `
@@ -2382,9 +1989,9 @@
       document.getElementById('endingQuote').textContent = formatText(end.quote);
 
       const wrap = document.getElementById('endingPortraitWrap');
-      if (end.char && imageMemoryCache[`char_${end.char}`]) {
+      if (end.char && FIXED_PORTRAITS[end.char]) {
         wrap.classList.remove('hidden');
-        wrap.innerHTML = `<div class="w-40 sm:w-48 portrait-card speaking"><img src="${imageMemoryCache[`char_${end.char}`]}" alt="${CHARACTERS[end.char].name}" class="portrait-photo" /></div>`;
+        wrap.innerHTML = `<div class="w-40 sm:w-48 portrait-card speaking"><img src="${FIXED_PORTRAITS[end.char]}" alt="${CHARACTERS[end.char].name}" class="portrait-photo" /></div>`;
       } else {
         wrap.classList.add('hidden');
       }
@@ -2493,7 +2100,7 @@
     let activeNotebookTab = 'dossier';
 
     function openLightbox(cid) {
-      const url = imageMemoryCache[`char_${cid}`];
+      const url = FIXED_PORTRAITS[cid];
       if (!url) {
         showToast('먼저 해당 인물의 스틸컷을 붙여넣기(Ctrl+V) 또는 등록해 주세요.', 'border-stone-600 text-stone-300');
         return;
@@ -2531,7 +2138,7 @@
           const stage = getRelationStage(pts);
           const unlocked = gameState.unlockedSecrets.includes(cid) || pts >= 55;
           const routeReady = pts >= UNLOCK_THRESHOLD;
-          const photoUrl = imageMemoryCache[`char_${cid}`];
+          const photoUrl = FIXED_PORTRAITS[cid];
           const faction = (cid === 'gyeoul' || cid === 'chansol') ? '훔 · WHOM' : '유니밋 · UNIMIT';
           const pct = Math.min(100, Math.round((pts / UNLOCK_THRESHOLD) * 100));
 
@@ -2563,9 +2170,6 @@
                 <div class="mt-3 flex flex-wrap gap-2">
                   <button type="button" data-zoom="${cid}" class="px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-600 text-[11px] text-stone-200 cursor-pointer">
                     🔍 크게 보기
-                  </button>
-                  <button type="button" data-upload="${cid}" class="px-2.5 py-1 rounded-lg bg-[#c8a97e]/20 hover:bg-[#c8a97e]/30 border border-[#c8a97e]/45 text-[11px] text-[#f3e3c3] font-semibold cursor-pointer">
-                    📁 이 인물 사진 교체
                   </button>
                 </div>
               </div>
