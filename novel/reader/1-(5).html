@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>카코토피아 · 리벤지 — 제1부 1-(5) 미끼 (채선우 시점)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg-desk: #e5ded2;
+    --paper-bg: #f7f3ea;
+    --paper-rough: #f7f3ea;
+    --paper-tense: #f3eee4;
+    --paper-silence: #faf7f0;
+    --paper-news: #eceae4;
+    --paper-official: #f4f6f7;
+    --ink-main: #23211e;
+    --ink-sub: #5c564e;
+    --ink-faint: #8e867a;
+    --accent-teal: #2a5c66;
+    --accent-crimson: #8f2d2d;
+    --border-paper: #d5cdbe;
+    --card-bg: #efe9dc;
+    --shadow-book:
+      0 18px 40px rgba(28, 24, 19, 0.15),
+      3px 0 0 #ebe4d6,
+      4px 0 0 #d5cdbe,
+      7px 2px 0 #e6dfd0,
+      8px 2px 0 #cfc6b6,
+      11px 4px 12px rgba(28, 24, 19, 0.12);
+    --font-serif: 'Noto Serif KR', 'Gowun Batang', Georgia, serif;
+    --font-batang: 'Gowun Batang', 'Noto Serif KR', serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --base-size: 16.5px;
+    --line-height: 1.95;
+    --sheet-pad-x: 56px;
+  }
+
+  body.theme-carbon {
+    --bg-desk: #131416;
+    --paper-bg: #1c1e21;
+    --paper-rough: #1c1e21;
+    --paper-tense: #191b1e;
+    --paper-silence: #1e2024;
+    --paper-news: #1a1c1f;
+    --paper-official: #181b1f;
+    --ink-main: #dcd8cf;
+    --ink-sub: #9ea2a8;
+    --ink-faint: #686d73;
+    --accent-teal: #6ba5b3;
+    --accent-crimson: #c95b5b;
+    --border-paper: #2e3237;
+    --card-bg: #23262b;
+    --shadow-book:
+      0 20px 48px rgba(0, 0, 0, 0.55),
+      3px 0 0 #17191c,
+      4px 0 0 #2b2f34,
+      7px 2px 0 #151719,
+      8px 2px 0 #262a2e;
+  }
+
+  body.font-sm { --base-size: 15px; }
+  body.font-md { --base-size: 16.5px; }
+  body.font-lg { --base-size: 18.5px; }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    min-height: 100%;
+    background-color: var(--bg-desk);
+    color: var(--ink-main);
+    font-family: var(--font-serif);
+    transition: background-color 0.35s ease, color 0.35s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 상단 책갈피 네비게이션 바 */
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background-color: var(--paper-bg);
+    border-bottom: 1px solid var(--border-paper);
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .top-left, .top-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .nav-btn, .tool-btn, .paper-select {
+    appearance: none;
+    border: 1px solid var(--border-paper);
+    background-color: transparent;
+    color: var(--ink-main);
+    font-family: var(--font-batang);
+    font-size: 13px;
+    padding: 6px 11px;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  }
+
+  .nav-btn:hover, .tool-btn:hover, .paper-select:hover {
+    background-color: var(--card-bg);
+    border-color: var(--accent-teal);
+  }
+
+  .nav-btn.home-link {
+    font-weight: 700;
+    color: var(--accent-teal);
+    border-color: var(--accent-teal);
+  }
+
+  .paper-select {
+    padding-right: 24px;
+    background-image: linear-gradient(45deg, transparent 50%, var(--ink-sub) 50%),
+                      linear-gradient(135deg, var(--ink-sub) 50%, transparent 50%);
+    background-position: calc(100% - 13px) 52%, calc(100% - 8px) 52%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+  }
+
+  .paper-select option {
+    background-color: var(--paper-bg);
+    color: var(--ink-main);
+  }
+
+  .volume-badge {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-sub);
+    padding: 4px 9px;
+    background-color: var(--card-bg);
+    border-radius: 3px;
+    letter-spacing: 0.02em;
+  }
+
+  .tool-btn.active {
+    background-color: var(--accent-teal);
+    color: #fff;
+    border-color: var(--accent-teal);
+  }
+
+  .clue-counter-pill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    background-color: var(--accent-crimson);
+    color: #fff;
+    padding: 1px 6px;
+    border-radius: 10px;
+  }
+
+  /* 메인 독서 데스크 & 3D 원근 스테이지 */
+  .desk-wrap {
+    max-width: 830px;
+    margin: 26px auto 60px;
+    padding: 0 20px;
+    perspective: 1800px;
+  }
+
+  /* 종이책 지면 컨테이너 */
+  .paper-sheet {
+    position: relative;
+    background-color: var(--paper-rough);
+    border: 1px solid var(--border-paper);
+    border-radius: 2px 6px 6px 2px;
+    box-shadow: var(--shadow-book);
+    min-height: 650px;
+    padding: 42px var(--sheet-pad-x) 38px calc(var(--sheet-pad-x) + 10px);
+    overflow: hidden;
+    transition: background-color 0.4s ease, padding 0.35s ease;
+  }
+
+  .paper-sheet[data-paper="rough"] { background-color: var(--paper-rough); --sheet-pad-x: 56px; }
+  .paper-sheet[data-paper="tense"] { background-color: var(--paper-tense); --sheet-pad-x: 42px; }
+  .paper-sheet[data-paper="silence"] { background-color: var(--paper-silence); --sheet-pad-x: 68px; }
+  .paper-sheet[data-paper="news"] { background-color: var(--paper-news); --sheet-pad-x: 52px; }
+  .paper-sheet[data-paper="official"] { background-color: var(--paper-official); --sheet-pad-x: 54px; }
+
+  /* 종이 지면 최상단 얇은 진척도 실선 */
+  .sheet-progress-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    background-color: var(--accent-teal);
+    opacity: 0.72;
+    transition: width 0.35s ease;
+    z-index: 15;
+  }
+
+  /* 좌측 책등 곡률 음영 & 페이드아웃 입체감 */
+  .book-spine-curve {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 32px;
+    background: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.13) 0%,
+      rgba(0, 0, 0, 0.05) 38%,
+      rgba(255, 255, 255, 0.04) 68%,
+      transparent 100%
+    );
+    border-right: 1px solid rgba(120, 110, 96, 0.15);
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  /* 우측 페이지 모서리 안쪽 곡률 음영 */
+  .book-right-edge-shade {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 18px;
+    background: linear-gradient(270deg, rgba(0, 0, 0, 0.06) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  /* 3D 책장 넘김 복제 클론 */
+  .page-flip-clone {
+    position: absolute;
+    inset: 0;
+    background-color: var(--paper-bg);
+    padding: 42px var(--sheet-pad-x) 38px calc(var(--sheet-pad-x) + 10px);
+    transform-origin: left center;
+    backface-visibility: hidden;
+    box-shadow: 12px 0 28px rgba(0, 0, 0, 0.18);
+    z-index: 25;
+    pointer-events: none;
+    animation: flipPage3D 0.48s cubic-bezier(0.25, 0.65, 0.3, 1) forwards;
+  }
+
+  @keyframes flipPage3D {
+    0% {
+      transform: rotateY(0deg);
+      opacity: 1;
+    }
+    70% {
+      opacity: 0.96;
+    }
+    100% {
+      transform: rotateY(-172deg);
+      opacity: 0;
+    }
+  }
+
+  .page-inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* 상단 러닝헤드 */
+  .sheet-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-paper);
+    padding-bottom: 10px;
+    margin-bottom: 26px;
+    font-family: var(--font-batang);
+    font-size: 12.5px;
+    color: var(--ink-faint);
+    letter-spacing: 0.03em;
+  }
+
+  .paper-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 2px 7px;
+    border: 1px solid var(--border-paper);
+    border-radius: 2px;
+    color: var(--ink-sub);
+  }
+
+  /* 장 제목 및 본문 타이포그래피 */
+  .chapter-kicker {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--accent-teal);
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+
+  .chapter-title {
+    font-family: var(--font-batang);
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--ink-main);
+    margin-bottom: 24px;
+    letter-spacing: -0.01em;
+  }
+
+  .prose-body {
+    cursor: pointer;
+  }
+
+  .prose-body p {
+    font-size: var(--base-size);
+    line-height: var(--line-height);
+    margin-bottom: 17px;
+    word-break: keep-all;
+    text-align: justify;
+  }
+
+  .prose-body p.dialogue {
+    padding-left: 11px;
+    border-left: 2px solid var(--border-paper);
+  }
+
+  .typing-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.05em;
+    background-color: var(--accent-teal);
+    vertical-align: -2px;
+    margin-left: 2px;
+    animation: blinkCursor 0.75s steps(1) infinite;
+  }
+
+  @keyframes blinkCursor {
+    50% { opacity: 0; }
+  }
+
+  .skip-hint {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+    text-align: right;
+    margin-top: -6px;
+    margin-bottom: 12px;
+    height: 16px;
+  }
+
+  /* 먹줄 검열선 (Redaction) */
+  .redacted {
+    display: inline-block;
+    background-color: var(--ink-main);
+    color: transparent;
+    padding: 0 6px;
+    border-radius: 2px;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.35s, color 0.35s;
+  }
+
+  .redacted.revealed {
+    background-color: rgba(143, 45, 45, 0.13);
+    color: var(--accent-crimson);
+    font-weight: 600;
+    cursor: default;
+  }
+
+  /* 인터랙티브 선택지 블록 */
+  .interactive-box {
+    margin: 24px 0 18px;
+    padding: 18px 20px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-paper);
+    border-left: 3px solid var(--accent-teal);
+    border-radius: 3px;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    pointer-events: none;
+  }
+
+  .interactive-box.ready {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .interactive-label {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--accent-teal);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .choice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .choice-btn {
+    appearance: none;
+    text-align: left;
+    background-color: var(--paper-bg);
+    border: 1px solid var(--border-paper);
+    color: var(--ink-main);
+    font-family: var(--font-batang);
+    font-size: 14.
