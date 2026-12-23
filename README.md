@@ -14,6 +14,10 @@
 - `novel/reader/` — 카코토피아 · 리벤지 소설 리더. 강현수 시점은 `1-1.html` 식, 채선우 시점은 `1-(1).html` 식 파일 이름
 - `novel/d-sim/` — 경계선 위의 연애 (비주얼 노벨)
 
+인물 그림
+
+- `control-room/people/g1.png` ~ `g6.png`, `x1.png` ~ `x6.png` — 관제실 「주말 수첩 회고」에 나오는 사람들. 파일을 넣으면 자동으로 보이고, 없으면 글만 나와요. 각 인물 묘사는 프로젝트 파일 `kakotopia/recall-portraits.md`에 있어요.
+
 공통 파일 (`common/`)
 
 - `kakotopia.js` — 네 게임이 함께 쓰는 기록철. 성향 테스트 결과 저장, 결말 도감, 유니밋의 하루 ↔ 훔의 하루 결말 연결

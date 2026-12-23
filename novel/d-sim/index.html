@@ -321,6 +321,9 @@
           <button id="btnAutoPlay" type="button" class="rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 px-2.5 py-1.5 text-xs font-medium text-stone-300 transition cursor-pointer">
             ▶ 자동
           </button>
+          <button id="btnSkipRead" type="button" title="이미 본 장면은 선택지 앞까지 빠르게 넘겨요" class="rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 px-2.5 py-1.5 text-xs font-medium text-stone-300 transition cursor-pointer">
+            ⏩ 읽은 대사 넘기기
+          </button>
           <button id="btnNotebook" type="button" class="rounded-xl bg-stone-800/90 hover:bg-stone-700 border border-[#c8a97e]/40 px-3 py-1.5 text-xs font-semibold text-[#e5cfa8] transition cursor-pointer">
             수첩 & 관계도
           </button>
@@ -1601,7 +1604,8 @@
       surveillance: 10,
       clues: [],
       unlockedSecrets: [],
-      backlog: []
+      backlog: [],
+      path: []
     };
 
     let typingTimer = null;
@@ -1610,6 +1614,15 @@
     let textSpeedMs = 22;
     let autoPlayEnabled = false;
     let autoPlayTimer = null;
+
+    // 읽은 대사 넘기기: 본 적 있는 장면은 선택지 앞까지 빠르게
+    const SEEN_KEY = 'kakotopia_comp_seen_v1';
+    const seenScenes = new Set((() => { try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'); } catch (e) { return []; } })());
+    let seenSaveTimer = null;
+    function saveSeen() { clearTimeout(seenSaveTimer); seenSaveTimer = setTimeout(() => { try { localStorage.setItem(SEEN_KEY, JSON.stringify([...seenScenes])); } catch (e) {} }, 300); }
+    let skipRead = false;
+    let lastWasSeen = false;
+    let skipTimer = null;
 
     const titleScreen = document.getElementById('titleScreen');
     const gameScreen = document.getElementById('gameScreen');
@@ -1774,6 +1787,12 @@
 
       const scene = SCENES[gameState.sceneId];
       const hasChoices = (scene?.choices && scene.choices.length > 0) || scene?.dynamicClimaxChoices;
+      clearTimeout(skipTimer);
+      if (skipRead && lastWasSeen && scene && !hasChoices && scene.next) {
+        const cur = gameState.sceneId;
+        skipTimer = setTimeout(() => { if (skipRead && gameState.sceneId === cur) loadScene(scene.next); }, 140);
+        return;
+      }
       if (autoPlayEnabled && scene && !hasChoices) {
         autoPlayTimer = setTimeout(() => {
           if (scene.next) loadScene(scene.next);
@@ -1883,7 +1902,11 @@
       gameState.backlog.push({ speaker: spk, tag: scene.tag || '', text: body });
       if (gameState.backlog.length > 150) gameState.backlog.shift();
 
+      const wasSeen = seenScenes.has(sceneId);
+      lastWasSeen = wasSeen;
+      seenScenes.add(sceneId); saveSeen();
       startTyping(body);
+      if (skipRead && wasSeen) completeTyping();
 
       const activeChoices = scene.dynamicClimaxChoices ? buildClimaxChoices() : (scene.choices || []);
       choicesBox.innerHTML = '';
@@ -1932,6 +1955,11 @@
     }
 
     function handleChoice(choice) {
+      const sc0 = SCENES[gameState.sceneId];
+      (gameState.path = gameState.path || []).push({
+        scene: gameState.sceneId, chapter: sc0 ? sc0.chapter : '', time: sc0 ? sc0.time : '',
+        label: formatText(choice.label || ''), aff: choice.aff || null, end: choice.endingKey || null
+      });
       if (choice.aff) {
         for (const [cid, val] of Object.entries(choice.aff)) {
           const prevPts = gameState.aff[cid] || 0;
@@ -2003,6 +2031,38 @@
         const pts = gameState.aff[cid] || 0;
         document.getElementById(`endStat_${cid}`).textContent = `${pts}점 · ${getRelationStage(pts)}`;
       }
+      renderBranchMap(endKey);
+    }
+
+    // 갈림길 지도: 이번 회차에 고른 선택지를 따라 결말까지
+    function renderBranchMap(endKey) {
+      let box = document.getElementById('branchMap');
+      if (!box) {
+        box = document.createElement('div');
+        box.id = 'branchMap';
+        box.className = 'mb-6 rounded-2xl bg-stone-950/70 border border-stone-800 p-4 sm:p-5 text-left';
+        const story = document.getElementById('endingStory');
+        story.parentNode.insertBefore(box, story.nextSibling);
+      }
+      const path = gameState.path || [];
+      const esc2 = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      // 결말을 가른 지점: 마지막 선택, 그리고 호감도가 가장 크게 움직인 선택
+      let bigIdx = -1, big = 0;
+      path.forEach((p, i) => { const v = p.aff ? Math.max(...Object.values(p.aff).map(Math.abs)) : 0; if (v > big && i < path.length - 1) { big = v; bigIdx = i; } });
+      const NAME = { gyeoul: '한겨울', seonwu: '채선우', hyeonsu: '강현수', chansol: '이찬솔' };
+      box.innerHTML = `
+        <div class="text-xs font-bold text-[#c8a97e] mb-1">🗺️ 갈림길 지도</div>
+        <p class="text-xs text-stone-400 mb-3">이번 열나흘 동안 고른 선택 ${path.length}개. 금빛 점이 결말을 가른 지점이에요.</p>
+        ${path.length ? `<ol class="relative border-l border-stone-700 ml-2 space-y-3">${path.map((p, i) => {
+          const key = i === path.length - 1 || i === bigIdx;
+          const aff = p.aff ? Object.entries(p.aff).map(([k, v]) => `${NAME[k] || k} ${v > 0 ? '+' : ''}${v}`).join(' · ') : '';
+          return `<li class="ml-4">
+            <span class="absolute -left-[5px] mt-1.5 w-2.5 h-2.5 rounded-full ${key ? 'bg-[#e5cfa8] ring-4 ring-[#c8a97e]/25' : 'bg-stone-600'}"></span>
+            <div class="text-[11px] text-stone-500">${esc2(p.chapter)} · ${esc2(p.time)}</div>
+            <div class="text-sm ${key ? 'text-[#f3e3c3] font-semibold' : 'text-stone-300'}">▸ ${esc2(p.label)}</div>
+            ${aff || key ? `<div class="text-[11px] ${key ? 'text-[#c8a97e]' : 'text-stone-500'}">${aff}${key ? (aff ? ' · ' : '') + (i === path.length - 1 ? '여기서 결말이 정해졌어요' : '가장 크게 마음이 움직인 선택') : ''}</div>` : ''}
+          </li>`;
+        }).join('')}</ol>` : '<p class="text-xs text-stone-500">이번 회차 선택 기록이 없어요. (예전 저장을 불러온 경우)</p>'}`;
     }
 
     dialoguePanel.addEventListener('click', () => {
@@ -2041,6 +2101,17 @@
       }
     }
 
+    document.getElementById('btnSkipRead').addEventListener('click', (e) => {
+      e.stopPropagation();
+      skipRead = !skipRead;
+      const b = document.getElementById('btnSkipRead');
+      b.textContent = skipRead ? '⏩ 넘기는 중' : '⏩ 읽은 대사 넘기기';
+      b.classList.toggle('border-[#c8a97e]', skipRead);
+      b.classList.toggle('text-[#f3e3c3]', skipRead);
+      if (skipRead) completeTyping();
+      if (!skipRead) clearTimeout(skipTimer);
+    });
+
     document.getElementById('btnAutoPlay').addEventListener('click', () => {
       autoPlayEnabled = !autoPlayEnabled;
       updateAutoPlayUI();
@@ -2074,7 +2145,8 @@
         surveillance: 10,
         clues: [],
         unlockedSecrets: [],
-        backlog: []
+        backlog: [],
+        path: []
       };
       titleScreen.classList.add('hidden');
       endingScreen.classList.add('hidden');

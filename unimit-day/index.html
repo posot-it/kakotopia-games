@@ -89,6 +89,16 @@
   .floor-card:hover:not(:disabled) {
     transform: translateX(4px);
   }
+  .b7-room{position:relative;border-radius:14px;overflow:hidden;background:#3b3a36;border:2px solid #1f2937;touch-action:none;cursor:crosshair}
+  .b7-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px}
+  .b7-cab{background:#5b5850;border-radius:8px;padding:8px;display:grid;gap:6px;box-shadow:inset 0 0 0 2px #45423b}
+  .b7-cab-h{font-size:11px;font-weight:800;color:#e7e2d5;text-align:center}
+  .b7-dr{position:relative;height:46px;border-radius:6px;background:linear-gradient(#8a857a,#76716a);border:1px solid #4a463f;color:#2b2925;font:700 11px "JetBrains Mono",monospace;cursor:pointer}
+  .b7-dr::after{content:"";position:absolute;left:38%;right:38%;top:58%;height:5px;border-radius:3px;background:#3f3c36}
+  .b7-dr span{position:absolute;left:6px;top:4px;opacity:.8}
+  .b7-dr em{position:absolute;right:6px;top:4px;font-style:normal;color:#7f1d1d;letter-spacing:1px;transform:rotate(-4deg)}
+  .b7-dr.open{background:#2d2b27;color:#8a857a}.b7-dr.open::after{display:none}
+  .b7-dark{position:absolute;inset:0;pointer-events:none;--fx:50%;--fy:85%;background:radial-gradient(circle 70px at var(--fx) var(--fy),rgba(255,240,200,.10),rgba(0,0,0,.55) 75px,rgba(0,0,0,.96) 120px)}
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1568,6 +1578,8 @@
       st.b7Speed = 1;
       st.b7Idx = 0;
       st.b7Logs = [];
+      st.b7Found = false;
+      st.b7Opened = [];
     }
     saveState();
     render();
@@ -1623,11 +1635,25 @@
                   <span>수집 단서 ${st.clues.length} / 5개</span>
                 </div>
                 <h3 class="text-xl font-extrabold text-slate-950 mb-2">${task.title}</h3>
+                ${st.b7Idx === 0 && !st.b7Found ? `
+                <div class="mb-4">
+                  <p class="text-xs text-slate-600 mb-2">🔦 손전등으로 문서고를 비춰 보세요. ${st.clues.includes('c1') ? '선우: "서쪽 두 번째 서랍이에요. 코드 0419가 긁혀 있을 거예요."' : '선우: "서쪽 어딘가… 숫자가 긁힌 서랍이 있을 거예요."'} 틀린 서랍을 열면 8초가 흘러요.</p>
+                  <div class="b7-room" id="b7Room">
+                    <div class="b7-cols">
+                      ${['W','C','E'].map((col, ci) => `
+                        <div class="b7-cab"><div class="b7-cab-h">${['서쪽','중앙','동쪽'][ci]}</div>
+                          ${[1,2,3,4].map(r => `<button type="button" class="b7-dr ${(st.b7Opened||[]).includes(col+r) ? 'open' : ''}" data-dr="${col}${r}"><span>${col}-${r}</span>${col + r === 'W2' ? '<em>0419</em>' : ''}</button>`).join('')}
+                        </div>`).join('')}
+                    </div>
+                    <div class="b7-dark" id="b7Dark"></div>
+                  </div>
+                </div>` : ''}
+                ${st.b7Idx === 0 && st.b7Found ? `<div class="mb-4 p-3 rounded-xl bg-amber-50 border border-amber-300 text-sm font-bold text-amber-900">🔦 서쪽 두 번째 서랍을 찾았어요! ${(st.b7Opened||[]).length <= 1 ? '한 번에 찾아냈어요. (회사 평가 +2)' : `빈 서랍 ${(st.b7Opened||[]).length - 1}개를 지나 찾아냈어요.`}</div>` : ''}
                 <p class="text-sm text-slate-800 leading-relaxed mb-5 bg-slate-100 p-4 rounded-xl border border-slate-300 font-medium">
                   ${task.desc}
                 </p>
 
-                <div class="space-y-3">
+                <div class="space-y-3 ${st.b7Idx === 0 && !st.b7Found ? 'hidden' : ''}">
                   ${task.options.map((opt, idx) => `
                     <button type="button" data-b7opt="${idx}" class="b7-opt w-full text-left p-4 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-300 hover:border-blue-500 transition shadow-sm">
                       <div class="text-sm sm:text-base font-bold text-slate-900 mb-1">${opt.label}</div>
@@ -1669,6 +1695,7 @@
 
     // 타이머 시작
     startB7Timer();
+    if (st.b7Idx === 0 && !st.b7Found) bindFlashlight();
 
     document.getElementById('btnPauseB7').onclick = () => {
       st.b7Paused = !st.b7Paused;
@@ -1695,6 +1722,36 @@
           saveState();
           renderB7();
         }
+      };
+    });
+  }
+
+  // 1단계: 손전등으로 서쪽 두 번째 서랍 찾기
+  function bindFlashlight() {
+    const room = document.getElementById('b7Room'), dark = document.getElementById('b7Dark');
+    if (!room || !dark) return;
+    const move = (x, y) => { dark.style.setProperty('--fx', x + 'px'); dark.style.setProperty('--fy', y + 'px'); };
+    const r0 = room.getBoundingClientRect(); move(r0.width * 0.5, r0.height * 0.85);
+    room.addEventListener('pointermove', e => { const r = room.getBoundingClientRect(); move(e.clientX - r.left, e.clientY - r.top); });
+    room.addEventListener('pointerdown', e => { const r = room.getBoundingClientRect(); move(e.clientX - r.left, e.clientY - r.top); });
+    room.querySelectorAll('.b7-dr').forEach(b => {
+      b.addEventListener('focus', () => { const r = room.getBoundingClientRect(), q = b.getBoundingClientRect(); move(q.left - r.left + q.width / 2, q.top - r.top + q.height / 2); });
+      b.onclick = () => {
+        const id = b.dataset.dr;
+        st.b7Opened = st.b7Opened || [];
+        if (st.b7Opened.includes(id)) return;
+        st.b7Opened.push(id);
+        if (id === 'W2') {
+          st.b7Found = true;
+          if (st.b7Opened.length === 1) st.score = Math.min(100, st.score + 2);
+          st.b7Logs.push('손전등 불빛 아래 서랍 앞면에 긁힌 숫자 0419. 서쪽 두 번째 서랍입니다.');
+        } else {
+          st.b7Time = Math.max(0, st.b7Time - 8);
+          st.b7Logs.push(`${id} 서랍: 먼지와 빈 클립뿐. (-8초)`);
+          if (st.b7Time <= 0) { finishB7Mission(); return; }
+        }
+        saveState();
+        renderB7();
       };
     });
   }
