@@ -349,6 +349,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 </section>
 </main>
 
+<script src="../common/kakotopia.js"></script>
 <script>
 (function(){
 // 샌드박스 환경에서도 SecurityError 없이 동작하는 안전한 스토리지 래퍼
@@ -1123,6 +1124,9 @@ function init(){
   urlAlign=p.get('align')||'';
   urlName=p.get('name')||'';
  }catch(e){}
+ // 주소에 성향이 없으면, 성향 테스트에서 저장해 둔 결과로 새 게임을 시작
+ const savedAl=window.Kakotopia&&window.Kakotopia.getAlign();
+ if(!urlAlign&&savedAl&&ALIGN_META[savedAl.align]&&!st){urlAlign=savedAl.align;if(!urlName)urlName=savedAl.name||''}
 
  if(urlAlign&&ALIGN_META[urlAlign]&&(!st||st.align!==urlAlign)){
   st=fresh();

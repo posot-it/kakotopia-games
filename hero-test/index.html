@@ -475,6 +475,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   <section id="vResult" class="view"></section>
 </div>
 
+<script src="../common/kakotopia.js"></script>
 <script>
 {
 const P={
@@ -772,6 +773,9 @@ function renderResult(){
  const C=t.c,ok=T[t.ok],ng=T[t.ng];
  const title=`${MBN[mb]} ${t.side}`;
  const sameMb=C.mb===mb;
+ const K=window.Kakotopia,alignKey=K?K.ALIGN_FROM_KO[k]:'';
+ if(K)K.saveAlign(alignKey,st.name,t.side);
+ const recs=K?K.recommend(t.side):[{url:'control-room/',title:'유니밋 관제실 수습 3주',why:''}];
 
  $('#vResult').innerHTML=`<article class="res">
   <div class="rhead"><small>${nm}</small><h2 class="disp">${title}</h2>
@@ -793,8 +797,9 @@ function renderResult(){
       <p style="font-size:14px;color:var(--soft);margin-bottom:6px">너와 닮은 점${sameMb?` · 네 글자 유형까지 같아요 (${mb})`:` · ${C.nm}의 유형은 ${C.mb}`}</p><div class="why">${C.why.map(w=>`<span>${w}</span>`).join('')}</div></div></div></div>
    <div class="pair"><div><small>같이 일하면 좋은 사람</small><b>${ok.c.nm} · ${ok.n}</b><p>${ok.c.role}</p></div><div><small>자주 부딪히는 사람</small><b>${ng.c.nm} · ${ng.n}</b><p>${ng.c.role}</p></div></div>
    <div class="memo pen">누군가의 메모: 너도 결국 세는 쪽이야. 무엇을 세는지가 다를 뿐.</div>
-   <div class="cta"><h3>이제 직접 관제실에 앉아 볼래요?</h3><q>"네가 지키고 싶은 세상이 이런 세상이야?"</q><p>히어로가 사람을 세금 등급으로 세는 도시. 신입 관제관이 되어 출동 요청에 요원을 배치하는 2번 게임으로 이어집니다.</p>
-    <div class="row"><a href="${GAME}">🏢 유니밋 관제실 수습 3주 플레이하기</a><a href="${HOME}" class="sub">게임 전체 목록</a></div></div>
+   <div class="cta"><h3>${t.side==='빌런'?'회사 바깥의 식탁으로 가 볼래요?':t.side==='히어로'?'이제 직접 관제실에 앉아 볼래요?':'어느 쪽 책상에 먼저 앉아 볼래요?'}</h3><q>"네가 지키고 싶은 세상이 이런 세상이야?"</q><p>네 결과(${label})는 다른 게임에도 이어져요. 시작할 때 성향에 맞는 보너스를 받아요.</p>
+    <div class="row">${recs.map((g,i)=>`<a href="../${g.url}?align=${alignKey}${st.name?'&name='+encodeURIComponent(st.name):''}"${i?' class="sub"':''}>${i?'':'추천 · '}${g.title} →</a>`).join('')}<a href="${HOME}" class="sub">게임 전체 목록</a></div>
+    <p style="font-size:13px;color:var(--soft);margin-top:10px">${recs.map(g=>`<b>${g.title}</b> — ${g.why}`).join('<br>')}</p></div>
    <div class="acts"><button type="button" class="pri" id="img">📸 결과 카드 이미지 저장</button><button type="button" class="pri" id="sh">🔗 결과 링크 복사</button><button type="button" id="re">🔄 다시 하기</button></div><p class="toast" id="tt" role="status"></p><div id="imgbox"></div>
   </div></article>`;
 

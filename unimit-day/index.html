@@ -171,6 +171,7 @@ tailwind.config = {
   </div>
 </div>
 
+<script src="../common/kakotopia.js"></script>
 <script>
 (function() {
   // 안전한 스토리지 래퍼 (샌드박스 iFrame SecurityError 방지)
@@ -967,9 +968,20 @@ tailwind.config = {
       </div>
     ` : '';
 
+    const cross = window.Kakotopia ? window.Kakotopia.crossLink('unimit-day') : null;
+    const crossBanner = cross ? `
+      <div class="bg-amber-50 border border-amber-400 text-slate-900 rounded-2xl p-4 text-xs sm:text-sm">
+        <div class="font-bold mb-1">🔗 ${cross.fromGame} 결말 「${cross.fromEnding}」에서 이어지는 이야기</div>
+        <div class="text-base font-extrabold mb-1">${cross.title}</div>
+        <p class="m-0 leading-relaxed">${cross.text}</p>
+        <div class="font-mono font-bold text-emerald-700 mt-2">시작 보너스: ${cross.bonus}</div>
+      </div>
+    ` : '';
+
     app.innerHTML = `
       <div class="max-w-3xl mx-auto fade-in space-y-5">
         ${friendBanner}
+        ${crossBanner}
 
         <div class="bg-gradient-to-br from-white via-[#f1f5f9] to-[#e2e8f0] border border-slate-300 rounded-3xl p-6 sm:p-9 shadow-xl">
           <div class="flex flex-wrap items-center gap-2 text-xs font-bold mb-4">
@@ -1063,6 +1075,15 @@ tailwind.config = {
         st.score = Math.max(0, Math.min(100, st.score + (m.score || 0)));
         st.bond = Math.max(0, st.bond + (m.bond || 0));
         if (m.clue) addClue(m.clue);
+      }
+
+      // 다른 게임 결말에서 이어지는 시작 보너스 (세계관 잇기)
+      const crossNow = window.Kakotopia ? window.Kakotopia.crossLink('unimit-day') : null;
+      if (crossNow) {
+        st.score = Math.max(0, Math.min(100, st.score + (crossNow.score || 0)));
+        st.bond = Math.max(0, st.bond + (crossNow.bond || 0));
+        if (crossNow.clue) addClue(crossNow.clue);
+        st.crossFrom = crossNow.title;
       }
 
       if (isShort) {
@@ -1829,6 +1850,14 @@ tailwind.config = {
           </div>
         </div>
 
+        <!-- 세계관 잇기: 같은 밤의 반대편 -->
+        <div class="bg-slate-900 text-slate-100 rounded-2xl p-5 sm:p-6 shadow-md">
+          <div class="text-xs font-extrabold text-sky-300 mb-1">🌙 같은 밤, 회사 바깥에서는</div>
+          <h3 class="text-lg font-extrabold mb-2">"정리 대상 12명"을 태운 트럭 앞에 누가 서 있었을까요?</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">이 결말은 4편 「훔의 하루」의 첫 장면을 바꿔요. 당신이 B-7에서 남긴 흔적이 빵집 셔터 너머로 이어집니다.</p>
+          <a href="../whom-day/" class="inline-block px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs">4편: 훔의 하루로 이어서 →</a>
+        </div>
+
         <!-- 결말 수집 도감 (3종) -->
         <div class="bg-white border border-slate-300 rounded-2xl p-5 sm:p-6 shadow-sm">
           <div class="flex items-center justify-between mb-4">
@@ -2021,6 +2050,12 @@ tailwind.config = {
     } else if (pEnd && ENDINGS.some(e => e.id === pEnd)) {
       st.sharedFrom = { end: pEnd, name: pName || '' };
       st.step = 'intro';
+    }
+    // 주소에 성향이 없으면, 성향 테스트에서 저장해 둔 결과를 씀
+    const savedAlign = window.Kakotopia && window.Kakotopia.getAlign();
+    if (!st.align && savedAlign && ALIGN_META[savedAlign.align]) {
+      st.align = savedAlign.align;
+      if (!st.name && savedAlign.name) st.name = savedAlign.name;
     }
   } catch (e) {}
   render();
