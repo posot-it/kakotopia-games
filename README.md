@@ -24,3 +24,17 @@
 정적 HTML이라 GitHub Pages로 바로 배포돼요. (Settings → Pages → Branch: main / root)
 
 각 페이지의 `og:url`은 실제 폴더 주소와 같게 맞춰 두세요. 폴더 이름을 바꾸면 홈 링크와 `og:url`도 같이 바꿔야 해요.
+
+## Tailwind 다시 만들기
+
+`unimit-day/`, `whom-day/`, `novel/d-sim/`, `novel/reader/`는 Tailwind를 인터넷에서 불러오지 않고, 미리 만든 `tw.css`를 써요. 화면에 새 Tailwind 클래스를 넣었다면 그 폴더의 `tw.css`를 다시 만들어야 해요.
+
+```bash
+npm i -D tailwindcss@3
+# 게임 두 개 (폰트 설정 포함)
+npx tailwindcss -c tools/tw-game.config.js -i tools/tw-in.css -o unimit-day/tw.css --content unimit-day/index.html --minify
+npx tailwindcss -c tools/tw-game.config.js -i tools/tw-in.css -o whom-day/tw.css --content whom-day/index.html --minify
+# 소설 두 개
+npx tailwindcss -i tools/tw-in.css -o novel/d-sim/tw.css --content novel/d-sim/index.html --minify
+npx tailwindcss -i tools/tw-in.css -o novel/reader/tw.css --content novel/reader/index.html --minify
+```

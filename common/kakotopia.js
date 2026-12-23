@@ -40,6 +40,16 @@
     {
       id: 'whom-day', title: '훔의 하루', url: 'whom-day/', key: 'kakotopia-hoom-day-endings',
       endings: [['table', '식탁의 숟가락'], ['architect', '안개 속의 설계자'], ['bridge', '셔터 너머의 경계인']]
+    },
+    {
+      id: 'd-sim', title: '경계선 위의 연애', url: 'novel/d-sim/', key: 'kakotopia_comp_endings_v1',
+      endings: [
+        ['gyeoul_true', '녹지 않는 성에, 식지 않는 찻잔'], ['gyeoul_normal', '눈보라 끝의 동행'],
+        ['seonwu_true', '마지막 장을 덮은 오후'], ['seonwu_normal', '소음이 멎은 서가'],
+        ['hyeonsu_true', '비 갠 뒤의 온기'], ['hyeonsu_normal', '남쪽 항구의 첫차'],
+        ['chansol_true', '흉내 내지 않은 첫 번째 마음'], ['chansol_normal', '빗속의 초침이 멎은 밤'],
+        ['solo_witness', '여백(餘白)의 기록자'], ['bad_purge', '지도에서 지워진 골목']
+      ]
     }
   ];
 
