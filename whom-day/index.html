@@ -147,6 +147,14 @@
   .zone-card:hover:not(:disabled) {
     transform: translateX(4px);
   }
+  .fg-road{position:relative;height:74px;border-radius:14px;background:linear-gradient(#1b2433,#121926);border:1px solid #2c3a52;overflow:hidden}
+  .fg-lane{position:absolute;left:0;right:0;top:50%;height:0;border-top:3px dashed rgba(255,255,255,.22)}
+  .fg-zone{position:absolute;top:0;bottom:0;background:rgba(56,189,248,.22);border-left:2px solid #38bdf8;border-right:2px solid #38bdf8}
+  .fg-frost{position:absolute;top:0;bottom:0;width:12%;opacity:0;background:radial-gradient(circle,rgba(224,242,254,.85),rgba(56,189,248,.25) 60%,transparent 75%);transition:opacity .25s}
+  .fg-frost.on{opacity:1}
+  .fg-truck{position:absolute;top:50%;left:-8%;transform:translateY(-55%) scaleX(-1);font-size:38px;line-height:1;will-change:left}
+  .fg-truck.spin{transition:transform .8s;transform:translateY(-55%) scaleX(-1) rotate(-180deg)}
+  .fg-truck.skid{transition:transform .6s;transform:translateY(-55%) scaleX(-1) rotate(-25deg)}
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -795,6 +803,19 @@
     }
   ];
 
+  // 저녁 식탁: 숟가락을 누구 옆에 놓을까 (하루 한 번)
+  const TABLE_TALKS = {
+    gw: { seat: '빨랫줄 쪽 맨 끝자리', lines: [['gw', '…여기 앉으면 춥다고 다들 피하는데.'], ['gw', '(소보로 빵 위 부스러기만 떼어 네 접시에 올려 준다) 그거 제일 맛있는 부분이야.']], fx: { bond: 1 }, note: '한겨울의 찻잔에서 성에가 조금 녹았다' },
+    cr: { seat: '창가, 이어폰 한쪽', lines: [['cr', '(이어폰 한쪽을 건넨다) 시계 소리 들려? 이거 들으면 숫자 세기 좋아.'], ['cr', '오늘 몇 명 셌어? …나는 0명. 건물은 늘 비우고 터뜨리거든.']], fx: { bond: 1, stealth: 1 }, note: '크로우가 다음 작전 설계도 한 귀퉁이를 보여 줬다' },
+    dw: { seat: '빵 바구니 옆', lines: [['dw', '내일 새벽 4시 반에 셔터 열어. 7동 할머니 단팥빵 먼저 챙겨야 하거든.'], ['dw', '너 오늘 얼굴이 좀 펴졌다? 처음 왔을 때는 완전 유니밋 얼굴이었는데.']], fx: { bond: 2 }, note: '다원이 내일 아침 빵을 하나 더 굽기로 했다' },
+    dh: { seat: '장부 펼친 자리', lines: [['dh', '(안경을 밀어 올리며) 숟가락은 열네 개. 오늘 하나 늘었네. 장부에 적어 둘게.'], ['dh', '구청에 있을 때는 사람을 도장으로 셌어. 여기선 숟가락으로 세. 이쪽이 더 정확해.']], fx: { stealth: 3 }, note: '권도한이 다음 주 이송 차량 시간표 칸을 하나 더 채웠다' },
+    kh: { seat: '부엌 문 바로 앞', lines: [['kh', '매운 거 잘 먹지? 아니라고 해도 이미 넣었어.'], ['kh', '여기선 밥 먹을 때 일 얘기 금지야. 대신 오늘 제일 웃겼던 거 하나만 말해 봐.']], fx: { bond: 2 }, note: '경희가 네 몫 반찬통에 이름을 붙여 줬다' },
+    ny: { seat: '불빛이 흐린 구석', lines: [['ny', '(손가락을 튕기자 식탁 위로 작은 반딧불이 환영이 떠오른다) 진짜는 아니야. 그래도 예쁘지?'], ['ny', '오늘 트럭 앞에서 운전기사가 본 건 내가 보여 준 안개였어. 진짜 얼음은 겨울이 거고.']], fx: { bond: 1, stealth: 1 }, note: '나윤이 다음 작전 때 시야 교란을 한 번 더 걸어 주기로 했다' },
+    hr: { seat: '풍경 아래 자리', lines: [['hr', '(천장의 풍경이 혼자 딸랑인다) 바람 아니야. 위층 계단에 누가 지나가면 내가 알려 주는 거야.'], ['hr', '이 소리 기억해. 세 번 울리면 무조건 뒷문.']], fx: { stealth: 2 }, note: '하람이 은신처 비상 신호를 알려 줬다' },
+    jw: { seat: '크림빵 상자 옆', lines: [['jw', '이거 마지막 크림빵인데… 반 줄게. 반만이야.'], ['jw', '나는 훔에 크림빵 때문에 왔다고 하면 다들 웃는데, 반은 진짜야.']], fx: { bond: 1 }, note: '지운이 크림빵 반쪽을 남겨 줬다' },
+    my: { seat: '막내 옆, 딸기 자석이 붙은 냉장고 앞', lines: [['my', '(딸기 자석을 손바닥에 올려 보여 준다) 이거 나 처음 능력 생겼을 때 붙인 거야.'], ['my', '내일도 여기서 밥 먹어? …그럼 내 옆자리 맡아 둘게.']], fx: { bond: 2 }, note: '무영이 내일 옆자리를 맡아 두겠다고 했다' }
+  };
+
   // 결말 3종 데이터
   const ENDINGS = [
     {
@@ -856,6 +877,9 @@
       roadSpeed: 1,
       roadIdx: 0,
       roadLogs: [],
+      seats: [],
+      tableSeat: null,
+      roadFrost: null,
       endingId: null
     };
   }
@@ -1611,7 +1635,66 @@
     }
   }
 
+  // 저녁 식탁: 숟가락을 누구 옆에 놓을지 고른다
+  function renderTable() {
+    const app = document.getElementById('app');
+    const used = (st.seats || []).map(x => x.who);
+    const keys = Object.keys(TABLE_TALKS);
+    const fresh = keys.filter(k => !used.includes(k));
+    const pool = fresh.length >= 3 ? fresh : keys;
+    if (!st.tableChoices || st.tableChoices.day !== st.day) {
+      const sh = pool.slice().sort(() => Math.random() - 0.5).slice(0, 3);
+      st.tableChoices = { day: st.day, keys: sh };
+      saveState();
+    }
+    const picked = st.tableSeat;
+    const talk = picked ? TABLE_TALKS[picked] : null;
+    const spoons = 13 + (st.seats || []).length + (picked ? 1 : 0);
+    app.innerHTML = `
+      <div class="max-w-3xl mx-auto fade-in space-y-5">
+        <div class="notebook-sheet rounded-3xl p-6 sm:p-8">
+          <div class="text-xs font-bold text-amber-800 mb-1">🌙 ${st.day}일차 밤 · 염색 공장 지하 37칸 계단 아래</div>
+          <h2 class="font-disp text-3xl sm:text-4xl text-stone-950 mb-2">저녁 식탁</h2>
+          <p class="text-sm text-stone-700 leading-relaxed mb-4">경희가 고무줄로 묶은 숟가락 묶음을 풀어 하나를 건넵니다. 기름과 커피 냄새. 오늘 밤, 네 숟가락은 누구 옆에 놓을까요?</p>
+          <div class="text-xs font-mono font-bold text-stone-600 mb-4">식탁 위 숟가락 ${spoons}개</div>
+          ${!picked ? `
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              ${st.tableChoices.keys.map(k => `
+                <button type="button" data-seat="${k}" class="seat-opt text-left p-4 rounded-2xl paper-slip border-2 border-stone-300 hover:border-amber-600 transition">
+                  <div class="w-10 h-10 rounded-full flex items-center justify-center text-xs font-extrabold text-white mb-2" style="background:${CHARS[k].col}">${CHARS[k].ini}</div>
+                  <div class="font-bold text-stone-950">${CHARS[k].name}</div>
+                  <div class="text-xs text-stone-600 mt-0.5">🥄 ${TABLE_TALKS[k].seat}</div>
+                </button>`).join('')}
+            </div>` : `
+            <div class="space-y-3">
+              ${talk.lines.map(l => renderChatLine(l[0], l[1], true)).join('')}
+              <div class="p-3 rounded-xl bg-amber-100 border border-amber-300 text-xs sm:text-sm text-amber-900 font-bold">✎ ${talk.note}${talk.fx.bond ? ` · 식탁의 온기 +${talk.fx.bond}` : ''}${talk.fx.stealth ? ` · 은신처 보안 +${talk.fx.stealth}` : ''}</div>
+              <div class="flex justify-end"><button id="btnTableNext" type="button" class="px-5 py-3 rounded-xl bg-stone-900 hover:bg-stone-800 text-amber-300 font-bold text-sm">${st.day < 3 ? '불 끄고 다음 날로 →' : '외곽 도로 작전으로 →'}</button></div>
+            </div>`}
+        </div>
+      </div>`;
+    app.querySelectorAll('.seat-opt').forEach(b => b.onclick = () => {
+      const k = b.dataset.seat, fx = TABLE_TALKS[k].fx;
+      st.tableSeat = k;
+      st.bond = Math.max(0, st.bond + (fx.bond || 0));
+      st.stealth = Math.max(0, Math.min(100, st.stealth + (fx.stealth || 0)));
+      st.seats = (st.seats || []).concat({ day: st.day, who: k });
+      saveState();
+      renderTable();
+    });
+    const nx = document.getElementById('btnTableNext');
+    if (nx) nx.onclick = () => proceedAfterBoard();
+  }
+
   function proceedAfterBoard() {
+    // 하루의 끝: 저녁 식탁 (하루 한 번)
+    if (!(st.seats || []).some(x => x.day === st.day)) {
+      st.step = 'table';
+      st.tableSeat = null;
+      saveState();
+      render();
+      return;
+    }
     if (st.day < 3) {
       st.day++;
       st.step = 'work';
@@ -1625,6 +1708,7 @@
       st.roadSpeed = 1;
       st.roadIdx = 0;
       st.roadLogs = [];
+      st.roadFrost = null;
     }
     saveState();
     render();
@@ -1680,11 +1764,23 @@
                   <span>기밀 명단 ${st.clues.length} / 5개</span>
                 </div>
                 <h3 class="text-xl font-bold text-white mb-2">${task.title}</h3>
+                ${st.roadIdx === 0 && !st.roadFrost ? `
+                <div class="frost-game mb-4">
+                  <p class="text-xs text-sky-200 mb-2">❄️ 트럭 앞바퀴가 <b>파란 구간</b>에 들어올 때 서리를 뻗으세요. 기회는 한 번이에요.</p>
+                  <div class="fg-road" id="fgRoad">
+                    <div class="fg-lane"></div>
+                    <div class="fg-zone" style="left:62%;width:12%"></div>
+                    <div class="fg-frost" id="fgFrost"></div>
+                    <div class="fg-truck" id="fgTruck">🚚</div>
+                  </div>
+                  <button id="btnFrost" type="button" class="mt-3 w-full py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-extrabold text-base">❄️ 서리 뻗기 (스페이스바)</button>
+                </div>` : ''}
+                ${st.roadIdx === 0 && st.roadFrost ? `<div class="mb-4 p-3 rounded-xl border text-sm font-bold ${st.roadFrost === 'perfect' ? 'bg-sky-500/15 border-sky-400 text-sky-200' : st.roadFrost === 'good' ? 'bg-amber-500/10 border-amber-400/60 text-amber-200' : 'bg-red-500/10 border-red-400/60 text-red-200'}">${st.roadFrost === 'perfect' ? '❄️ 완벽한 타이밍! 앞바퀴만 정확히 얼었어요. (은신처 보안 +4)' : st.roadFrost === 'good' ? '❄️ 조금 어긋났지만 트럭이 미끄러지기 시작했어요. (은신처 보안 +1)' : '⚠️ 타이밍을 놓쳤어요. 서리가 도로 전체로 번졌어요. (은신처 보안 -3 · 시간 -10초)'}</div>` : ''}
                 <p class="text-sm text-slate-200 leading-relaxed mb-5 bg-slate-950/75 p-4 rounded-xl border border-slate-800">
                   ${task.desc}
                 </p>
 
-                <div class="space-y-3">
+                <div class="space-y-3 ${st.roadIdx === 0 && !st.roadFrost ? 'hidden' : ''}">
                   ${task.options.map((opt, idx) => `
                     <button type="button" data-ropt="${idx}" class="road-opt w-full text-left p-4 rounded-xl bg-[#19253a] hover:bg-[#22334f] border border-slate-700 hover:border-sky-300 transition">
                       <div class="text-sm sm:text-base font-bold text-white mb-1">${opt.label}</div>
@@ -1725,6 +1821,7 @@
     `;
 
     startRoadTimer();
+    if (st.roadIdx === 0 && !st.roadFrost) startFrostGame();
 
     document.getElementById('btnPauseRoad').onclick = () => {
       st.roadPaused = !st.roadPaused;
@@ -1753,6 +1850,44 @@
         }
       };
     });
+  }
+
+  // 1단계 실시간: 다가오는 트럭에 서리 타이밍 맞추기
+  let frostRaf = null;
+  function startFrostGame() {
+    const truck = document.getElementById('fgTruck'), frost = document.getElementById('fgFrost'), btn = document.getElementById('btnFrost');
+    if (!truck || !btn) return;
+    if (frostRaf) cancelAnimationFrame(frostRaf);
+    const dur = 3600 / (st.roadSpeed || 1);
+    let t0 = null, done = false, x = -8;
+    const judge = () => {
+      if (done) return; done = true;
+      cancelAnimationFrame(frostRaf);
+      document.removeEventListener('keydown', onKey);
+      const front = x + 8; // 앞바퀴 위치
+      const res = front >= 62 && front <= 74 ? 'perfect' : front >= 54 && front <= 82 ? 'good' : 'miss';
+      frost.style.left = Math.max(0, Math.min(90, front - 6)) + '%';
+      frost.classList.add('on');
+      truck.classList.add(res === 'miss' ? 'skid' : 'spin');
+      st.roadFrost = res;
+      if (res === 'perfect') { st.stealth = Math.min(100, st.stealth + 4); st.roadLogs.push('한겨울: "지금." 앞바퀴만 정확히 얼었습니다. 트럭이 조용히 미끄러집니다.'); }
+      else if (res === 'good') { st.stealth = Math.min(100, st.stealth + 1); st.roadLogs.push('서리가 조금 늦게 닿았지만 트럭이 비틀거리며 속도를 줄였습니다.'); }
+      else { st.stealth = Math.max(0, st.stealth - 3); st.roadTime = Math.max(0, st.roadTime - 10); st.roadLogs.push('타이밍을 놓쳐 서리가 도로 전체로 번졌습니다. 기상 레이더에 이상 징후가 잡힙니다.'); }
+      saveState();
+      setTimeout(() => { if (st.step === 'road') renderRoad(); }, 900);
+    };
+    const onKey = e => { if (e.code === 'Space') { e.preventDefault(); judge(); } };
+    document.addEventListener('keydown', onKey);
+    btn.onclick = judge;
+    const step = ts => {
+      if (st.roadPaused) { t0 = null; frostRaf = requestAnimationFrame(step); return; }
+      if (t0 === null) t0 = ts - ((x + 8) / 108) * dur;
+      x = ((ts - t0) / dur) * 108 - 8;
+      truck.style.left = x + '%';
+      if (x > 100) { judge(); return; }
+      frostRaf = requestAnimationFrame(step);
+    };
+    frostRaf = requestAnimationFrame(step);
   }
 
   function startRoadTimer() {
@@ -1906,6 +2041,12 @@
             </a>
           </div>
         </div>
+
+        ${(st.seats || []).length ? `
+        <div class="notebook-sheet rounded-2xl p-5 sm:p-6">
+          <div class="text-xs font-extrabold text-amber-800 mb-2">🥄 사흘 밤, 네 숟가락이 놓였던 자리</div>
+          <div class="flex flex-wrap gap-2">${st.seats.map(x => `<span class="px-3 py-1.5 rounded-full paper-slip text-xs font-bold text-stone-900">${x.day}일차 · ${CHARS[x.who] ? CHARS[x.who].name : x.who} 옆</span>`).join('')}</div>
+        </div>` : ''}
 
         <!-- 세계관 잇기: 같은 밤의 반대편 -->
         <div class="bg-[#f5efe2] text-stone-900 rounded-2xl p-5 sm:p-6 shadow-md">
@@ -2085,6 +2226,7 @@
     else if (st.step === 'work') renderWork();
     else if (st.step === 'board') renderBoard();
     else if (st.step === 'road') renderRoad();
+    else if (st.step === 'table') renderTable();
     else if (st.step === 'ending') renderEnding();
   }
 
