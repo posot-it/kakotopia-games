@@ -412,6 +412,20 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .acts button.pri{background:var(--blue);border-color:var(--blue);color:#fff}
 .toast{font-size:13px;color:var(--gold);margin:0}
 .fine{font-size:12px;color:var(--soft);margin-top:14px;text-align:center}
+.phone{max-width:430px;margin:20px auto;background:#0f141d;border:1px solid #2a3344;border-radius:28px;padding:18px 16px 14px;position:relative;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.ph-top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #222a38;padding:0 4px 10px;font-weight:700}.ph-top small{color:#7e889c;font-weight:400}
+.ph-frost{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 0 0,rgba(180,220,255,.22),transparent 40%),radial-gradient(circle at 100% 100%,rgba(180,220,255,.16),transparent 45%)}
+.ph-msgs{display:flex;flex-direction:column;gap:8px;padding:14px 2px;min-height:200px}
+.ph-in,.ph-out{margin:0;max-width:82%;padding:9px 13px;border-radius:16px;font-size:15px;line-height:1.5;animation:phIn .4s both}
+.ph-in{background:#1e2635;color:#e7eaf2;border-bottom-left-radius:4px;align-self:flex-start}
+.ph-in:nth-child(2){animation-delay:.5s}.ph-in:nth-child(3){animation-delay:1.1s}
+.ph-out{background:#5fa3cf;color:#071018;border-bottom-right-radius:4px;align-self:flex-end;font-weight:600}
+@keyframes phIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ph-opts{display:grid;gap:6px}.ph-opts button{text-align:left;font:inherit;font-size:14px;padding:9px 12px;border-radius:12px;border:1px solid #2f394c;background:#161d2a;color:#dfe4ee;cursor:pointer}
+.ph-opts button:hover{border-color:#5fa3cf}
+.ph-type{display:flex;gap:6px;margin-top:10px}.ph-type input{flex:1;min-width:0;font:inherit;font-size:14px;padding:10px 12px;border-radius:12px;border:1px solid #2f394c;background:#0b0f16;color:#fff}
+.ph-type button{font:inherit;font-weight:700;padding:0 14px;border-radius:12px;border:0;background:#ffd84a;color:#141414;cursor:pointer}
+.reply-q{margin:14px 0;padding:14px 16px;border-radius:14px;background:#141c28;border-left:4px solid #5fa3cf}.reply-q small{color:#7e889c}.reply-q p{margin:6px 0 0;font-size:17px;color:#fff}
 </style>
 </head>
 <body>
@@ -472,6 +486,22 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   </section>
 
   <!-- VIEW 3: 결과 리포트 화면 -->
+  <section id="vReply" class="view">
+    <div class="phone">
+      <div class="ph-top"><span>모르는 번호</span><small>오늘 밤 11:47</small></div>
+      <div class="ph-frost"></div>
+      <div class="ph-msgs">
+        <p class="ph-in" id="phName">…</p>
+        <p class="ph-in">사흘 지났어. 아직도 세고 있어?</p>
+        <p class="ph-in">마지막으로 하나만 물을게. 네가 지키고 싶은 세상이 이런 세상이야?</p>
+        <p class="ph-out" id="phOut" hidden></p>
+      </div>
+      <div class="ph-opts" id="phOpts"></div>
+      <div class="ph-type"><input id="phInput" maxlength="40" placeholder="직접 쓰기 (40자까지)" autocomplete="off"><button type="button" id="phSend">보내기</button></div>
+      <p class="fine" style="text-align:center">답장은 결과 카드에 그대로 남아요. 점수에는 영향이 없어요.</p>
+    </div>
+  </section>
+
   <section id="vResult" class="view"></section>
 </div>
 
@@ -660,7 +690,7 @@ pwGrid.onclick=e=>{
 
 $('#btnStart').onclick=()=>{
   st.name=$('#nm').value.trim();
-  st.idx=0;st.L=0;st.G=0;st.m={E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};
+  st.idx=0;st.L=0;st.G=0;st.reply='';st.m={E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};
   renderCard();
   showView('#vQuiz');
 };
@@ -720,10 +750,27 @@ $('#btnNext').onclick=()=>{
     renderCard();
     window.scrollTo({top:0,behavior:'smooth'});
   }else{
-    renderResult();
-    showView('#vResult');
+    openReply();
   }
 };
+
+// 마지막 장면: 한겨울의 문자에 직접 답장하기
+const REPLIES=['아니. 그래서 안에서 바꿀 거야.','몰라. 근데 숫자는 끝까지 셀 거야.','그쪽 세상도 별로 다르지 않던데.','…빵집 위치나 보내 줘.'];
+function openReply(){
+  $('#phName').textContent=(st.name||'신입')+'.';
+  const out=$('#phOut');out.hidden=true;$('#phInput').value='';
+  $('#phOpts').innerHTML=REPLIES.map((r,i)=>`<button type="button" data-r="${i}">${r}</button>`).join('');
+  const send=txt=>{
+    txt=String(txt||'').trim().slice(0,40);if(!txt)return;
+    st.reply=txt;out.textContent=txt;out.hidden=false;
+    $('#phOpts').innerHTML='';
+    setTimeout(()=>{renderResult();showView('#vResult')},1100);
+  };
+  $('#phOpts').querySelectorAll('button').forEach(b=>b.onclick=()=>send(REPLIES[+b.dataset.r]));
+  $('#phSend').onclick=()=>send($('#phInput').value);
+  $('#phInput').onkeydown=e=>{if(e.key==='Enter')send($('#phInput').value)};
+  showView('#vReply');
+}
 
 function wrap(ctx,txt,x,y,w,lh,max){const words=txt.split(' ');let line='',n=0;for(const wd of words){const t=line?line+' '+wd:wd;if(ctx.measureText(t).width>w&&line){ctx.fillText(line,x,y);y+=lh;line=wd;if(++n>=max-1){break}}else line=t}if(line)ctx.fillText(line,x,y);return y+lh}
 function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
@@ -749,7 +796,8 @@ async function saveImg(o){
  const rx=600;c.fillStyle='#7d9dff';c.font='120px '+BH;c.fillText(o.mb,rx,gy+120);c.fillStyle='#c3cadb';c.font='32px '+PL;c.fillText(MBN[o.mb]+' 사람',rx,gy+172);
  c.fillStyle='#9aa4ba';c.font='26px '+PL;c.fillText('가장 가까운 인물',rx,gy+262);c.fillStyle='#fff';c.font='60px '+BH;c.fillText(o.C.nm,rx,gy+330);c.fillStyle='#9aa4ba';c.font='24px '+PL;wrap(c,o.C.role,rx,gy+372,420,34,2);
  y=gy+3*(cs+gp)+70;c.fillStyle='#ffd84a';c.font='58px '+PN;y=wrap(c,'"'+o.t.q+'"',80,y,900,64,2);
- c.fillStyle='#8e98ae';c.font='28px '+PL;c.fillText('너는 어느 쪽의 능력자일까? · 웹소설 『카코토피아』',80,H-60);
+ if(st.reply){c.fillStyle='#5fa3cf';c.font='bold 26px '+PL;c.fillText('한겨울에게 보낸 답장',80,H-150);c.fillStyle='#ffffff';c.font='34px '+PL;wrap(c,'"'+st.reply+'"',80,H-105,900,40,1)}
+ c.fillStyle='#8e98ae';c.font='28px '+PL;c.fillText('너는 어느 쪽의 능력자일까? · 웹소설 『카코토피아』',80,H-50);
  const url=cv.toDataURL('image/png');
  $('#imgbox').innerHTML=`<img src="${url}" alt="결과 카드 이미지" style="width:100%;border-radius:14px;margin-top:10px;display:block"><p class="fine">저장이 안 되면 이미지를 길게 누르거나(휴대폰) 우클릭해서(PC) 저장하세요.</p>`;
  const a=document.createElement('a');a.download='카코토피아-능력자-결과.png';a.href=url;a.click();
@@ -796,6 +844,7 @@ function renderResult(){
      <div class="cb"><p>${C.who}</p><blockquote><small>${C.scene[0]}</small>${C.scene[1]}</blockquote>
       <p style="font-size:14px;color:var(--soft);margin-bottom:6px">너와 닮은 점${sameMb?` · 네 글자 유형까지 같아요 (${mb})`:` · ${C.nm}의 유형은 ${C.mb}`}</p><div class="why">${C.why.map(w=>`<span>${w}</span>`).join('')}</div></div></div></div>
    <div class="pair"><div><small>같이 일하면 좋은 사람</small><b>${ok.c.nm} · ${ok.n}</b><p>${ok.c.role}</p></div><div><small>자주 부딪히는 사람</small><b>${ng.c.nm} · ${ng.n}</b><p>${ng.c.role}</p></div></div>
+   ${st.reply?`<div class="reply-q"><small>한겨울에게 보낸 마지막 답장</small><p>"${esc(st.reply)}"</p></div>`:''}
    <div class="memo pen">누군가의 메모: 너도 결국 세는 쪽이야. 무엇을 세는지가 다를 뿐.</div>
    <div class="cta"><h3>${t.side==='빌런'?'회사 바깥의 식탁으로 가 볼래요?':t.side==='히어로'?'이제 직접 관제실에 앉아 볼래요?':'어느 쪽 책상에 먼저 앉아 볼래요?'}</h3><q>"네가 지키고 싶은 세상이 이런 세상이야?"</q><p>네 결과(${label})는 다른 게임에도 이어져요. 시작할 때 성향에 맞는 보너스를 받아요.</p>
     <div class="row">${recs.map((g,i)=>`<a href="../${g.url}?align=${alignKey}${st.name?'&name='+encodeURIComponent(st.name):''}"${i?' class="sub"':''}>${i?'':'추천 · '}${g.title} →</a>`).join('')}<a href="${HOME}" class="sub">게임 전체 목록</a></div>

@@ -294,6 +294,20 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .endnums span{font-size:12px;color:var(--soft)}
 .toast{font-size:13px;color:var(--brand);font-weight:700;margin:8px 0 0}
 .fine{font-size:12px;color:var(--soft);margin-top:12px}
+.recall-face{float:right;width:96px;height:120px;object-fit:cover;border-radius:6px;margin:0 0 8px 12px;transform:rotate(2deg);box-shadow:0 3px 10px rgba(0,0,0,.25);border:4px solid #fff}
+.cboard{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px 0 4px}
+@media(max-width:640px){.cboard{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cb{background:var(--panel2);border:1.5px solid var(--line);border-radius:12px;padding:10px 6px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}
+.cb b{font-size:13px}.cb small{font-size:11px;color:var(--soft)}
+.cb-av{position:relative;width:42px;height:42px;border-radius:50%;color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+.cb-band{position:absolute;right:-6px;bottom:-4px;font-size:18px}
+.cb-st{font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:rgba(22,163,74,.15);color:#16a34a}
+.cb.warn .cb-st{background:rgba(217,119,6,.18);color:#d97706}.cb.bad .cb-st{background:rgba(220,38,38,.16);color:#dc2626}
+.cb.off{opacity:.55}.cb.off .cb-st{background:rgba(100,116,139,.18);color:var(--soft)}
+.cb.bad{border-color:rgba(220,38,38,.55)}
+.cb-gauge{display:flex;gap:3px}.cb-gauge i{width:16px;height:6px;border-radius:3px;background:var(--line)}
+.cb-gauge i.f{background:#d97706}.cb.bad .cb-gauge i.f{background:#dc2626}
+.cb-hint{font-size:12px;color:var(--soft);margin:2px 0 10px}
 </style>
 </head>
 <body>
@@ -467,6 +481,25 @@ const HK={
  e_dh:ci=>ci===0?{dd:1,r:0,c:{z:'gr',g:null,h:'흰 승합차 정차 — 아이 울음소리',p:'포장마차 손님이 말한 그 차. 번호판 끝자리 7.',r:1,need:['제압','구조'],m:0}}:null,
  l_uj:ci=>ci===0?{dd:0,r:1,c:{z:'gr',g:null,h:'반지하 침수 — 우주가 먼저 들은 신고',p:'안우주가 근무표 밖에서 들은 신고를 관제로 넘겼다. "어. 불러."',r:3,need:['물'],m:0}}:null
 };
+// 주말 수첩 회고에 돌아오는 사람들. 그림은 people/<id>.png 로 넣으면 자동으로 보여요 (없으면 글만).
+const RECALL={
+ g:[
+  {id:'g1',nm:'박순례',age:67,sto:'{z} 상가 2층에서 30년 동안 열쇠를 깎았다. 그날도 가게 셔터를 반쯤 내리고 있었다.'},
+  {id:'g2',nm:'김도윤',age:9,sto:'손녀 생일 케이크를 사러 나온 할머니 손을 잡고 {z}에 왔다. 케이크 상자는 아직 리본이 묶여 있었다.'},
+  {id:'g3',nm:'윤철수',age:58,sto:'{z} 경비실 야간 근무 마지막 주였다. 다음 달이면 퇴직이었다.'},
+  {id:'g4',nm:'서다은',age:16,sto:'학원 끝나고 {z} 정류장에서 버스를 기다리고 있었다. 가방에는 내일 낼 숙제가 있었다.'},
+  {id:'g5',nm:'문태오',age:31,sto:'{z} 편의점 야간 알바. 계산대 밑에 고양이 사료를 늘 한 봉지 두었다.'},
+  {id:'g6',nm:'강영자',age:73,sto:'{z} 시장 입구에서 나물을 팔았다. 손님에게 꼭 한 줌씩 더 얹어 줬다.'}
+ ],
+ x:[
+  {id:'x1',nm:'최말순',age:81,sto:'{z} 반지하 3호. 등급이 없어서, 이름 대신 주소로만 불렸다.'},
+  {id:'x2',nm:'한복남',age:44,sto:'{z} 골목 끝에서 연탄을 날랐다. 겨울마다 옆집 아이에게 귤을 하나씩 줬다.'},
+  {id:'x3',nm:'오세린',age:23,sto:'{z}의 빵집에서 새벽 반죽을 했다. 오늘 아침 빵은 아무도 굽지 못했다.'},
+  {id:'x4',nm:'정지후',age:12,sto:'능력이 막 생긴 동생을 숨기려고 가족이 {z}로 이사 왔다. 아직 구청 도장은 받지 않았다.'},
+  {id:'x5',nm:'임보람',age:7,sto:'{z} 골목 담벼락에 분필로 사방치기 칸을 그려 두었다. 마지막 칸에는 "집"이라고 적혀 있었다.'},
+  {id:'x6',nm:'조금례',age:62,sto:'{z} 반지하 진료소에서 접수를 봤다. 돈 없는 손님 이름은 장부에 연필로만 적었다.'}
+ ]
+};
 const ENDS=[['hidden','B-7 서랍','히든 · 최종 보고서의 빈칸을 모두 맞히면'],['face','회사의 얼굴','잔류 · 규정을 지키고, 메모는 적게'],['count','남아서 세는 사람','잔류 · 메모가 많거나 3팀과 가까움'],['table','빈 식탁의 숟가락','이탈 · 훔으로'],['grey','등급 없는 구조대','이탈 · 회색 동네에 남음'],['north','북쪽 종점','이탈 · 도시를 떠남']];
 const ALIGN_META={
  lawful_good:{label:'질서 선 · 원칙 위의 수호자',bonus:'초기 수습 평가 +3 · 선우의 수첩 인식',ev:3,unc:1},
@@ -503,7 +536,7 @@ function fresh(){
   viol:0,streak:0,mediaMiss:0,grey:0,ok:0,rounds:0,hsGrey:0,
   heal:null,yyHeal:2,yyNote:'',selCall:0,
   bonusCrew:0,mediaPanic:false,greySilence:false,bannerMsg:'',bannerGood:false,
-  used:[],flags:{},inj:{},q:[],calls:[],crew:[],add:[],as:{},evc:null,pick:null,log:[],dead:[],fin:null,hooks:[],fat:{}
+  lostWk:[],used:[],flags:{},inj:{},q:[],calls:[],crew:[],add:[],as:{},evc:null,pick:null,log:[],dead:[],fin:null,hooks:[],fat:{}
  };
 }
 function save(){sSet(KEY,JSON.stringify(st))}
@@ -589,6 +622,7 @@ function pickFrom(pool){
 function startDay(){
  const di=st.day,q=[],FX=st.mode==='short'?FX_SHORT:FX_FULL,f=FX[di]||{};
  if(di===0)q.push({t:'name'});
+ if(dy(di)===1&&di>0&&st.lostWk&&st.lostWk.length)q.push({t:'recall'});
  if(dy(di)===1)q.push({t:'week'});
  (f.pre||[]).forEach(id=>q.push({t:'ev',id}));
  if(di===lastDay()){q.push({t:'disp',r:0,war:1},{t:'tri'},{t:'dayend'})}
@@ -612,7 +646,9 @@ function startDay(){
 }
 function advance(){
  st.q.shift();st.evc=null;st.pick=null;
- if(!st.q.length){st.day++;if(st.day>lastDay()){st.fin='report';save();render();up();return}startDay();up();return}
+ if(!st.q.length){st.day++;if(st.day>lastDay()){
+   if(st.lostWk&&st.lostWk.length&&!st.recallFinal){st.recallFinal=1;st.day--;st.q=[{t:'recall',final:1}];save();render();up();return}
+   st.fin='report';save();render();up();return}startDay();up();return}
  save();render();up();
 }
 function up(){const e=$('.side');if(e&&e.getBoundingClientRect().top<0)e.scrollIntoView({behavior:'smooth'})}
@@ -645,6 +681,21 @@ function updateTicker(){
   bd.textContent='CITY LIVE';bd.className='ticker-badge info';
   tx.textContent='청운동 A등급 고급 빌라 오작동 경보에 히어로 즉시 출동 완료 — 회색 동네 침수 신고는 관할 외 대기';
  }
+}
+// 요원 상태판: 피로·부상이 다음 날로 이어지는 걸 한눈에
+const AGC={gh:'#e0532f',ms:'#64748b',hs:'#16a34a',go:'#0d9488',wm:'#7c3aed',uj:'#0284c7'};
+function crewBoard(t){
+ const so=st.sorties||{};
+ return `<div class="cboard" aria-label="요원 상태판">${Object.keys(M).map(m=>{
+  const dead=st.dead.includes(m),inj=(st.inj[m]||0)>0,on=st.crew.includes(m),fat=Math.min(2,st.fat[m]||0),as=st.as[m]!==undefined;
+  const state=dead?'이탈':inj?'부상':!on?'차출':as?'출동 배정':fat>=2?'지침':fat===1?'피로':'정상';
+  const cls=dead||inj?'bad':!on?'off':fat>=2?'bad':fat===1?'warn':'ok';
+  const tip=inj?'윤영 치유로 바로 복귀하거나, 하루 쉬면 돌아와요':fat>=2?'또 보내면 탈진 부상. 한 번 쉬게 하세요':fat===1?'이번에 쉬면 피로 -1':as?'이번 출동 후 피로 +1':'출동 가능';
+  return `<div class="cb ${cls}" title="${M[m].n} · ${tip}"><div class="cb-av" style="background:${AGC[m]||'#475569'}">${M[m].n.slice(-2)}${inj?'<span class="cb-band">🩹</span>':''}</div>
+   <b>${M[m].n}</b><span class="cb-st">${state}</span>
+   <span class="cb-gauge">${[0,1].map(i=>`<i class="${i<fat?'f':''}"></i>`).join('')}</span>
+   <small>출동 ${so[m]||0}회</small></div>`}).join('')}</div>
+  <p class="cb-hint">피로 칸이 둘 다 차면 지침이에요. 쉬게 한 요원은 다음 출동 때 피로가 한 칸 내려가요.</p>`;
 }
 function meters(){
  $('#evalTxt').textContent=st.ev;$('#evalBar').style.width=st.ev+'%';
@@ -736,6 +787,40 @@ function render(){
   el.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{st.mode=b.dataset.md;save();render()});
   $('#nx').onclick=()=>{st.name=$('#nm').value.trim()||'신입';advance()};return;
  }
+
+ if(t.t==='recall'){
+  // 주말 수첩 회고: 숫자로만 넘긴 사람 한 명이 이름과 사연으로 돌아온다
+  const L=st.lostWk||[];
+  if(!t.c){
+   const pick=L.slice().sort((a,b)=>(a.sent-b.sent)||(b.lost-a.lost))[0];
+   const hs=[...(pick.h+pick.time)].reduce((a,ch)=>(a*31+ch.charCodeAt(0))>>>0,7);
+   const pool=RECALL[pick.g?'g':'x'],used=st.nameIds||[];
+   const free=pool.filter(p=>!used.includes(p.id)),pp=(free.length?free:pool)[hs%(free.length||pool.length)];
+   st.nameIds=used.concat(pp.id);
+   t.c={id:pp.id,nm:pp.nm,age:pp.age,sto:pp.sto,pick,total:L.reduce((a,x)=>a+x.lost,0),cases:L.length};save();
+  }
+  const c=t.c,pk=c.pick,zone=Z[pk.z][2];
+  let h=`<p class="kicker">${t.final?'수습 마지막 밤':wk(di-1)+'주차를 닫으며'} · 선우의 수첩</p><h2>보고서에 없는 이름</h2>
+   <p class="sub">이번 주 보고서에서 숫자로만 남은 사람: <b>${c.total}명</b> (${c.cases}건)</p>
+   <div class="sticky pen"><img class="recall-face" src="people/${c.id}.png" alt="${c.nm}" onerror="this.remove()"><p style="font-size:14px;font-family:sans-serif;font-weight:700">${pk.time} ${zone} · ${pk.h.split(/[,—]/)[0].trim()}</p>
+   <p>${c.nm}, ${c.age}살.</p><p>${c.sto.replace('{z}',zone)}</p>
+   <p style="font-size:15px;opacity:.75">${pk.sent?'요원은 갔지만, 다 데려오지 못했다.':pk.g?'그날 그 시간, 아무도 보내지 않았다.':'관할 외. 군 이관 서류 한 장으로 끝났다.'}</p></div>`
+   +line('sw','숫자는 위에서 지워요. 이름은… 우리가 적어야 남아요.');
+  if(t.ch===undefined){
+   h+=`<button type="button" class="pick" data-r="0">수첩에 이름을 옮겨 적는다</button><button type="button" class="pick" data-r="1">보고서 파일을 닫는다. 다음 주를 준비한다</button>`;
+  }else{
+   h+=t.ch===0?line('me',`(수첩 맨 끝 줄에 "${c.nm}"이라고 적는다)`)+line('sw','…고마워요. 이제 이 사람은 0이 아니에요.')+`<p class="sub" style="margin-top:8px">회색 경계 감각 +1 · 수첩의 이름 ${st.names||0}개</p>`
+     :line('me','(파일을 닫는다. 모니터에 다음 주 근무표가 뜬다)')+line('hj','감정은 퇴근하고 챙겨. 내일 아침 아홉 시야.')+`<p class="sub" style="margin-top:8px">수습 평가 ${dlt(1)} → ${st.ev}점</p>`;
+   h+=`<div class="go"><span></span><button type="button" class="btn" id="nx">${t.final?'최종 보고서로':'다음 주로'}</button></div>`;
+  }
+  el.innerHTML=h;
+  el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{
+   t.ch=+b.dataset.r;
+   if(t.ch===0){st.hum+=1;st.names=(st.names||0)+1;(st.nameList=st.nameList||[]).push(c.nm)}else st.ev=clamp(st.ev+1);
+   st.lostWk=[];save();render();
+  });
+  const nx=$('#nx');if(nx)nx.onclick=advance;return;
+ }
  if(t.t==='week'){
   const W=WEEKS[wk(di)-1];
   el.innerHTML=`<div class="cover"><small>${st.mode==='short'?`${di+1}일차 / 3일 · 압축 수습`:W[0]}</small><h2 class="disp">${W[1]}</h2><p>${W[2]}</p></div><div class="go"><span>${wk(di)===1?'하루는 오전 세 건, 오후 세 건. 윤영의 의무실 치유는 총 2회 사용할 수 있어요.':'지금까지 평가 '+st.ev+'점'}</span><button type="button" class="btn" id="nx">${wk(di)===1?'첫 근무 시작':'다음 일정 시작'}</button></div>`;
@@ -789,6 +874,7 @@ function render(){
    <div class="sec-hd" style="margin-top:0"><h3>🛡️ 요원 배치 패널</h3><small>출동 가능 ${st.crew.length}명${injCount?` · 부상 ${injCount}명`:''}</small></div>
    ${!t.war?`<div class="yy-bar"><span>🩺 <b>의무팀 윤영 (14살 · 치유)</b> — 부상/피로 즉시 복귀 (우선순위: A→B→C)</span><span>남은 치유 횟수: <b class="mono">${st.yyHeal} / 2회</b></span></div>`:`<div class="yy-bar"><span>🩺 <b>의무팀 윤영</b> — 전 구역 비상 출동 중 (출동 종료 후 의무 천막 집결)</span></div>`}
    ${st.yyNote?`<p class="yy-msg">${st.yyNote}</p>`:''}
+   ${crewBoard(t)}
    <div class="ag-grid">
     ${st.crew.map(m=>{
       const fat=st.fat[m]||0;
@@ -923,6 +1009,7 @@ function resolve(t){
   if(c.push&&ms.length&&Math.random()<.7){st.inj[ms[0]]=1;inj.push(`${M[ms[0]].n}: 2차 붕괴 끝까지 버티다 중상 — 출동 불가 (윤영 치유 필요)`)}
 
   const sv=!ms.length||c.abort?0:fit?(war&&ms.length<2&&c.r>5?c.r-2:c.r):Math.ceil(c.r/2),lost=c.r-sv;st.saved+=sv;
+  if(lost>0&&!war){(st.lostWk=st.lostWk||[]).push({z:c.z,g:c.g,h:c.h,time:c.time,lost,sent:ms.length>0,day:di})}
   const name=`${c.time} ${Z[c.z][2]} ${c.h}`+(c.real?` <i>(${c.real})</i>`:''),med=isMedia(c,ix);
   if(!c.g&&ms.length){st.grey++;if(ms.includes('hs')&&med&&!c.m)st.hsGrey++}
   if(!c.g&&!med){
@@ -954,6 +1041,7 @@ function resolve(t){
  });
 
  st.crew.forEach(m=>{st.fat[m]=st.as[m]!==undefined?(st.fat[m]||0)+1:Math.max(0,(st.fat[m]||0)-1)});
+ st.sorties=st.sorties||{};Object.keys(st.as).forEach(m=>{if(st.as[m]!==undefined)st.sorties[m]=(st.sorties[m]||0)+1});
  bad.forEach(b=>{d-=b==='등급 외 구역 출동'?8:b==='우선순위 위반'?5:4});
 
  const extraEv=[];
@@ -1095,6 +1183,7 @@ function ending(){
   <div class="endnums"><div><b>${st.saved}</b><span>구한 사람</span></div><div><b>${st.off}</b><span>보고서의 인명피해</span></div><div><b>${st.unc}</b><span>보고서에 없는 사람</span></div></div>
   <div class="ana"><small style="color:var(--soft)">${esc(st.name)} 관제관의 유형</small><h3>${pn}</h3><p style="margin:4px 0 0">${pd}</p><p style="margin:8px 0 0;font-size:14px;color:var(--soft)">닮은 인물: <b style="color:var(--ink)">${pc}</b></p>
    <div class="bars">${bar('규정 준수율',rate,100,rate+'%')}${bar('회색 동네 출동',st.grey,8,st.grey+'회')}${bar('3팀과의 친분',st.bond,10,st.bond)}${bar('훔의 관심',st.hum,10,st.hum)}${bar('수첩의 숫자',st.unc,30,st.unc+'명')}</div></div>
+  ${(st.nameList||[]).length?`<div class="sticky pen" style="margin-top:14px"><p style="font-size:14px;font-family:sans-serif;font-weight:700">수첩에 옮겨 적은 이름</p><p>${st.nameList.map(esc).join(' · ')}</p></div>`:''}
   <div class="tease"><h3>이 결말 다음, 소설에서는</h3><p>${E.tz}</p>
    <div class="row"><a href="${HOME}">카코토피아 게임 전체 보기</a><a href="../hero-test/" style="background:rgba(255,255,255,.14);color:#fff">1편: 9대 성향 테스트 하기</a>${E.next==='유니밋의 하루'?`<a href="${NEXTU}">다음 이야기: 「유니밋의 하루」 하러 가기</a>`:`<span>다음 이야기: 「훔의 하루」 · 준비 중</span>`}</div></div>
   <h3 style="margin:16px 0 0">결말 수집 ${ENDS.filter(e=>got.includes(e[0])).length}/5</h3>
