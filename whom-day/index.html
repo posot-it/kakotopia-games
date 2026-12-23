@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>훔의 하루 · 카코토피아 게임</title>
+<meta name="description" content="염색 공장 지하 37칸 계단 아래 은신처와 언덕 아래 빵집을 오가는 사흘. 그리고 외곽 도로 C 판정 이송 트럭 앞에서의 3분. 결말 세 개.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="카코토피아 게임">
+<meta property="og:title" content="훔의 하루 · 카코토피아 게임">
+<meta property="og:description" content="지하 식탁의 숟가락을 세는 밤과 C 판정 이송 트럭 구출 작전. 당신은 훔의 식구가 될 수 있을까?">
+<meta property="og:url" content="https://posot-it.github.io/kakotopia-games/whom-day/">
+<meta property="og:image" content="https://posot-it.github.io/kakotopia-games/og/og-whom.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://posot-it.github.io/kakotopia-games/og/og-whom.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@500;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['"IBM Plex Sans KR"', 'system-ui', 'sans-serif'],
+        disp: ['"Black Han Sans"', '"IBM Plex Sans KR"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
+        pen: ['"Nanum Pen Script"', 'cursive'],
+      }
+    }
+  }
+};
+</script>
+<style>
+  :root {
+    --desk: #111317;
+    --mapBg: #131c28;
+    --paper: #f5efe2;
+    --paperAlt: #ece3d0;
+    --paperInk: #231e18;
+    --paperSoft: #5e5446;
+    --gold: #ffd84a;
+    --frost: #38bdf8;
+    --bakery: #d97706;
+    --red: #c81e1e;
+    --green: #047857;
+    --note: #fff185;
+    --noteInk: #282310;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background-color: var(--desk);
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(255, 216, 74, 0.06), transparent 55%),
+      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 100% 100%, 32px 32px, 32px 32px;
+    color: #eef2f9;
+    font-family: "IBM Plex Sans KR", system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* 낡은 줄노트 수첩 페이지 */
+  .notebook-sheet {
+    background-color: var(--paper);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 31px,
+      rgba(130, 114, 92, 0.17) 31px,
+      rgba(130, 114, 92, 0.17) 32px
+    );
+    color: var(--paperInk);
+    border: 1px solid #d4c8b0;
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.68), inset 16px 0 28px rgba(92, 76, 52, 0.12);
+    position: relative;
+  }
+  /* 수첩 왼쪽 빨간 여백선 */
+  .notebook-margin {
+    border-left: 3px double rgba(200, 30, 30, 0.35);
+  }
+  /* 수첩 바인더 구멍 장식 */
+  .binder-dots {
+    background-image: radial-gradient(circle, #181a20 5px, rgba(0,0,0,0.18) 6px, transparent 7px);
+    background-size: 24px 64px;
+    background-repeat: repeat-y;
+    background-position: center 20px;
+  }
+
+  /* 접힌 종이 메모 / 영수증 조각 */
+  .paper-slip {
+    background: #fbf8f1;
+    color: var(--paperInk);
+    border: 1px dashed #b9ae98;
+    box-shadow: 0 4px 12px rgba(35, 30, 24, 0.08);
+  }
+
+  /* 노란 포스트잇 메모 */
+  .sticky-note {
+    background: var(--note);
+    color: var(--noteInk);
+    box-shadow: 3px 6px 14px rgba(0, 0, 0, 0.28);
+    transform: rotate(-1.1deg);
+    border-bottom-right-radius: 16px 5px;
+  }
+
+  /* 빨간 검인 도장 */
+  .red-stamp {
+    border: 2px solid var(--red);
+    color: var(--red);
+    font-weight: 800;
+    transform: rotate(-4deg);
+    letter-spacing: 0.05em;
+    box-shadow: inset 0 0 0 1px rgba(200, 30, 30, 0.2);
+  }
+
+  /* 야간 작전 지도 보드 (청사진 그리드) */
+  .tactical-map {
+    background-color: var(--mapBg);
+    background-image:
+      linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+      radial-gradient(circle at 80% 20%, rgba(255, 216, 74, 0.06), transparent 50%);
+    background-size: 24px 24px, 24px 24px, 100% 100%;
+    border: 2px solid #2b3b54;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), inset 0 0 36px rgba(7, 11, 18, 0.85);
+  }
+
+  /* 37칸 지하 계단 통로 패턴 */
+  .stair-shaft {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      rgba(255, 216, 74, 0.24) 0px,
+      rgba(255, 216, 74, 0.24) 3px,
+      transparent 3px,
+      transparent 11px
+    );
+  }
+
+  .fade-in {
+    animation: fadeIn 0.28s ease-out forwards;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulseFrost {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.35); }
+    50% { box-shadow: 0 0 0 8px rgba(56, 189, 248, 0); }
+  }
+  .frost-pulse {
+    animation: pulseFrost 1.6s infinite;
+  }
+  .zone-card {
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .zone-card:hover:not(:disabled) {
+    transform: translateX(4px);
+  }
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<!-- 상단 수첩 견출지 & 나침반 상태 바 -->
+<header id="topBar" class="sticky top-0 z-30 bg-[#13161d]/95 backdrop-blur-md border-b border-stone-800 hidden">
+  <div class="max-w-5xl mx-auto px-4 pt-2.5 pb-3">
+    <!-- 4단계 수첩 견출지 인덱스 탭 -->
+    <div class="grid grid-cols-4 gap-1.5 mb-2.5 text-[11px] sm:text-xs font-bold">
+      <div id="roadmap0" class="px-2 py-1.5 rounded-t-lg text-center border transition">📒 1. 작전 수첩</div>
+      <div id="roadmap1" class="px-2 py-1.5 rounded-t-lg text-center border transition">🗺️ 2. 구역 지도</div>
+      <div id="roadmap2" class="px-2 py-1.5 rounded-t-lg text-center border transition">🧭 3. 외곽도로 180초</div>
+      <div id="roadmap3" class="px-2 py-1.5 rounded-t-lg text-center border transition">🔖 4. 최종 결말</div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <!-- 일차 및 진행률 -->
+      <div class="flex items-center gap-3 flex-1 min-w-[220px]">
+        <div class="w-9 h-9 rounded-lg bg-[#f5efe2] text-[#231e18] border-2 border-amber-400 flex items-center justify-center font-disp text-lg shrink-0 shadow">☾</div>
+        <div class="flex-1">
+          <div class="flex items-center justify-between text-xs font-bold mb-1">
+            <span id="phaseLabel" class="text-amber-300">1일차 새벽 · 성당 종소리 & 작전 수첩</span>
+            <span id="progressText" class="font-mono text-stone-400">10%</span>
+          </div>
+          <div class="w-full h-2 bg-stone-800 rounded-full overflow-hidden border border-stone-700">
+            <div id="progressBar" class="h-full bg-gradient-to-r from-amber-300 via-sky-400 to-emerald-400 transition-all duration-500" style="width: 10%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3대 핵심 지표 -->
+      <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+        <div class="px-3 py-1.5 rounded-lg bg-stone-900 border border-stone-700 flex items-center gap-1.5" title="유니밋·군 수색망으로부터 은신처가 노출되지 않은 정도">
+          <span class="text-stone-400">은신처 보안</span>
+          <b id="statStealth" class="font-mono text-sky-400 text-base">60</b>
+        </div>
+        <div class="px-3 py-1.5 rounded-lg bg-stone-900 border border-stone-700 flex items-center gap-1.5" title="훔 식구들과 식탁을 나누는 유대감">
+          <span class="text-stone-400">식탁의 온기</span>
+          <b id="statBond" class="font-mono text-emerald-400 text-base">0</b>
+        </div>
+        <div class="px-3 py-1.5 rounded-lg bg-amber-400/15 border border-amber-400/40 flex items-center gap-1.5" title="C 판정 이송 일정표 및 후원사 비리 장부 단서">
+          <span class="text-amber-200">기밀 명단</span>
+          <b id="statClue" class="font-mono text-amber-300 text-base">0 / 5</b>
+        </div>
+        <button id="btnResetTop" type="button" class="px-2.5 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 text-xs font-bold border border-stone-700">
+          처음으로
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 메인 스테이지 -->
+<main id="app" class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+  <!-- 동적 뷰 렌더링 영역 -->
+</main>
+
+<!-- 커스텀 수첩 메모 알림 모달 (alert 대체) -->
+<div id="modalOverlay" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
+  <div class="notebook-sheet rounded-2xl max-w-md w-full p-6 shadow-2xl fade-in">
+    <div id="modalBadge" class="inline-block px-2.5 py-0.5 rounded text-xs font-bold bg-amber-300 text-stone-900 mb-2">수첩 메모</div>
+    <h3 id="modalTitle" class="text-xl font-extrabold text-stone-900 mb-2">제목</h3>
+    <p id="modalBody" class="text-sm text-stone-700 leading-relaxed mb-5 whitespace-pre-line">내용</p>
+    <div class="flex justify-end gap-2">
+      <button id="modalConfirm" type="button" class="px-5 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-amber-300 font-extrabold text-sm">확인</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  // 안전한 스토리지 래퍼 (샌드박스 iFrame SecurityError 방지)
+  const memStore = {};
+  function sGet(k) {
+    try { return window.localStorage.getItem(k); }
+    catch (e) { return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null; }
+  }
+  function sSet(k, v) {
+    memStore[k] = String(v);
+    try { window.localStorage.setItem(k, String(v)); } catch (e) {}
+  }
+
+  const SAVE_KEY = 'kakotopia-hoom-day-v1';
+  const END_KEY = 'kakotopia-hoom-day-endings';
+  const HOME_URL = '../';
+  const TEST_URL = '../hero-test/';
+  const CTRL_URL = '../control-room/';
+  const UNIMIT_URL = '../unimit-day/';
+
+  // 1편 9대 성향 연동 메타데이터
+  const ALIGN_META = {
+    lawful_good: { label: '질서 선 · 원칙 위의 수호자', bonus: '초기 은신처 보안 +4 · 식탁의 온기 +1', stealth: 4, bond: 1 },
+    neutral_good: { label: '중립 선 · 순서 너머의 방패', bonus: '초기 식탁의 온기 +2', stealth: 0, bond: 2 },
+    chaotic_good: { label: '혼돈 선 · 등급표를 거꾸로 읽는 불꽃', bonus: '초기 식탁의 온기 +2 · 기밀 명단 +1', stealth: -2, bond: 2, clue: 'h3' },
+    lawful_neutral: { label: '질서 중립 · 결재판 위의 설계자', bonus: '초기 은신처 보안 +6 · 기밀 명단 +1', stealth: 6, bond: 0, clue: 'h1' },
+    true_neutral: { label: '완전 중립 · 말없이 스며드는 경계인', bonus: '초기 은신처 보안 +3 · 식탁의 온기 +1', stealth: 3, bond: 1 },
+    chaotic_neutral: { label: '혼돈 중립 · 얼어붙은 경계의 이방인', bonus: '초기 기밀 명단 +1 · 식탁의 온기 +2', stealth: 0, bond: 2, clue: 'h2' },
+    lawful_evil: { label: '질서 악 · 등급표 위의 냉혹한 집행관', bonus: '초기 은신처 보안 +7', stealth: 7, bond: -1 },
+    neutral_evil: { label: '중립 악 · 안개 속의 이기적 실리주의자', bonus: '초기 은신처 보안 +5 · 기밀 명단 +1', stealth: 5, bond: 0, clue: 'h4' },
+    chaotic_evil: { label: '혼돈 악 · 숫자를 세는 잿빛 심판자', bonus: '초기 기밀 명단 +2', stealth: -3, bond: 1, clue: 'h1' }
+  };
+
+  // [훔] 및 경계 인물 데이터
+  const CHARS = {
+    gw: { name: '한겨울', role: '훔 · 빙결 (수배 1급)', col: '#0284c7', ini: '겨울' },
+    cr: { name: '크로우 (이찬솔)', role: '훔 · 폭발 & 설계', col: '#1e293b', ini: '크로' },
+    dw: { name: '다원', role: '언덕 아래 빵집 · 변신', col: '#d97706', ini: '다원' },
+    dh: { name: '권도한', role: '전 구청 등록과 · 회계/일정', col: '#475569', ini: '도한' },
+    kh: { name: '경희', role: '은신처 부엌 · 살림 총괄', col: '#b45309', ini: '경희' },
+    ny: { name: '나윤', role: '훔 · 오감/환각 조작', col: '#7c3aed', ini: '나윤' },
+    hr: { name: '하람', role: '훔 · 공기 진동/풍경', col: '#0d9488', ini: '하람' },
+    jw: { name: '지운', role: '훔 · 크림빵 매니아', col: '#4f46e5', ini: '지운' },
+    my: { name: '무영', role: '훔 막내 · 딸기 자석', col: '#e11d48', ini: '무영' },
+    doc: { name: '진료소 할아버지', role: '회색 동네 반지하 진료소', col: '#52525b', ini: '의원' }
+  };
+
+  // 기밀 명단 & 단서 카탈로그 (총 5개)
+  const CLUES = [
+    { id: 'h1', title: 'C 판정 야간 이송 일정표', desc: '권도한이 구청 등록과에서 세 번 반듯하게 접어 빼돌린 주간 보호시설 이송 차량 시간표.' },
+    { id: 'h2', title: '"이상" 빨간 도장 사후처리반 명단', desc: 'A·B·C가 아닌 빨간 도장 "이상"이 찍혀 유니밋 부설 연구소 흰 승합차로 인계된 아동 기록.' },
+    { id: 'h3', title: '후원사 빌딩 5곳 등기부 사본', desc: '크로우가 건물을 비운 뒤 폭파했던 빌딩 7채 중 5채가 유니밋 주요 후원사 소유임을 증명하는 장부.' },
+    { id: 'h4', title: '보라색 밀랍 봉인 서신', desc: '매달 첫날 찬솔(크로우)의 옥탑방 과자 깡통에 도착하는 다음 달 군 소탕 일정표.' },
+    { id: 'h5', title: '16년 전 언덕 위 보육원 원장', desc: '불탄 보육원 화재 당시 생존 아동 명단과 지워진 입소 번호가 적힌 낡은 기록 조각.' }
+  ];
+
+  // [훔] 주요 인물 및 숨겨진 관계성 수첩
+  const CHAR_CODEX = [
+    {
+      id: 'gw',
+      name: '한겨울',
+      tag: '훔 · 빙결 (수배 1급)',
+      rel: '16년 전 불탄 보육원 출신 / 채선우의 막내 소민을 얼렸던 과거',
+      unlockBy: '기본 열람',
+      isUnlocked: () => true,
+      secret: '입김조차 나오지 않는 차가운 체온 탓에 빨랫줄 맨 끝 줄에 혼자 옷을 겁니다. 소보로 빵 위의 부스러기만 떼어 먹고, 얼어붙은 도로 위에서 아이들이 디디는 자리만 얼음을 녹여 길을 내어 줍니다.'
+    },
+    {
+      id: 'cr',
+      name: '크로우 · 이찬솔',
+      tag: '훔 · 폭발 & 설계자',
+      rel: '유니밋 신입 강현수의 반 친구 / 옥상에서 사람 수를 세는 빌런',
+      unlockBy: '회색 동네 진료소 방문 또는 기밀 명단 h3·h4 확보',
+      isUnlocked: (s) => s.visitedLocs.includes('clinic') || s.clues.includes('h3') || s.clues.includes('h4') || s.day >= 2,
+      secret: '학교에서는 한쪽 귀에 이어폰을 꽂고 강현수의 수학 문제집을 풀어 주는 조용한 친구지만, 밤에는 새부리 가면과 검은 우산을 들고 유니밋 후원사 비리 건물을 비운 뒤 폭파합니다.'
+    },
+    {
+      id: 'dw',
+      name: '다원',
+      tag: '언덕 아래 빵집 딸 · 변신(2단계)',
+      rel: '집과 은신처 사이 반쯤 밖에 서 있는 경계인',
+      unlockBy: '지상 언덕 아래 빵집 방문',
+      isUnlocked: (s) => s.visitedLocs.includes('bakery') || s.day >= 2,
+      secret: '새벽 4시 반에 셔터를 열고 7동 할머니에게 단팥빵을 몰래 더 넣어 주는 착한 딸. 한 번 본 사람의 얼굴과 목소리, 안경을 밀어 올리는 손버릇까지 완벽히 복제합니다.'
+    },
+    {
+      id: 'dh',
+      name: '권도한 & 경희',
+      tag: '은신처의 회계와 부엌',
+      rel: '영수증을 세 번 접는 전 공무원 & 숟가락 개수를 세는 어머니',
+      unlockBy: 'B1 부엌 & 숟가락 식탁 방문 또는 기밀 명단 h1 확보',
+      isUnlocked: (s) => s.visitedLocs.includes('kitchen') || s.clues.includes('h1'),
+      secret: '돈을 막 쓰는 훔 식구들의 영수증을 정리하는 권도한과, 새벽 6시 성당 종소리에 맞춰 밥을 안치고 온수 목욕 순서를 막내들에게 양보하는 경희가 지하의 일상을 지탱합니다.'
+    },
+    {
+      id: 'ny',
+      name: '나윤 · 하람 · 지운 · 무영',
+      tag: '은신처의 눈과 귀, 그리고 막내들',
+      rel: '풍경 초인종(하람) / 오감 환각(나윤) / 22번째 확률(지운) / 딸기 자석(무영)',
+      unlockBy: 'B2 지하 작전실 & 풍경 환기구 방문',
+      isUnlocked: (s) => s.visitedLocs.includes('ops'),
+      secret: '37칸 계단 중 모서리가 깨진 22번째 칸을 오른발로 밟아야 한다는 지운, 환기구 풍경으로 지상 쪽문 출입을 감지하는 하람, 횡단보도 신호등 색깔을 바꾸는 나윤이 가족처럼 모여 삽니다.'
+    }
+  ];
+
+  // Phase A: 일차별 지하 작전실 & 살림 안건 데이터
+  const WORK_DAYS = {
+    1: {
+      title: '1일차 새벽 · 염색 공장 지하 37칸 계단 아래',
+      sub: '새벽 6시 성당 종소리가 지하까지 울립니다. 작전 지도 위의 메모와 부엌 영수증 안건 3건을 조율하세요.',
+      docs: [
+        {
+          id: 'w1_1',
+          channel: 'ops',
+          type: '지하 작전 지도 · 장부 분석',
+          code: 'HOOM-OPS-01',
+          sender: '크로우 (작전 지도 앞)',
+          urgency: '긴급',
+          title: '유니밋 후원 재단 소유의 외곽 물류창고 폭파 예고 건',
+          body: '해당 창고는 C 판정 아동 이송 차량의 중간 경유지로 쓰이고 있습니다. 야간 경비원이 교대하는 22:00에 건물을 완전히 비운 뒤 시계 폭탄을 작동시킬 계획입니다.',
+          note: '크로우의 메모: "시계 소리는 숨기려고 두는 게 아니야. 혹시 남아 있을 사람이 들으라고 두는 거지."',
+          options: [
+            {
+              label: '경비원 퇴근 시간과 비상구 동선을 이중 확인해 인명피해 0명을 보장한다',
+              tag: '은신처 보안 +6 · 식탁의 온기 +1',
+              eff: { stealth: 6, bond: 1 },
+              reply: ['cr', '(이어폰 줄을 손가락에 감으며) 정확하네. 숫자가 0이어야 다음 판을 열 수 있어.']
+            },
+            {
+              label: '창고 내부 금고에 보관된 후원사 비리 등기부 사본부터 회수하도록 일정을 조정한다',
+              tag: '은신처 보안 +2 · 기밀 명단 +1',
+              eff: { stealth: 2, bond: 1, clue: 'h3' },
+              reply: ['cr', '좋은 판단이야. 태우기 전에 주인 이름부터 챙겨 두는 게 맞지.']
+            },
+            {
+              label: '유니밋 출동 시간을 역산해 관제실 감청망이 닿지 않는 사각지대로 유인한다',
+              tag: '은신처 보안 +8 · 식탁의 온기 -1',
+              eff: { stealth: 8, bond: -1 },
+              reply: ['ny', '우와, 관제실 사람처럼 굴잖아? 조금 무섭긴 한데 깔끔하네.']
+            }
+          ]
+        },
+        {
+          id: 'w1_2',
+          channel: 'life',
+          type: '은신처 살림 · 접힌 영수증 & 당번',
+          code: 'HOOM-LIFE-04',
+          sender: '권도한 & 경희',
+          urgency: '일반',
+          title: '은신처 주간 식비 영수증 정산 및 냉장고 당번표 배정',
+          body: '다원이 가져다주는 빵 외에 부식비가 초과되었습니다. 또한 냉장고 당번표(설거지, 계단 청소, 장독 뚜껑)에 새로 합류한 당신의 과일 자석을 붙일 차례입니다.',
+          note: '경희 아주머니: "우리 집엔 영수증 챙기는 사람이 없었어. 다들 돈을 막 써서 도한이가 고생이지."',
+          options: [
+            {
+              label: '권도한의 영수증 철 정리를 돕고 계단 청소 당번 자석을 스스로 붙인다',
+              tag: '식탁의 온기 +3 · 은신처 보안 +2',
+              eff: { stealth: 2, bond: 3 },
+              reply: ['dh', '모서리 딱 맞춰서 접으시네요. 저랑 잘 맞으실 것 같습니다.'],
+              reply2: ['kh', '아이고, 제 앞가림하는 식구가 하나 더 늘었네. 저녁에 매운 닭볶음탕 해 줄게!']
+            },
+            {
+              label: '동선 노출을 막기 위해 장보기 경로를 시장 외곽으로 분산 개편한다',
+              tag: '은신처 보안 +6 · 식탁의 온기 +1',
+              eff: { stealth: 6, bond: 1 },
+              reply: ['gw', '…쓸데없이 눈에 띄는 것보단 그게 나아.']
+            }
+          ]
+        },
+        {
+          id: 'w1_3',
+          channel: 'ops',
+          type: '경계 지도 · 빵집 보급 루트',
+          code: 'HOOM-MSG-09',
+          sender: '다원 (언덕 아래 빵집)',
+          urgency: '보통',
+          title: '목요일 버스 종점 빵 봉투 전달 및 회색 동네 진료소 보급',
+          body: '오늘 밤 가게 문을 닫은 뒤 남은 단팥빵과 크림빵을 버스 종점으로 가져갈 예정입니다. 진료소에 숨어 지내는 아이들이 늘어나 평소보다 두 배로 구웠습니다.',
+          note: '지운의 메모: "경희 누나, 크림빵은 꼭 찬장 위에 따로 올려 줘요. 나 단팥 안 먹는 거 알죠?"',
+          options: [
+            {
+              label: '크림빵을 따로 분류해 지운과 진료소 아이들 몫으로 나누고 종점 마중을 나간다',
+              tag: '식탁의 온기 +3',
+              eff: { stealth: 0, bond: 3 },
+              reply: ['dw', '고마워! 너 덕분에 종점에서 무거운 봉투 혼자 안 들고 가도 되겠다.'],
+              reply2: ['jw', '크림빵 챙겨 주신 분이죠? 앞으로 22번째 계단 밟을 때 제가 미리 알려 드릴게요!']
+            },
+            {
+              label: '유니밋 야간 순찰조(최가온·강현수) 동선과 겹치지 않게 전달 시간을 30분 늦춘다',
+              tag: '은신처 보안 +6 · 식탁의 온기 +1',
+              eff: { stealth: 6, bond: 1 },
+              reply: ['hr', '환기구 풍경이 조용해. 오늘 밤 굴다리 쪽 순찰조는 이미 철수했어.']
+            }
+          ]
+        }
+      ]
+    },
+    2: {
+      title: '2일차 새벽 · 미등록자 일제 단속 공고',
+      sub: '뉴스에서 귀 뒤 위치 추적 칩이 없는 미등록자 일제 단속을 예고했습니다. 지도 위 경계 구역이 붉게 표시됩니다.',
+      docs: [
+        {
+          id: 'w2_1',
+          channel: 'ops',
+          type: '기밀 입수 · 구청 등록과 사본',
+          code: 'HOOM-INTEL-12',
+          sender: '권도한 (이송 일정표 사본)',
+          urgency: '최우선',
+          title: '보호시설 야간 이송 트럭 편성표 및 "이상" 빨간 도장 건',
+          body: '구청 등록과 후배에게서 빼돌린 다음 주 C 판정 아동 이송 일정표입니다. 명단 맨 아래에 등급 대신 빨간 도장 "이상"이 찍혀 부설 연구소 흰 승합차로 인계되는 아이 2명이 포함되어 있습니다.',
+          note: '한겨울: "…내일 밤 외곽 도로. 길 얼리는 건 내가 할게."',
+          options: [
+            {
+              label: '이송 일정표를 세 번 접어 암호화하고 한겨울과 함께 선제 차단 작전을 짠다',
+              tag: '식탁의 온기 +2 · 기밀 명단 +1',
+              eff: { stealth: 2, bond: 2, clue: 'h1' },
+              reply: ['gw', '…늦지 않게 준비만 해. 아이들이 밟을 길은 내가 안 얼게 만들 테니까.']
+            },
+            {
+              label: '빨간 도장 "이상" 항목의 연구소 이송 경로를 역추적해 원본 명단을 확보한다',
+              tag: '은신처 보안 +4 · 기밀 명단 +1',
+              eff: { stealth: 4, bond: 1, clue: 'h2' },
+              reply: ['dh', '역시 이걸 알아보셨군요. 이 서류가 있어야 부설 연구소의 실체를 폭로할 수 있습니다.']
+            }
+          ]
+        },
+        {
+          id: 'w2_2',
+          channel: 'ops',
+          type: '위장 잠입 · 변신 훈련 메모',
+          code: 'HOOM-DIS-07',
+          sender: '다원 (작전실 거울 앞)',
+          urgency: '긴급',
+          title: '유니밋 내근직 사원증 복제 및 출동 동선 교란 테스트',
+          body: '다원이 2단계 변신 능력으로 유니밋 직원의 얼굴과 목소리, 손버릇을 연습하고 있습니다. 다만 안경을 밀어 올리는 3팀 팀장 채선우의 얼굴을 흉내 내자 한겨울의 표정이 굳었습니다.',
+          note: '한겨울: "다시는 그 얼굴 하지 마. 그 사람은 그렇게 안 웃어."',
+          options: [
+            {
+              label: '채선우 대신 본부 홍보팀 직원 얼굴로 위장 대상을 변경해 한겨울을 배려한다',
+              tag: '식탁의 온기 +3 · 은신처 보안 +3',
+              eff: { stealth: 3, bond: 3 },
+              reply: ['gw', '……고마워.'],
+              reply2: ['dw', '알았어, 홍보팀장 얼굴로 바꿀게. 웃는 얼굴이 너무 많아서 연습하기 딱 좋거든.']
+            },
+            {
+              label: '위장 잠입 시 CCTV 사각지대와 바디캠 주파수 교란 장치를 우선 점검한다',
+              tag: '은신처 보안 +7',
+              eff: { stealth: 7, bond: 0 },
+              reply: ['cr', '철저하네. 카메라 앞에서 들키면 다원이 집까지 위험해지니까.']
+            }
+          ]
+        },
+        {
+          id: 'w2_3',
+          channel: 'life',
+          type: '은신처 살림 · 보일러실 점검표',
+          code: 'HOOM-LIFE-11',
+          sender: '무영 & 경희',
+          urgency: '보통',
+          title: '보일러실 온수 배관 점검 및 겨울 후드티 건조 구역 분리',
+          body: '지하 은신처 온수가 20분밖에 나오지 않아 막내 무영부터 순서대로 씻고 있습니다. 또한 한겨울의 검은 후드티 옆에 걸린 빨래가 뻣뻣하게 어는 일이 잦아 빨랫줄 간격 조정이 필요합니다.',
+          note: '경희: "무영이 감기 걸리면 큰일이야. 난 찬물로 씻어도 끄떡없어."',
+          options: [
+            {
+              label: '보일러 온수 타이머를 수리해 경희도 따뜻한 물을 쓸 수 있게 고치고 빨랫줄을 분리한다',
+              tag: '식탁의 온기 +3',
+              eff: { stealth: 1, bond: 3 },
+              reply: ['my', '우와! 물이 더 오래 따뜻해요! 감사합니다!'],
+              reply2: ['kh', '이 사람들이 진짜… 고마워서 눈물 나려 그러네.']
+            },
+            {
+              label: '보일러 배기구 수증기가 지상 환기구로 새어 나가지 않게 냉각 필터를 단다',
+              tag: '은신처 보안 +6 · 식탁의 온기 +1',
+              eff: { stealth: 6, bond: 1 },
+              reply: ['hr', '좋아, 이제 밤에 수증기 때문에 지상에서 의심받을 일은 없겠어.']
+            }
+          ]
+        }
+      ]
+    },
+    3: {
+      title: '3일차 새벽 · 외곽 도로 C 판정 이송 차단 D-DAY',
+      sub: '오늘 밤 22시, 7살 막내를 포함한 아이 다섯 명을 태운 흰 이송 트럭이 외곽 도로를 지납니다.',
+      docs: [
+        {
+          id: 'w3_1',
+          channel: 'ops',
+          type: '최종 작전 지도 · 매복 좌표',
+          code: 'HOOM-OP-FINAL',
+          sender: '한겨울 & 크로우',
+          urgency: '최우선',
+          title: '외곽 도로 빙결 봉쇄 및 이송 차량 자물쇠 해체 역할 분담',
+          body: '히터를 켠 이송 트럭 앞유리에 바깥쪽부터 서리를 입혀 차량을 멈춘 뒤, 무장 요원들의 화기를 동결시키고 짐칸 자물쇠를 부수어 아이들을 진료소로 빼내는 작전입니다.',
+          note: '보라색 밀랍 봉인 편지의 경고: "오늘 밤 군 소탕조가 회색 동네 외곽을 순찰한다."',
+          options: [
+            {
+              label: '보라색 밀랍 편지의 군 순찰 일정을 대조해 우회 갓길로 대피 루트를 확보한다',
+              tag: '은신처 보안 +5 · 기밀 명단 +1',
+              eff: { stealth: 5, bond: 2, clue: 'h4' },
+              reply: ['cr', '보라색 밀랍 편지 내용까지 맞춰 봤군. 이제 빈틈은 없어.']
+            },
+            {
+              label: '아이들이 얼어붙은 도로를 건널 때 미끄러지지 않도록 보온 담요와 신발을 미리 챙긴다',
+              tag: '식탁의 온기 +4',
+              eff: { stealth: 1, bond: 4 },
+              reply: ['gw', '…내가 밟는 자리만 얼음을 녹일 거지만, 신발이 있으면 더 빨리 건널 수 있겠지.']
+            }
+          ]
+        },
+        {
+          id: 'w3_2',
+          channel: 'life',
+          type: '식탁의 약속 · 숟가락 수첩',
+          code: 'HOOM-TABLE-99',
+          sender: '경희 (부엌 식탁 앞)',
+          urgency: '긴급',
+          title: '작전 후 돌아올 식구들을 위한 밤참 준비 및 숟가락 개수 확인',
+          body: '고무줄로 묶은 숟가락 묶음을 풀며 경희가 식구들의 머릿수를 셉니다. 구출해 올 아이들 몫까지 숟가락을 더 놓아야 합니다.',
+          note: '경희: "다 내 새끼는 아닌데, 밥은 내가 해. 하나도 빠짐없이 다 돌아와야 돼."',
+          options: [
+            {
+              label: '식탁 위에 숟가락을 하나씩 정성껏 놓으며 반드시 전원 무사 귀환하겠다고 약속한다',
+              tag: '식탁의 온기 +4 · 은신처 보안 +2',
+              eff: { stealth: 2, bond: 4 },
+              reply: ['kh', '그래, 잘 먹는 애들이 제일 예뻐. 다치지 말고 얼른 와!']
+            },
+            {
+              label: '작전 직후 은신처 37칸 계단 쪽문 봉쇄 및 비상 탈출 경로를 최종 점검한다',
+              tag: '은신처 보안 +7',
+              eff: { stealth: 7, bond: 1 },
+              reply: ['hr', '풍경 줄도 점검 완료. 무슨 일 생기면 내가 제일 먼저 울릴게.']
+            }
+          ]
+        }
+      ]
+    }
+  };
+
+  // Phase B: 지하 은신처 & 지상 경계 구역 단면도 (5개 구역)
+  const LOCATIONS = [
+    {
+      id: 'bakery',
+      floorCode: '지상 1F',
+      floor: '지상 · 언덕 아래 빵집',
+      title: '새벽 셔터가 열리는 언덕 아래 빵집',
+      who: '다원',
+      badges: ['dw'],
+      zoneIcon: '🥐',
+      zoneTag: '지상 경계구역 · 보급 거점',
+      desc: '새벽 4시 반에 불이 켜지는 따뜻한 빵집. 7동 3층 할머니에게 단팥빵을 몰래 더 넣어 주고, 목요일마다 남은 빵을 버스 종점으로 나릅니다.',
+      dayText: {
+        1: {
+          talk: [
+            ['dw', '어, 은신처 새 식구지? 어서 와! 방금 갓 구운 소보로 나왔어.'],
+            ['dw', '엄마는 내가 밤에 어디 가는지 다 아시면서도 아무것도 안 물어봐. 대신 들어올 땐 꼭 들어오래.']
+          ],
+          choices: [
+            { label: '"다원 씨 덕분에 지하 식구들이 버틸 수 있는 거예요."', eff: { bond: 2, stealth: 1 }, res: ['dw', '에이, 뭘. 난 그냥 빵 굽는 게 좋아서 하는 건데!'] },
+            { label: '"단속 기간에는 종점 전달 경로를 조금 바꾸는 게 안전해요."', eff: { bond: 1, stealth: 4 }, res: ['dw', '맞아, 7동 할머니한테도 내일 단속 방송 시간 꼭 크게 말씀드려야겠어.'] }
+          ]
+        },
+        2: {
+          talk: [
+            ['dw', '아까 겨울이가 들러서 소보로 위의 부스러기만 떼어 먹고 갔어. 자기는 안 먹는 쪽을 나한테 주고 가더라니까.'],
+            ['dw', '근데 겨울이 주머니에서 옛날 사진 한 장이 삐져나와 있었어. 16년 전 언덕 위 불탄 보육원 기록 조각 같았어.']
+          ],
+          choices: [
+            { label: '다원이 주워 둔 16년 전 보육원 기록 조각을 수첩에 끼워 보관한다', eff: { bond: 2, clue: 'h5' }, res: ['dw', '겨울이한테는 비밀로 해 줘. 그 애, 과거 얘기 꺼내면 바로 얼어붙으니까.'] }
+          ]
+        },
+        3: {
+          talk: [
+            ['dw', '오늘 밤 이송 트럭 작전 때 내가 유니밋 직원으로 변신해서 검문소 시선을 끌게!'],
+            ['dw', '엄마한테는 친구 집에서 자고 온다고 했어. 오늘 밤엔 꼭 아이들 다 구하자.']
+          ],
+          choices: [
+            { label: '"무리하지 말고 신호 울리면 바로 빠져나와야 해요."', eff: { bond: 2, stealth: 2 }, res: ['dw', '응! 너도 꼭 무사히 돌아와. 빵 남겨 둘게!'] }
+          ]
+        }
+      }
+    },
+    {
+      id: 'clinic',
+      floorCode: '지상 B1',
+      floor: '지상 · 회색 동네 반지하 진료소',
+      title: '간판 없는 반지하 진료소 (계단 12칸)',
+      who: '크로우 (이찬솔) · 진료소 할아버지',
+      badges: ['cr', 'doc'],
+      zoneIcon: '🩺',
+      zoneTag: '회색 동네 · 숨은 쉼터',
+      desc: '열두 칸 계단을 내려가면 나오는 반지하 진료소. 벽면에는 군 소탕을 피해 숨었던 아이들의 이름 없는 사진이 빼곡합니다.',
+      dayText: {
+        1: {
+          talk: [
+            ['doc', '어서 오게. 여기 벽에 붙은 사진들 보이나? 세금 등급이 없거나 추적 칩을 뺀 아이들이 숨었던 자리야.'],
+            ['cr', '(이어폰 한쪽을 빼며) 유니밋 지도에선 여기가 그냥 회색이야. 아무도 안 오는 동네지.']
+          ],
+          choices: [
+            { label: '"오늘 밤 구출할 아이들도 이곳으로 안전하게 데려오겠습니다."', eff: { bond: 2, stealth: 1 }, res: ['doc', '고맙네. 따뜻한 이불과 해열제는 늘 준비해 두고 있지.'] },
+            { label: '"진료소 입구 감시 사각지대에 가림막을 보강해 둘게요."', eff: { bond: 1, stealth: 4 }, res: ['cr', '눈썰미가 좋네. 군 순찰조가 지나갈 때 딱 걸리기 쉬운 위치였어.'] }
+          ]
+        },
+        2: {
+          talk: [
+            ['cr', '매달 첫날 내 옥탑방 과자 깡통에 보라색 밀랍으로 봉인된 편지가 와. 누가 보내는진 몰라도, 군 소탕 일정이 정확히 적혀 있지.'],
+            ['cr', '내일 밤 외곽 도로 순찰 공백 시간대도 이 편지에 적혀 있었어. 너한테만 공유해 둘게.']
+          ],
+          choices: [
+            { label: '보라색 밀랍 봉인 서신의 군 소탕 일정표를 수첩에 옮겨 적는다', eff: { bond: 2, clue: 'h4' }, res: ['cr', '읽고 나면 머릿속에만 넣어 둬. 종이는 남기지 않는 게 규칙이야.'] }
+          ]
+        },
+        3: {
+          talk: [
+            ['cr', '오늘 밤 이송 트럭 작전이 끝나면, 나는 또 옥상에 올라가 사람 수를 셀 거야.'],
+            ['cr', '유니밋 신입 강현수… 그 녀석도 언젠가 이 도시가 무엇을 지우고 있는지 스스로 깨닫게 되겠지.']
+          ],
+          choices: [
+            { label: '"우리가 구한 아이들의 숫자만큼은 절대 지워지지 않을 겁니다."', eff: { bond: 3 }, res: ['cr', '……마음에 드는 대답이야.'] }
+          ]
+        }
+      }
+    },
+    {
+      id: 'kitchen',
+      floorCode: '지하 B1',
+      floor: 'B1 · 부엌 & 숟가락 식탁',
+      title: '기름과 커피 냄새가 나는 지하 부엌',
+      who: '경희 · 권도한 · 무영',
+      badges: ['kh', 'dh', 'my'],
+      zoneIcon: '🍲',
+      zoneTag: '은신처 생활구역 · 공동 식탁',
+      desc: '냉장고에 과일 자석 당번표가 붙어 있고, 고무줄로 묶인 숟가락이 식구 수만큼 놓이는 따뜻한 공간입니다.',
+      dayText: {
+        1: {
+          talk: [
+            ['kh', '왔어? 학생, 매운 거 잘 먹어? 다 내 새끼는 아니어도 내 식탁에 앉으면 밥은 내가 해.'],
+            ['dh', '구청 등록과를 그만두고 영수증 철 하나 들고 여기 왔을 때, 제일 먼저 따뜻한 밥을 차려 주신 분입니다.'],
+            ['my', '(딸기 자석을 만지작거리며) 안녕하세요!']
+          ],
+          choices: [
+            { label: '"매운 거 엄청 잘 먹습니다! 설거지도 제가 도울게요."', eff: { bond: 3 }, res: ['kh', '하하, 잘 먹는 애들이 제일 예뻐!'] },
+            { label: '"권도한 씨와 함께 다음 주 식자재 및 차량 경비를 점검할게요."', eff: { bond: 1, stealth: 3 }, res: ['dh', '감사합니다. 흔적이 남지 않게 현금 영수증 처리도 전부 분리해 두었습니다.'] }
+          ]
+        },
+        2: {
+          talk: [
+            ['dh', '구청 3층 등록과에 있을 때, C 판정 이송 일정표를 매주 화요일마다 세 번 반듯하게 접어 빼돌렸습니다.'],
+            ['dh', '이번 주 트럭 번호판과 호송 무장 요원 교대 시간까지 적힌 원본입니다. 작전실에 가져가시죠.']
+          ],
+          choices: [
+            { label: '권도한이 접어 둔 C 판정 야간 이송 일정표를 수첩에 넣는다', eff: { bond: 2, clue: 'h1' }, res: ['dh', '손톱 밑에 인주가 배어 있을 때부터 이 날을 기다렸습니다.'] }
+          ]
+        },
+        3: {
+          talk: [
+            ['kh', '숟가락 열한 개에, 오늘 데려올 아이들 몫까지 다섯 개 더 닦아 놨어.'],
+            ['my', '제가 막내니까 아기들 오면 장난감도 나눠 줄 거예요!']
+          ],
+          choices: [
+            { label: '"무영이가 든든한 형·누나 노릇을 톡톡히 하겠네."', eff: { bond: 3 }, res: ['my', '헤헤, 꼭 다 데려오세요!'] }
+          ]
+        }
+      }
+    },
+    {
+      id: 'boiler',
+      floorCode: '지하 B1-E',
+      floor: 'B1 · 빨랫줄 보일러실',
+      title: '서리가 맺히는 끝줄 빨랫줄 & 보일러실',
+      who: '한겨울 · 지운',
+      badges: ['gw', 'jw'],
+      zoneIcon: '❄️',
+      zoneTag: '은신처 안쪽 · 냉기 구역',
+      desc: '세 줄의 빨랫줄 중 맨 끝 줄에 한겨울의 검은 후드티가 혼자 걸려 있습니다. 다른 빨래 옆에 걸면 아침에 뻣뻣하게 얼어버리기 때문입니다.',
+      dayText: {
+        1: {
+          talk: [
+            ['gw', '(입김 없는 목소리로) …여긴 왜 왔어. 춥기만 한데.'],
+            ['jw', '조심해요! 여기 들어오는 계단 37칸 중에 22번째 칸은 모서리가 깨져서 오른발로 디뎌야 돼요. 난 그걸 "22번째 확률"이라고 부르죠.']
+          ],
+          choices: [
+            { label: '"겨울 씨랑 인사하고 싶어서요. 추운 건 괜찮습니다."', eff: { bond: 2 }, res: ['gw', '……별난 사람이네.'] },
+            { label: '"22번째 깨진 계단 모서리에 야광 테이프를 살짝 붙여 둘게요."', eff: { bond: 1, stealth: 3 }, res: ['jw', '오, 실용적인데요? 어두울 때 발 헛디딜 일 없겠어요.'] }
+          ]
+        },
+        2: {
+          talk: [
+            ['gw', '5월 외곽 도로에서 이송 트럭을 막았을 때, 일곱 살짜리가 내 소매를 잡으려다 너무 차가워서 놓았어.'],
+            ['gw', '그래서 아이들이 건너는 자리만 얼음을 녹였지. 내일 밤에도 똑같이 할 거야.']
+          ],
+          choices: [
+            { label: '"그 차가운 손으로 아이들 길을 열어 주셨군요."', eff: { bond: 3 }, res: ['gw', '(입꼬리가 아주 조금 올라간다) …말은 한 번만 해. 기억만 하고.'] }
+          ]
+        },
+        3: {
+          talk: [
+            ['gw', '출발 10분 전이야. 내 주변 3미터 안쪽은 미끄러우니까 발밑 조심해.'],
+            ['jw', '작전 성공하고 오면 크림빵 파티 하는 겁니다!']
+          ],
+          choices: [
+            { label: '"네, 발맞춰서 움직이겠습니다."', eff: { bond: 2, stealth: 2 }, res: ['gw', '가자.'] }
+          ]
+        }
+      }
+    },
+    {
+      id: 'ops',
+      floorCode: '지하 B2',
+      floor: 'B2 · 지하 작전실 & 풍경 환기구',
+      title: '풍경이 울리는 지하 작전실',
+      who: '나윤 · 하람',
+      badges: ['ny', 'hr'],
+      zoneIcon: '🎐',
+      zoneTag: '은신처 심장부 · 감시망',
+      desc: '환기구 앞에 매달린 풍경이 지상 쪽문의 공기 진동을 감지합니다. 소파 팔걸이에는 나윤이 귤을 까먹으며 도시 지도를 바라보고 있습니다.',
+      dayText: {
+        1: {
+          talk: [
+            ['hr', '(손가락을 튕겨 풍경을 울리며) 지상 쪽문이 열리면 공기가 밀려서 이 풍경이 제일 먼저 알려 줘. 우리 은신처 초인종이지.'],
+            ['ny', '귤 먹을래? 내가 눈 살짝 속여서 파란 귤로 보여 줄 수도 있는데!']
+          ],
+          choices: [
+            { label: '"풍경 감지 시스템이 정말 정교하네요. 신호 체계도 익혀 둘게요."', eff: { bond: 1, stealth: 3 }, res: ['hr', '한 번 울리면 외출, 두 번 연속 울리면 외부 접근이야. 금방 익힐걸.'] },
+            { label: '"귤은 원래 색깔대로 맛있게 먹겠습니다!"', eff: { bond: 2 }, res: ['ny', '하하, 재밌는 신입이네.'] }
+          ]
+        },
+        2: {
+          talk: [
+            ['ny', '어제 횡단보도에서 유니밋 신입 강현수를 살짝 놀려 줬어. 빨간불을 초록불로 보여 줬거든.'],
+            ['hr', '그쪽 연구소에서 "이상" 도장 찍힌 아이들을 빼돌린 장부 사본도 우리가 가로챘어. 여기 있어.']
+          ],
+          choices: [
+            { label: '하람과 나윤이 가로챈 후원사 및 이상감염 장부를 수첩에 철한다', eff: { bond: 1, clue: 'h3' }, res: ['ny', '유니밋 윗사람들 표정이 어떨지 벌써 기대되네.'] }
+          ]
+        },
+        3: {
+          talk: [
+            ['ny', '외곽 도로 검문소 신호등이랑 표지판 시야는 내가 교란할게. 군인들이 엉뚱한 샛길로 빠지게 만들면 그만이지.'],
+            ['hr', '무전 감청은 내가 막을게. 다들 무사히 돌아와.']
+          ],
+          choices: [
+            { label: '"두 분 덕분에 완벽한 작전이 되겠습니다."', eff: { bond: 2, stealth: 2 }, res: ['hr', '믿고 맡겨!'] }
+          ]
+        }
+      }
+    }
+  ];
+
+  // Phase C: 외곽 도로 C 판정 이송 트럭 구출 작전 (180초 제한 시간 미션)
+  const ROAD_TASKS = [
+    {
+      title: '1단계 · 외곽 도로 빙결 봉쇄 및 이송 트럭 정지',
+      desc: '밤 10시 15분, 창문 없는 흰 이송 트럭이 헤드라이트를 켜고 외곽 도로에 진입했습니다. 한겨울이 주머니에 손을 넣은 채 아스팔트 위로 서리를 뻗어 나갑니다.',
+      rewardClue: 'h1',
+      options: [
+        { label: '나윤의 시야 교란과 맞춰 트럭 앞유리 바깥쪽에 서리를 입혀 안전하게 스핀 정지시킨다', cost: 25, stealth: 5, bond: 2, log: '이송 트럭이 갓길 앞에서 반 바퀴를 돌고 안전하게 멈춰 섰습니다.' },
+        { label: '도로 전체를 급속 동결시켜 호송 차량의 접근 자체를 원천 차단한다', cost: 45, stealth: -2, bond: 1, log: '도로 전체가 얼어붙어 차량을 멈췄으나 기상 레이더 이상 징후가 포착되었습니다.' }
+      ]
+    },
+    {
+      title: '2단계 · 무장 요원 화기 동결 및 짐칸 자물쇠 해체',
+      desc: '무장 요원 둘이 총을 들고 내렸지만 총구와 방아쇠에 하얗게 서리가 앉아 작동하지 않습니다. 한겨울이 짐칸 뒷문 자물쇠를 손가락으로 툭 건드려 유리처럼 부수었습니다.',
+      rewardClue: 'h2',
+      options: [
+        { label: '한겨울이 녹여 준 얼음 길을 따라 일곱 살 막내부터 다섯 명을 갓길 승합차로 안내한다', cost: 35, stealth: 3, bond: 3, log: '아이들이 디디는 자리마다 얼음이 물러나며 다섯 명 전원 안전하게 하차했습니다.' },
+        { label: '운전석 글러브박스에 있던 부설 연구소 인계 확인서 원본까지 회수해 탈출한다', cost: 45, stealth: 1, bond: 2, log: '아이들 구출과 동시에 연구소 직인이 찍힌 인계 확인서 원본을 확보했습니다.' }
+      ]
+    },
+    {
+      title: '3단계 · 군 수색대 우회 및 회색 동네 진료소 복귀',
+      desc: '멀리서 군 수색 차량의 사이렌 불빛이 번쩍입니다. 하람의 풍경 진동 신호가 무전기로 울리며 우회 골목 진입 타이밍을 알립니다.',
+      rewardClue: 'h4',
+      options: [
+        { label: '다원의 위장 검문 유도와 하람의 감청 차단 아래 반지하 진료소 12칸 계단으로 잠입한다', cost: 30, stealth: 5, bond: 3, log: '수색대의 시선을 따돌리고 다섯 명의 아이들을 반지하 진료소 할아버지께 인계했습니다.' },
+        { label: '염색 공장 지하 37칸 계단 은신처로 직행해 비상 경계 태세에 들어간다', cost: 40, stealth: 6, bond: 1, log: '흔적을 완전히 지운 채 지하 은신처 철문을 봉쇄했습니다.' }
+      ]
+    }
+  ];
+
+  // 결말 3종 데이터
+  const ENDINGS = [
+    {
+      id: 'table',
+      badge: 'ENDING 01 · 식탁의 숟가락',
+      title: '식탁의 숟가락',
+      sub: '고무줄로 묶인 숟가락 묶음에 당신의 자리가 정식으로 놓이다.',
+      desc: '외곽 도로에서 구출한 다섯 명의 아이들과 함께 지하 은신처로 돌아온 새벽, 경희 아주머니는 고무줄로 묶인 숟가락 묶음을 풀며 식구들의 머릿수를 셌습니다. 하나, 둘, 셋… 그리고 당신의 자리 앞에 숟가락 하나가 정식으로 놓였습니다. 냉장고 당번표에도 당신의 과일 자석이 붙었고, 한겨울은 소보로 빵의 부스러기 많은 쪽을 말없이 당신 접시 위에 올려놓았습니다.',
+      quote: '"다 내 새끼는 아닌데, 밥은 내가 해. 오늘도 하나도 안 빠지고 다 돌아왔네."',
+      novelHook: '지하 37칸 계단 아래 훔의 식탁은 세금 등급표에서 지워진 아이들이 유일하게 이름을 불리는 곳입니다. 그리고 언덕 위 불탄 보육원의 기억을 품은 한겨울과 크로우는 마침내 제2전쟁의 한복판으로 걸어 들어갑니다.'
+    },
+    {
+      id: 'architect',
+      badge: 'ENDING 02 · 안개 속의 설계자',
+      title: '안개 속의 설계자',
+      sub: '치밀한 보안과 비리 장부 폭로로 유니밋 상층부의 가면 아래를 드러내다.',
+      desc: '당신의 완벽한 작전 조율 덕분에 은신처 위치는 단 한 번도 노출되지 않았고, 회수한 후원사 비리 등기부와 "이상" 빨간 도장 이송 명단은 언론과 시민 사회에 익명으로 폭로되었습니다. 크로우는 옥상 난간 위에서 접은 우산의 끈을 손가락에 한 바퀴 감았다가 풀며, 처음으로 계산이 완벽하게 맞아떨어졌다는 듯 고개를 끄덕였습니다.',
+      quote: '"숫자는 정확해야 해. 우리가 세는 숫자도, 저들이 숨기는 숫자도."',
+      novelHook: '후원 재단의 비리가 세상에 드러나면서 유니밋 본사 내부에서도 균열이 시작됩니다. 3팀장 채선우가 북쪽 변두리 B-7 서랍을 열게 되는 결정적 계기가 바로 이 밤의 폭로에서 비롯됩니다.'
+    },
+    {
+      id: 'bridge',
+      badge: 'ENDING 03 · 셔터 너머의 경계인',
+      title: '셔터 너머의 경계인',
+      sub: '언덕 아래 빵집과 회색 동네 진료소를 잇는 빛의 다리가 되다.',
+      desc: '새벽 4시 반, 언덕 아래 빵집의 셔터가 올라가는 소리와 함께 당신의 하루가 시작됩니다. 지하 은신처의 비밀을 지키면서도 다원과 함께 지상의 진료소와 7동 할머니, 그리고 회색 동네 반지하 아이들에게 따뜻한 빵과 해열제를 나르는 경계인이 되었습니다. 집과 은신처 사이 반쯤 밖에 서 있던 다원에게도, 이제는 등을 맡길 든든한 동료가 생겼습니다.',
+      quote: '"엄마가 그랬어. 들어올 땐 꼭 들어오라고. 이제 우리 둘 다 돌아갈 곳이 있네."',
+      novelHook: '지상의 빵집과 지하의 훔을 잇는 이 비밀 보급망은 훗날 유니밋 관제실을 떠난 이들과 회색 동네의 능력자 아이들이 하나로 모이는 희망의 거점이 됩니다.'
+    }
+  ];
+
+  // 게임 상태 객체
+  let st = null;
+  let timerInterval = null;
+
+  function defaultState() {
+    return {
+      name: '',
+      align: '',
+      sharedFrom: null,
+      mode: 'full', // 'full' (3일) | 'short' (압축 1일)
+      day: 1,
+      step: 'intro', // 'intro' | 'work' | 'board' | 'road' | 'ending'
+      docIdx: 0,
+      workTab: 'doc', // 'doc' | 'memo' | 'codex'
+      docAnswered: false,
+      lastReply: [],
+      visitsLeft: 2,
+      visitedLocs: [],
+      activeLoc: null,
+      currentFloor: '지하 B2',
+      locAnswered: false,
+      locResult: null,
+      stealth: 60,
+      bond: 0,
+      clues: [],
+      roadTime: 180,
+      roadPaused: false,
+      roadSpeed: 1,
+      roadIdx: 0,
+      roadLogs: [],
+      endingId: null
+    };
+  }
+
+  function saveState() {
+    sSet(SAVE_KEY, JSON.stringify(st));
+  }
+
+  function loadState() {
+    try {
+      const raw = sGet(SAVE_KEY);
+      if (!raw) return defaultState();
+      const parsed = JSON.parse(raw);
+      return Object.assign(defaultState(), parsed);
+    } catch (e) {
+      return defaultState();
+    }
+  }
+
+  function getUnlockedEndings() {
+    try {
+      return JSON.parse(sGet(END_KEY) || '[]');
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function unlockEnding(id) {
+    const list = getUnlockedEndings();
+    if (!list.includes(id)) {
+      list.push(id);
+      sSet(END_KEY, JSON.stringify(list));
+    }
+  }
+
+  function addClue(cid) {
+    if (cid && !st.clues.includes(cid)) {
+      st.clues.push(cid);
+    }
+  }
+
+  // 모달 유틸리티 (alert 대체)
+  function showModal(badge, title, body, onConfirm) {
+    const ov = document.getElementById('modalOverlay');
+    document.getElementById('modalBadge').textContent = badge;
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalBody').textContent = body;
+    ov.classList.remove('hidden');
+    ov.classList.add('flex');
+    const btn = document.getElementById('modalConfirm');
+    btn.onclick = () => {
+      ov.classList.add('hidden');
+      ov.classList.remove('flex');
+      if (onConfirm) onConfirm();
+    };
+  }
+
+  // 말풍선 렌더링 헬퍼 (수첩 메모지/다크 카드 테마 선택 가능)
+  function renderChatLine(charKey, text, lightMode = false) {
+    const c = CHARS[charKey] || { name: charKey, role: '', col: '#475569', ini: charKey[0] };
+    if (lightMode) {
+      return `
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-extrabold text-white shrink-0 shadow border border-stone-900/20" style="background:${c.col}">
+            ${c.ini}
+          </div>
+          <div class="flex-1 paper-slip rounded-2xl rounded-tl-sm px-3.5 py-2.5">
+            <div class="text-[11px] font-bold text-stone-600 mb-0.5">${c.name} <span class="font-normal opacity-80">· ${c.role}</span></div>
+            <p class="text-sm text-stone-900 font-medium leading-relaxed m-0">${text}</p>
+          </div>
+        </div>
+      `;
+    }
+    return `
+      <div class="flex items-start gap-3">
+        <div class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-extrabold text-white shrink-0 shadow border border-white/10" style="background:${c.col}">
+          ${c.ini}
+        </div>
+        <div class="flex-1 bg-slate-900/95 border border-slate-800 rounded-2xl rounded-tl-sm px-3.5 py-2.5">
+          <div class="text-[11px] font-bold text-slate-400 mb-0.5">${c.name} <span class="font-normal opacity-75">· ${c.role}</span></div>
+          <p class="text-sm text-slate-100 leading-relaxed m-0">${text}</p>
+        </div>
+      </div>
+    `;
+  }
+
+  function stopRoadTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+  }
+
+  function updateTopBar() {
+    const bar = document.getElementById('topBar');
+    if (!bar) return;
+    if (st.step === 'intro') {
+      bar.classList.add('hidden');
+      return;
+    }
+    bar.classList.remove('hidden');
+
+    const phaseMap = {
+      work: `${st.day}일차 새벽 · 작전 수첩 & 살림 영수증`,
+      board: `${st.day}일차 낮 · 37칸 계단 & 경계 구역 지도`,
+      road: '3일차 밤 22:00 · 외곽 도로 야간 차단 작전',
+      ending: '작전 완료 · 수첩 마지막 장'
+    };
+    let pct = 10;
+    if (st.step === 'work') pct = (st.day - 1) * 30 + (st.docIdx + 1) * 5;
+    else if (st.step === 'board') pct = (st.day - 1) * 30 + 20 + (2 - st.visitsLeft) * 4;
+    else if (st.step === 'road') pct = 90 + st.roadIdx * 3;
+    else if (st.step === 'ending') pct = 100;
+
+    document.getElementById('phaseLabel').textContent = phaseMap[st.step] || '';
+    document.getElementById('progressText').textContent = `${Math.min(100, pct)}%`;
+    document.getElementById('progressBar').style.width = `${Math.min(100, pct)}%`;
+    document.getElementById('statStealth').textContent = st.stealth;
+    document.getElementById('statBond').textContent = st.bond;
+    document.getElementById('statClue').textContent = `${st.clues.length} / 5`;
+
+    const stepOrder = { work: 0, board: 1, road: 2, ending: 3 };
+    const curStepIdx = stepOrder[st.step] ?? 0;
+    for (let i = 0; i < 4; i++) {
+      const pill = document.getElementById(`roadmap${i}`);
+      if (!pill) continue;
+      if (i === curStepIdx) {
+        pill.className = 'px-2 py-1.5 rounded-t-lg text-center border-2 border-amber-400 bg-[#f5efe2] text-[#231e18] shadow-sm';
+      } else if (i < curStepIdx) {
+        pill.className = 'px-2 py-1.5 rounded-t-lg text-center border border-sky-500/40 bg-sky-500/15 text-sky-300';
+      } else {
+        pill.className = 'px-2 py-1.5 rounded-t-lg text-center border border-stone-800 bg-stone-900/60 text-stone-500';
+      }
+    }
+  }
+
+  // 1. 인트로 화면 렌더링 (수첩 표지 + 접힌 도시 지도)
+  function renderIntro() {
+    stopRoadTimer();
+    const app = document.getElementById('app');
+    const unlocked = getUnlockedEndings();
+    const alInfo = st.align && ALIGN_META[st.align] ? ALIGN_META[st.align] : null;
+    const sharedEnd = st.sharedFrom && ENDINGS.find(e => e.id === st.sharedFrom.end);
+
+    const friendBanner = sharedEnd ? `
+      <div class="sticky-note rounded-2xl p-4 flex items-center justify-between gap-3">
+        <div>
+          <div class="text-xs font-bold text-amber-900">📌 먼저 다녀간 식구의 수첩 메모</div>
+          <p class="text-sm text-stone-950 font-bold mt-0.5 m-0">
+            ${st.sharedFrom.name ? `[${st.sharedFrom.name}]님은 ` : '친구는 '}<span class="underline decoration-red-600">"${sharedEnd.title}"</span> 결말을 기록했습니다. 당신의 수첩에는 어떤 이야기가 적힐까요?
+          </p>
+        </div>
+      </div>
+    ` : '';
+
+    const alignBanner = alInfo ? `
+      <div class="paper-slip rounded-xl p-3.5 mb-5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <span class="text-stone-800">🔖 <b>1편 성향 테스트 기록 연동:</b> ${alInfo.label}</span>
+        <span class="font-mono font-bold text-emerald-700">${alInfo.bonus}</span>
+      </div>
+    ` : '';
+
+    app.innerHTML = `
+      <div class="max-w-3xl mx-auto fade-in space-y-5">
+        ${friendBanner}
+
+        <!-- 낡은 현장 수첩 & 지도 표지 -->
+        <div class="notebook-sheet rounded-3xl overflow-hidden">
+          <div class="flex">
+            <!-- 좌측 제본 링 영역 -->
+            <div class="w-8 sm:w-11 bg-[#e5dac3] border-r border-stone-300 binder-dots shrink-0"></div>
+
+            <div class="flex-1 p-6 sm:p-9 notebook-margin">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold mb-4">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-3 py-1 rounded-full bg-emerald-800 text-amber-100">✔ 원작 몰라도 플레이 가능</span>
+                  <span class="px-3 py-1 rounded-full bg-stone-900 text-amber-300">☾ 카코토피아 · 4편 완결편</span>
+                </div>
+                <span class="px-2.5 py-0.5 text-[11px] rounded red-stamp">회색 지대 수첩</span>
+              </div>
+
+              <h1 class="font-disp text-4xl sm:text-6xl text-stone-950 tracking-tight mb-2">훔의 하루</h1>
+              <p class="font-pen text-2xl sm:text-3xl text-amber-900 mb-4">"유니밋 지도에선 회색으로 칠해진 동네, 37칸 계단 아래의 기록"</p>
+              <p class="text-sm sm:text-base text-stone-800 leading-relaxed mb-5 font-medium">
+                문 닫은 염색 공장 지하 37칸 계단 아래 은신처와 언덕 아래 빵집을 오가는 사흘.<br class="hidden sm:inline">
+                그리고 외곽 도로 C 판정 이송 트럭 앞에서의 긴박한 3분.
+              </p>
+
+              <!-- 원작 미독자용 10초 핵심 세계관 요약 3줄 -->
+              <div class="paper-slip border-l-4 border-l-amber-700 rounded-r-xl p-4 mb-5 space-y-1.5 text-xs sm:text-sm">
+                <p class="text-stone-900 m-0">☾ <b>세금 등급표에서 배제된 하류층과 능력자 아이들을 숨겨 주는 비밀 조직 [훔].</b></p>
+                <p class="text-stone-800 m-0">❄️ 입김조차 나지 않는 빙결 능력자 <b>한겨울</b>과, 옥상에서 사람 수를 세는 <b>크로우</b>가 지하 식탁에 모여 삽니다.</p>
+                <p class="text-stone-900 m-0">🚚 3일차 밤, 구청 등록과에서 <b>C 판정</b>을 받고 보호시설로 끌려가는 아이들의 이송 트럭을 막아야 합니다.</p>
+              </div>
+
+              ${alignBanner}
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 text-xs">
+                <div class="p-3.5 rounded-xl bg-[#fbf8f1] border border-stone-300">
+                  <div class="font-extrabold text-amber-900 mb-1">📒 1. 작전 수첩 & 살림</div>
+                  <p class="text-stone-700 m-0">성당 종소리와 함께 장부 메모, 빵 배달, 은신처 당번 안건을 조율합니다.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-[#fbf8f1] border border-stone-300">
+                  <div class="font-extrabold text-sky-900 mb-1">🗺️ 2. 37칸 계단 지도</div>
+                  <p class="text-stone-700 m-0">언덕 아래 빵집부터 지하 보일러실까지 오가며 기밀 명단을 수집합니다.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-[#fbf8f1] border border-stone-300">
+                  <div class="font-extrabold text-emerald-900 mb-1">🧭 3. 외곽 도로 180초</div>
+                  <p class="text-stone-700 m-0">한겨울과 함께 얼어붙은 도로 위 이송 트럭에서 아이들을 구출합니다.</p>
+                </div>
+              </div>
+
+              <div class="bg-[#eae1ce] border border-stone-300 rounded-2xl p-4 sm:p-5 space-y-4">
+                <div>
+                  <label for="memberNameInput" class="block text-xs font-extrabold text-stone-800 mb-1.5">수첩 첫 장에 적을 새 식구 이름</label>
+                  <input id="memberNameInput" type="text" maxlength="10" value="${st.name}" placeholder="예: 서윤 (비워두면 '새 식구')"
+                    class="w-full px-4 py-3 rounded-xl bg-[#fbf8f1] border-2 border-stone-400 text-stone-950 font-bold focus:outline-none focus:border-stone-900">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button id="btnStartShort" type="button" class="p-4 rounded-2xl bg-stone-900 hover:bg-stone-800 text-left text-amber-300 shadow-lg transition border-2 border-stone-900">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="font-extrabold text-sm sm:text-base">⚡ 5분 핵심 압축 체험</span>
+                      <span class="text-xs font-mono bg-amber-300 text-stone-950 font-bold px-2 py-0.5 rounded">3일차 직행</span>
+                    </div>
+                    <p class="text-xs text-stone-300 font-medium m-0">핵심 작전 조율과 은신처 탐색, 외곽 도로 180초 구출 작전을 빠르게 경험</p>
+                  </button>
+
+                  <button id="btnStartFull" type="button" class="p-4 rounded-2xl bg-[#fbf8f1] hover:bg-white text-left text-stone-950 transition border-2 border-stone-400">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="font-extrabold text-sm sm:text-base text-sky-900">☾ 15분 정규 일과</span>
+                      <span class="text-xs font-mono bg-stone-200 text-stone-800 px-2 py-0.5 rounded">1~3일차 풀버전</span>
+                    </div>
+                    <p class="text-xs text-stone-700 m-0">사흘간의 모든 부엌·빵집·작전실 서사와 훔 식구들의 일상을 온전히 플레이</p>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[#161a22] border border-stone-800 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-400">
+          <span>수첩 결말 도감: <b class="text-amber-300 font-mono">${unlocked.length} / 3종</b></span>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="${TEST_URL}" class="text-emerald-400 hover:underline font-bold">1편: 성향 테스트</a>
+            <a href="${CTRL_URL}" class="text-blue-400 hover:underline font-bold">2편: 관제실</a>
+            <a href="${UNIMIT_URL}" class="text-sky-400 hover:underline font-bold">3편: 유니밋의 하루</a>
+            <a href="${HOME_URL}" class="text-stone-300 hover:underline">전체 목록</a>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const startGame = (isShort) => {
+      const val = document.getElementById('memberNameInput').value.trim() || '새 식구';
+      const keepAlign = st.align;
+      const keepShared = st.sharedFrom;
+      st = defaultState();
+      st.name = val;
+      st.align = keepAlign;
+      st.sharedFrom = keepShared;
+      st.mode = isShort ? 'short' : 'full';
+      st.day = isShort ? 3 : 1;
+      st.step = 'work';
+
+      // 1편 성향 연동 보너스 적용
+      if (keepAlign && ALIGN_META[keepAlign]) {
+        const m = ALIGN_META[keepAlign];
+        st.stealth = Math.max(0, Math.min(100, st.stealth + (m.stealth || 0)));
+        st.bond = Math.max(0, st.bond + (m.bond || 0));
+        if (m.clue) addClue(m.clue);
+      }
+
+      if (isShort) {
+        st.bond += 4;
+        addClue('h1');
+        addClue('h3');
+      }
+      saveState();
+      render();
+    };
+
+    document.getElementById('btnStartFull').onclick = () => startGame(false);
+    document.getElementById('btnStartShort').onclick = () => startGame(true);
+  }
+
+  // 2. Phase A: 낡은 줄노트 수첩 & 접힌 메모철 렌더링
+  function renderWork() {
+    stopRoadTimer();
+    const dayData = WORK_DAYS[st.day];
+    const doc = dayData.docs[st.docIdx];
+    const app = document.getElementById('app');
+    const timeStr = st.docIdx === 0 ? '06:05 AM (성당 종소리 직후)' : st.docIdx === 1 ? '08:20 AM' : '10:40 AM';
+
+    app.innerHTML = `
+      <div class="fade-in">
+        <div class="mb-4 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold text-amber-300 mb-1">PHASE A · 훔의 현장 수첩 (${st.docIdx + 1} / ${dayData.docs.length}장)</div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white">${dayData.title}</h2>
+            <p class="text-sm text-stone-400 mt-1">${dayData.sub}</p>
+          </div>
+          <div class="text-xs font-mono text-stone-400 bg-stone-900/90 border border-stone-700 px-3 py-1.5 rounded-lg">
+            DAY ${st.day} · ${timeStr}
+          </div>
+        </div>
+
+        <!-- 수첩 상단 견출지 탭 바 -->
+        <div class="flex flex-wrap items-end gap-1.5 pl-4 sm:pl-10">
+          <button type="button" data-wtab="doc" class="wtab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold border-t-2 border-x-2 transition ${st.workTab === 'doc' ? 'bg-[#f5efe2] text-stone-950 border-amber-400 translate-y-[1px]' : 'bg-stone-800 text-stone-300 border-stone-700 hover:bg-stone-700'}">
+            ${doc.channel === 'life' ? '🍲 살림 & 영수증' : '📋 작전 메모'} (${dayData.docs.length - st.docIdx})
+          </button>
+          <button type="button" data-wtab="memo" class="wtab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold border-t-2 border-x-2 transition ${st.workTab === 'memo' ? 'bg-[#f5efe2] text-stone-950 border-sky-400 translate-y-[1px]' : 'bg-stone-800 text-stone-300 border-stone-700 hover:bg-stone-700'}">
+            🗂 기밀 명단철 (${st.clues.length}/5)
+          </button>
+          <button type="button" data-wtab="codex" class="wtab-btn px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-extrabold border-t-2 border-x-2 transition ${st.workTab === 'codex' ? 'bg-[#f5efe2] text-stone-950 border-emerald-500 translate-y-[1px]' : 'bg-stone-800 text-stone-300 border-stone-700 hover:bg-stone-700'}">
+            📒 훔 식구 수첩 (${CHAR_CODEX.filter(c => c.isUnlocked(st)).length}/${CHAR_CODEX.length})
+          </button>
+        </div>
+
+        <!-- 펼쳐진 줄노트 본문 -->
+        <div class="notebook-sheet rounded-3xl overflow-hidden">
+          <div class="flex min-h-[450px]">
+            <!-- 좌측 제본 링 영역 -->
+            <div class="w-7 sm:w-10 bg-[#e5dac3] border-r border-stone-300 binder-dots shrink-0"></div>
+
+            <div class="flex-1 p-5 sm:p-7 notebook-margin">
+              ${st.workTab === 'memo' ? `
+                <div class="space-y-4 fade-in">
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-stone-300 pb-3">
+                    <div>
+                      <h3 class="text-xl font-extrabold text-stone-950">🗂 수첩 뒤편에 끼워 둔 기밀 명단 & 장부 사본</h3>
+                      <p class="text-xs text-stone-600">작전 조율과 구역 탐색을 통해 모은 C 판정 이송 일정 및 후원사 비리 단서입니다.</p>
+                    </div>
+                    <button type="button" data-wtab="doc" class="wtab-btn px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-amber-300 text-xs font-extrabold">
+                      작전 페이지로 돌아가기 →
+                    </button>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    ${CLUES.map(c => {
+                      const has = st.clues.includes(c.id);
+                      return `
+                        <div class="p-4 rounded-xl border ${has ? 'paper-slip border-amber-600' : 'bg-stone-200/70 border-stone-300 opacity-70'}">
+                          <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-mono font-bold ${has ? 'text-amber-800' : 'text-stone-500'}">
+                              ${has ? '✔ 확보 완료' : '🔒 미확보 단서'}
+                            </span>
+                            ${has ? '<span class="px-1.5 py-0.5 text-[10px] rounded red-stamp">사본 보관</span>' : ''}
+                          </div>
+                          <div class="text-sm font-extrabold text-stone-950 mb-1">${has ? c.title : '???'}</div>
+                          <p class="text-xs text-stone-700 leading-relaxed m-0">${has ? c.desc : '작전 조율이나 지하·지상 구역 탐색을 통해 기밀 명단을 확보하세요.'}</p>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              ` : st.workTab === 'codex' ? `
+                <div class="space-y-4 fade-in">
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-stone-300 pb-3">
+                    <div>
+                      <h3 class="text-xl font-extrabold text-stone-950">📒 훔 식구 수첩 & 숨겨진 과거</h3>
+                      <p class="text-xs text-stone-600">은신처와 빵집, 진료소를 오가며 대화를 나누면 식구들의 사연이 열립니다.</p>
+                    </div>
+                    <button type="button" data-wtab="doc" class="wtab-btn px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-amber-300 text-xs font-extrabold">
+                      작전 페이지로 돌아가기 →
+                    </button>
+                  </div>
+                  <div class="space-y-3">
+                    ${CHAR_CODEX.map(ch => {
+                      const open = ch.isUnlocked(st);
+                      return `
+                        <div class="p-4 rounded-xl border ${open ? 'paper-slip border-stone-400' : 'bg-stone-200/70 border-stone-300 opacity-75'}">
+                          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                            <div class="font-extrabold text-stone-950 text-sm sm:text-base">${open ? ch.name : '🔒 미확인 식구 기록'} <span class="text-xs font-bold text-amber-800 ml-1">${open ? ch.tag : ''}</span></div>
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded ${open ? 'bg-emerald-800 text-white' : 'bg-stone-300 text-stone-700'}">${open ? '열람 가능' : ch.unlockBy}</span>
+                          </div>
+                          ${open ? `
+                            <div class="text-xs font-bold text-red-800 mb-1.5">관계성: ${ch.rel}</div>
+                            <p class="text-xs sm:text-sm text-stone-800 leading-relaxed m-0">${ch.secret}</p>
+                          ` : `<p class="text-xs text-stone-600 m-0">조건을 달성하면 인물의 숨겨진 과거와 관계성이 공개됩니다.</p>`}
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              ` : `
+                <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 fade-in">
+                  <!-- 왼쪽 페이지: 접힌 안건 메모 & 포스트잇 -->
+                  <div class="xl:col-span-7 space-y-4">
+                    <div class="paper-slip rounded-2xl p-5">
+                      <div class="flex flex-wrap items-start justify-between gap-2 pb-3 mb-3 border-b border-stone-300">
+                        <div>
+                          <span class="text-[11px] font-mono font-bold text-amber-900 block">${doc.type} · ${doc.code}</span>
+                          <h3 class="text-lg sm:text-xl font-extrabold text-stone-950 mt-0.5 leading-snug">${doc.title}</h3>
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded text-xs ${doc.urgency === '최우선' ? 'red-stamp' : 'border border-stone-700 text-stone-800 font-bold'}">
+                          ${doc.urgency}
+                        </span>
+                      </div>
+                      <div class="text-xs text-stone-600 mb-3">
+                        기록자: <b class="text-stone-950">${doc.sender}</b>
+                      </div>
+                      <p class="text-sm sm:text-[15px] text-stone-900 font-medium leading-relaxed m-0">
+                        ${doc.body}
+                      </p>
+                    </div>
+
+                    <!-- 손글씨 포스트잇 메모 -->
+                    <div class="sticky-note rounded-xl p-4">
+                      <div class="font-bold text-xs uppercase tracking-wider text-amber-950/75 mb-1">📌 식탁 위 메모 조각</div>
+                      <p class="m-0 font-pen text-2xl sm:text-[26px] leading-snug">${doc.note}</p>
+                    </div>
+
+                    <!-- 오늘의 수첩 목차 -->
+                    <div class="pt-2 border-t border-stone-300/80 text-xs space-y-1.5">
+                      <div class="font-extrabold text-stone-600">오늘의 수첩 체크리스트</div>
+                      ${dayData.docs.map((item, i) => `
+                        <div class="flex items-center gap-2 ${i === st.docIdx ? 'text-stone-950 font-extrabold' : i < st.docIdx ? 'text-stone-500 line-through' : 'text-stone-600'}">
+                          <span>${i < st.docIdx ? '☑' : i === st.docIdx ? '✎' : '☐'}</span>
+                          <span class="truncate">${item.title}</span>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+
+                  <!-- 오른쪽 페이지: 결정 기입 & 식구 반응 메모 -->
+                  <div class="xl:col-span-5 xl:border-l xl:border-dashed xl:border-stone-400 xl:pl-6 flex flex-col justify-between">
+                    <div>
+                      <div class="text-xs font-extrabold text-stone-700 uppercase tracking-wider mb-3">✎ 수첩에 행동 방침 기입하기</div>
+                      ${!st.docAnswered ? `
+                        <div class="space-y-2.5">
+                          ${doc.options.map((opt, idx) => `
+                            <button type="button" data-opt="${idx}" class="doc-opt w-full text-left p-3.5 rounded-xl bg-[#fbf8f1] hover:bg-amber-100/80 border-2 border-stone-300 hover:border-stone-900 transition shadow-sm">
+                              <div class="text-sm font-bold text-stone-950 leading-snug mb-1.5">${opt.label}</div>
+                              <span class="inline-block text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-stone-800 text-amber-300">${opt.tag}</span>
+                            </button>
+                          `).join('')}
+                        </div>
+                      ` : `
+                        <div class="space-y-2.5">
+                          <div class="inline-block px-2.5 py-0.5 rounded text-xs red-stamp mb-1">✔ 방침 기록 완료</div>
+                          ${st.lastReply.map(r => renderChatLine(r[0], r[1], true)).join('')}
+                        </div>
+                      `}
+                    </div>
+
+                    <div class="mt-5">
+                      ${st.docAnswered ? `
+                        <button id="btnNextDoc" type="button" class="w-full py-3.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-amber-300 font-extrabold text-sm shadow-lg">
+                          ${st.docIdx < dayData.docs.length - 1 ? '다음 페이지 넘기기 →' : '수첩 덮기 · 37칸 계단 지도 펼치기 →'}
+                        </button>
+                      ` : `
+                        <button id="btnShareWorkDilemma" type="button" class="w-full py-2.5 px-3 rounded-xl bg-[#e9dfca] hover:bg-[#dfd2b8] border border-stone-400 text-xs font-bold text-stone-800 transition">
+                          💬 이 상황 SNS에 물어보기 (질문 복사)
+                        </button>
+                      `}
+                      <div class="mt-3 text-right font-mono text-[11px] text-stone-500">
+                        작성자: ${st.name || '새 식구'} · 염색 공장 지하
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    app.querySelectorAll('.wtab-btn').forEach(btn => {
+      btn.onclick = () => {
+        st.workTab = btn.dataset.wtab;
+        renderWork();
+      };
+    });
+
+    const shareWorkBtn = document.getElementById('btnShareWorkDilemma');
+    if (shareWorkBtn) {
+      shareWorkBtn.onclick = () => {
+        const optsText = doc.options.map((o, i) => `${i + 1}) ${o.label}`).join('\n');
+        const txt = `[카코토피아 · 훔의 하루]\n"${doc.title}"\n${doc.body}\n\n당신이라면 어떻게 결정하시겠습니까?\n${optsText}\n👉 직접 플레이하기: https://posot-it.github.io/kakotopia-games/whom-day/`;
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showModal('질문 문구 복사 완료', 'SNS나 친구에게 붙여넣어 다른 사람들의 선택을 물어보세요!', txt);
+        } catch (e) {
+          showModal('공유 문구', '아래 문구를 복사해 공유해 주세요.', txt);
+        }
+        document.body.removeChild(ta);
+      };
+    }
+
+    app.querySelectorAll('.doc-opt').forEach(btn => {
+      btn.onclick = () => {
+        const opt = doc.options[+btn.dataset.opt];
+        st.stealth = Math.max(0, Math.min(100, st.stealth + (opt.eff.stealth || 0)));
+        st.bond = Math.max(0, st.bond + (opt.eff.bond || 0));
+        if (opt.eff.clue) addClue(opt.eff.clue);
+        st.docAnswered = true;
+        st.lastReply = [opt.reply];
+        if (opt.reply2) st.lastReply.push(opt.reply2);
+        saveState();
+        render();
+      };
+    });
+
+    const nextBtn = document.getElementById('btnNextDoc');
+    if (nextBtn) {
+      nextBtn.onclick = () => {
+        st.docAnswered = false;
+        st.workTab = 'doc';
+        st.lastReply = [];
+        if (st.docIdx < dayData.docs.length - 1) {
+          st.docIdx++;
+        } else {
+          st.step = 'board';
+          st.visitsLeft = 2;
+          st.visitedLocs = [];
+          st.activeLoc = null;
+          st.currentFloor = '지하 B2';
+          st.locAnswered = false;
+        }
+        saveState();
+        render();
+      };
+    }
+  }
+
+  // 3. Phase B: 37칸 지하 계단 & 지상 경계 구역 지도 렌더링
+  function renderBoard() {
+    stopRoadTimer();
+    const app = document.getElementById('app');
+    const activeData = st.activeLoc ? LOCATIONS.find(l => l.id === st.activeLoc) : null;
+    const scene = activeData ? activeData.dayText[st.day] : null;
+    const curFloorIdx = Math.max(0, LOCATIONS.findIndex(l => l.floorCode === st.currentFloor));
+    const markerTopPct = curFloorIdx * 20 + 4;
+
+    app.innerHTML = `
+      <div class="fade-in">
+        <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
+          <div>
+            <div class="text-xs font-bold text-sky-400 mb-1">PHASE B · 염색 공장 37칸 계단 & 지상 경계 지도</div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white">${st.day}일차 낮 · 은신처 & 경계 구역 이동</h2>
+            <p class="text-sm text-stone-400 mt-1">지도 위 구역 핀을 클릭하면 37칸 계단을 오르내리며 식구들과 대화할 수 있습니다.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="px-3.5 py-2 rounded-xl bg-stone-900 border border-stone-700 text-xs sm:text-sm">
+              현재 좌표: <b class="font-mono text-sky-400">${st.currentFloor}</b>
+            </div>
+            <div class="px-3.5 py-2 rounded-xl bg-amber-400/15 border border-amber-400/40 text-xs sm:text-sm">
+              이동 가능(AP): <b class="font-mono text-amber-300 text-base">${st.visitsLeft} / 2</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- 좌측 청사진 작전 지도 & 37칸 계단 단면도 -->
+          <div class="lg:col-span-6">
+            <div class="tactical-map rounded-3xl p-4 sm:p-5">
+              <div class="flex items-center justify-between px-3 py-2 mb-3 rounded-xl bg-slate-950/90 border border-slate-700/80 text-xs">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full border border-amber-300/70 text-amber-300 font-mono text-[11px] flex items-center justify-center">N</span>
+                  <span class="font-disp text-amber-300 tracking-wide text-sm">GRAY-ZONE · 은신처 단면 지도</span>
+                </div>
+                <span class="font-mono text-sky-300 text-[11px]">22번째 계단: 오른발</span>
+              </div>
+
+              <div class="flex gap-3 items-stretch">
+                <!-- 37칸 계단 통로 & 실시간 위치 마커 -->
+                <div class="w-12 sm:w-14 stair-shaft bg-slate-950/90 border border-slate-700/80 rounded-2xl relative shrink-0 py-2">
+                  <div class="absolute left-1 right-1 h-[15%] rounded-xl bg-amber-300 border-2 border-slate-950 shadow-[0_0_15px_rgba(255,216,74,0.55)] flex flex-col items-center justify-center transition-all duration-500 ease-out"
+                       style="top: ${markerTopPct}%;">
+                    <span class="text-[9px] font-mono font-extrabold text-slate-950 leading-none text-center">${st.currentFloor}</span>
+                    <span class="text-[8px] font-bold text-slate-800 leading-none mt-0.5">현위치</span>
+                  </div>
+                </div>
+
+                <!-- 5개 구역 지도 핀 카드 -->
+                <div class="flex-1 space-y-2.5">
+                  ${LOCATIONS.map(loc => {
+                    const visited = st.visitedLocs.includes(loc.id);
+                    const isCur = st.activeLoc === loc.id;
+                    const isHere = st.currentFloor === loc.floorCode;
+                    return `
+                      <button type="button" data-loc="${loc.id}" ${visited && !isCur ? 'disabled' : ''}
+                        class="loc-btn zone-card w-full text-left p-3 sm:p-3.5 rounded-2xl border-2 relative overflow-hidden ${
+                          isCur ? 'border-amber-300 bg-amber-400/15 shadow-lg' :
+                          visited ? 'border-slate-800 bg-slate-950/50 opacity-50 cursor-not-allowed' :
+                          'border-slate-700/90 bg-[#182336]/90 hover:border-sky-400'
+                        }">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                          <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-slate-950 font-mono text-[11px] font-extrabold ${isHere ? 'text-amber-300 border border-amber-400/50' : 'text-sky-400'}">
+                              ${loc.floorCode}
+                            </span>
+                            <span class="text-sm sm:text-base font-bold text-white">${loc.zoneIcon} ${loc.title}</span>
+                          </div>
+                          ${visited ? '<span class="text-[11px] font-bold text-slate-400">탐색 완료</span>' :
+                            isCur ? '<span class="text-[11px] font-bold text-amber-300">📍 대화중</span>' :
+                            '<span class="text-[11px] font-bold text-emerald-400">핀 선택</span>'}
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 mt-2">
+                          <span class="text-[11px] text-slate-400">${loc.zoneTag}</span>
+                          <div class="flex flex-wrap items-center gap-1">
+                            ${loc.badges.map(bk => {
+                              const ch = CHARS[bk];
+                              return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold text-white shadow-sm" style="background:${ch.col}cc">
+                                ${ch.name}
+                              </span>`;
+                            }).join('')}
+                          </div>
+                        </div>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <!-- 지도 하단 축척 & 하수관 표시 -->
+              <div class="mt-3 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400 font-mono px-2">
+                <span>폐염색 공장 하수관 · 0m ━━ 50m</span>
+                <span>잔여 이동: ${st.visitsLeft}회</span>
+              </div>
+
+              ${st.visitsLeft === 0 && !st.activeLoc ? `
+                <button id="btnEndBoard" type="button" class="w-full py-4 mt-4 rounded-2xl bg-amber-300 hover:bg-amber-200 text-slate-950 font-extrabold text-sm shadow-lg">
+                  ${st.day < 3 ? `${st.day + 1}일차 새벽 수첩 펼치기 →` : '외곽 도로 C 판정 이송 차단 작전 출발 →'}
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          <!-- 우측 현장 수첩 기록 & 대화 스테이지 -->
+          <div class="lg:col-span-6">
+            ${!activeData ? `
+              <div class="notebook-sheet h-full min-h-[360px] rounded-3xl p-6 flex flex-col items-center justify-center text-center">
+                <div class="text-5xl mb-3">🧭</div>
+                <h3 class="text-lg font-extrabold text-stone-950 mb-1.5">지도에서 이동할 구역 핀을 누르세요</h3>
+                <p class="text-sm text-stone-700 max-w-sm leading-relaxed">
+                  왼쪽 작전 지도에서 원하는 층을 누르면 37칸 계단(22번째는 오른발!)을 통해 이동하여 식구들과 대화하고 수첩에 기록을 남길 수 있습니다.
+                  ${st.visitsLeft === 0 ? '<br><b class="text-red-700 mt-3 block">오늘의 이동 횟수를 모두 사용했습니다. 왼쪽 지도 하단 버튼을 눌러 다음 일정으로 넘어가세요.</b>' : ''}
+                </p>
+              </div>
+            ` : `
+              <div class="notebook-sheet rounded-3xl overflow-hidden fade-in">
+                <div class="p-5 sm:p-6 notebook-margin">
+                  <div class="flex items-center justify-between text-xs font-mono font-bold text-amber-900 mb-1">
+                    <span>📍 ${activeData.floor}</span>
+                    <span>${activeData.zoneTag}</span>
+                  </div>
+                  <h3 class="text-xl font-extrabold text-stone-950 mb-1">${activeData.zoneIcon} ${activeData.title}</h3>
+                  <p class="text-xs text-stone-700 pb-4 mb-4 border-b border-stone-300 leading-relaxed">${activeData.desc}</p>
+
+                  <div class="space-y-3 mb-5">
+                    ${scene.talk.map(t => renderChatLine(t[0], t[1], true)).join('')}
+                  </div>
+
+                  ${!st.locAnswered ? `
+                    <div class="space-y-2 pt-3 border-t border-stone-300">
+                      ${scene.choices.map((ch, idx) => `
+                        <button type="button" data-lch="${idx}" class="loc-ch w-full text-left p-3.5 rounded-xl bg-[#fbf8f1] hover:bg-amber-100/80 border-2 border-stone-300 hover:border-stone-900 text-sm font-bold text-stone-950 transition">
+                          ${ch.label}
+                        </button>
+                      `).join('')}
+                    </div>
+                  ` : `
+                    <div class="pt-3 border-t border-stone-300 space-y-3">
+                      ${renderChatLine(st.locResult[0], st.locResult[1], true)}
+                      <button id="btnLeaveLoc" type="button" class="w-full py-3.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-amber-300 font-extrabold text-sm">
+                        ${st.visitsLeft > 0 ? '지도로 돌아가기 (다른 구역 핀 선택)' : (st.day < 3 ? `${st.day + 1}일차 새벽 수첩 펼치기 →` : '외곽 도로 C 판정 이송 차단 작전 출발 →')}
+                      </button>
+                    </div>
+                  `}
+                </div>
+              </div>
+            `}
+          </div>
+        </div>
+      </div>
+    `;
+
+    app.querySelectorAll('.loc-btn').forEach(btn => {
+      btn.onclick = () => {
+        if (st.activeLoc || st.visitsLeft <= 0) return;
+        const target = LOCATIONS.find(l => l.id === btn.dataset.loc);
+        st.activeLoc = target.id;
+        st.currentFloor = target.floorCode;
+        st.locAnswered = false;
+        st.locResult = null;
+        saveState();
+        render();
+      };
+    });
+
+    app.querySelectorAll('.loc-ch').forEach(btn => {
+      btn.onclick = () => {
+        const ch = scene.choices[+btn.dataset.lch];
+        st.stealth = Math.max(0, Math.min(100, st.stealth + (ch.eff.stealth || 0)));
+        st.bond = Math.max(0, st.bond + (ch.eff.bond || 0));
+        if (ch.eff.clue) {
+          addClue(ch.eff.clue);
+        }
+        st.visitsLeft--;
+        st.visitedLocs.push(st.activeLoc);
+        st.locAnswered = true;
+        st.locResult = ch.res;
+        saveState();
+        render();
+      };
+    });
+
+    const leaveBtn = document.getElementById('btnLeaveLoc');
+    if (leaveBtn) {
+      leaveBtn.onclick = () => {
+        st.activeLoc = null;
+        st.locAnswered = false;
+        if (st.visitsLeft <= 0) {
+          proceedAfterBoard();
+        } else {
+          saveState();
+          render();
+        }
+      };
+    }
+
+    const endBoardBtn = document.getElementById('btnEndBoard');
+    if (endBoardBtn) {
+      endBoardBtn.onclick = proceedAfterBoard;
+    }
+  }
+
+  function proceedAfterBoard() {
+    if (st.day < 3) {
+      st.day++;
+      st.step = 'work';
+      st.docIdx = 0;
+      st.docAnswered = false;
+      st.lastReply = [];
+    } else {
+      st.step = 'road';
+      st.roadTime = 180;
+      st.roadPaused = false;
+      st.roadSpeed = 1;
+      st.roadIdx = 0;
+      st.roadLogs = [];
+    }
+    saveState();
+    render();
+  }
+
+  // 4. Phase C: 외곽 도로 야간 작전 지도 & 스톱워치 (180초 제한 시간 미션)
+  function renderRoad() {
+    const app = document.getElementById('app');
+    const task = ROAD_TASKS[st.roadIdx];
+    const mins = String(Math.floor(st.roadTime / 60)).padStart(2, '0');
+    const secs = String(st.roadTime % 60).padStart(2, '0');
+    const isDanger = st.roadTime <= 45;
+
+    app.innerHTML = `
+      <div class="fade-in">
+        <!-- 야간 작전 지도 & 스톱워치 배너 -->
+        <div class="tactical-map border-2 ${isDanger ? 'border-red-500' : 'border-sky-400/60 frost-pulse'} rounded-2xl p-4 sm:p-5 mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-2 text-xs font-bold text-sky-300 mb-1">
+                <span>❄️ PHASE C · 외곽 도로 야간 차단 지도 (SECTOR-09)</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-bold text-white">군 수색대 합류 전 남은 작전 시간</h2>
+              <p class="text-xs text-slate-300 mt-0.5">한겨울의 서리 봉쇄 아래 다섯 명의 아이들을 구출하고 흔적을 지우세요.</p>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="px-4 py-2 rounded-xl bg-slate-950/90 border-2 border-slate-700 text-center shadow-inner">
+                <div class="text-[10px] text-amber-300 font-mono font-bold">STOPWATCH</div>
+                <div id="roadClock" class="font-mono text-3xl sm:text-4xl font-extrabold ${isDanger ? 'text-red-400' : 'text-sky-300'}">
+                  ${mins}:${secs}
+                </div>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <button id="btnPauseRoad" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white border border-slate-600">
+                  ${st.roadPaused ? '▶ 재개' : '⏸ 일시정지'}
+                </button>
+                <button id="btnSpeedRoad" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono font-bold text-amber-300 border border-slate-600">
+                  ${st.roadSpeed === 1 ? '1x 속도' : '2x 배속'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- 현재 현장 작전 지도 카드 -->
+          <div class="lg:col-span-7">
+            ${task ? `
+              <div class="tactical-map rounded-2xl p-5 sm:p-6">
+                <div class="flex items-center justify-between text-xs font-mono font-bold text-sky-300 mb-2">
+                  <span>📍 매복 구간 ${st.roadIdx + 1} / ${ROAD_TASKS.length}</span>
+                  <span>기밀 명단 ${st.clues.length} / 5개</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">${task.title}</h3>
+                <p class="text-sm text-slate-200 leading-relaxed mb-5 bg-slate-950/75 p-4 rounded-xl border border-slate-800">
+                  ${task.desc}
+                </p>
+
+                <div class="space-y-3">
+                  ${task.options.map((opt, idx) => `
+                    <button type="button" data-ropt="${idx}" class="road-opt w-full text-left p-4 rounded-xl bg-[#19253a] hover:bg-[#22334f] border border-slate-700 hover:border-sky-300 transition">
+                      <div class="text-sm sm:text-base font-bold text-white mb-1">${opt.label}</div>
+                      <div class="text-xs font-mono text-sky-300">소모 시간: -${opt.cost}초</div>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- 우측 현장 수첩 기록 & 기밀 명단철 -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="notebook-sheet rounded-2xl p-4 sm:p-5">
+              <div class="text-xs font-extrabold text-stone-800 mb-2">✎ 현장 상황 수첩 기록</div>
+              <div class="space-y-2 max-h-52 overflow-y-auto text-xs text-stone-900">
+                ${st.roadLogs.length === 0 ? '<p class="text-stone-600 italic font-medium m-0">한겨울: "헤드라이트 불빛 들어왔어. 이제 시작할게."</p>' :
+                  st.roadLogs.map(l => `<div class="p-2.5 rounded-lg paper-slip border-l-4 border-l-sky-700 font-medium">${l}</div>`).join('')}
+              </div>
+            </div>
+
+            <div class="notebook-sheet rounded-2xl p-4 sm:p-5">
+              <div class="text-xs font-extrabold text-amber-900 mb-2">🗂 확보한 기밀 명단 (${st.clues.length}/5)</div>
+              <div class="space-y-1.5">
+                ${CLUES.map(c => {
+                  const has = st.clues.includes(c.id);
+                  return `
+                    <div class="p-2 rounded-lg text-xs border ${has ? 'paper-slip border-amber-600 text-stone-950' : 'bg-stone-200/70 border-stone-300 text-stone-500'}">
+                      <b>${has ? '✔ ' + c.title : '🔒 미확인 기밀 명단'}</b>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    startRoadTimer();
+
+    document.getElementById('btnPauseRoad').onclick = () => {
+      st.roadPaused = !st.roadPaused;
+      renderRoad();
+    };
+    document.getElementById('btnSpeedRoad').onclick = () => {
+      st.roadSpeed = st.roadSpeed === 1 ? 2 : 1;
+      renderRoad();
+    };
+
+    app.querySelectorAll('.road-opt').forEach(btn => {
+      btn.onclick = () => {
+        const opt = task.options[+btn.dataset.ropt];
+        st.roadTime = Math.max(0, st.roadTime - opt.cost);
+        st.stealth = Math.max(0, Math.min(100, st.stealth + (opt.stealth || 0)));
+        st.bond = Math.max(0, st.bond + (opt.bond || 0));
+        if (task.rewardClue) addClue(task.rewardClue);
+        st.roadLogs.push(opt.log);
+        st.roadIdx++;
+
+        if (st.roadTime <= 0 || st.roadIdx >= ROAD_TASKS.length) {
+          finishRoadMission();
+        } else {
+          saveState();
+          renderRoad();
+        }
+      };
+    });
+  }
+
+  function startRoadTimer() {
+    stopRoadTimer();
+    timerInterval = setInterval(() => {
+      if (st.step !== 'road' || st.roadPaused) return;
+      st.roadTime = Math.max(0, st.roadTime - st.roadSpeed);
+      const clockEl = document.getElementById('roadClock');
+      if (clockEl) {
+        const m = String(Math.floor(st.roadTime / 60)).padStart(2, '0');
+        const s = String(st.roadTime % 60).padStart(2, '0');
+        clockEl.textContent = `${m}:${s}`;
+        if (st.roadTime <= 45) clockEl.className = 'font-mono text-3xl sm:text-4xl font-extrabold text-red-400';
+      }
+      if (st.roadTime <= 0) {
+        stopRoadTimer();
+        st.roadLogs.push('⚠️ 180초 제한 시간 초과! 군 수색대의 사이렌 소리가 가까워지는 가운데 간신히 골목으로 철수했습니다.');
+        finishRoadMission();
+      }
+    }, 1000);
+  }
+
+  function finishRoadMission() {
+    stopRoadTimer();
+    // 결말 판정 로직 (3종 분기)
+    let eid = 'table';
+    if (st.clues.length >= 4 && st.stealth >= 65) {
+      eid = 'architect';
+    } else if (st.visitedLocs.includes('bakery') && st.visitedLocs.includes('clinic') && st.bond >= 7) {
+      eid = 'bridge';
+    } else if (st.stealth >= 75 && st.stealth > st.bond * 8) {
+      eid = 'architect';
+    } else {
+      eid = 'table';
+    }
+    st.endingId = eid;
+    st.step = 'ending';
+    unlockEnding(eid);
+    try {
+      const u = new URL(window.location.href);
+      u.searchParams.set('end', eid);
+      if (st.name) u.searchParams.set('name', st.name);
+      window.history.replaceState({}, '', u.toString());
+    } catch (e) {}
+    saveState();
+    render();
+  }
+
+  // 5. 결말 3종 & 수첩 도감 렌더링
+  function renderEnding() {
+    stopRoadTimer();
+    const end = ENDINGS.find(e => e.id === st.endingId) || ENDINGS[0];
+    const unlocked = getUnlockedEndings();
+    const app = document.getElementById('app');
+
+    const sharedCompareHtml = st.sharedFrom && st.sharedFrom.end && st.sharedFrom.end !== end.id ? (() => {
+      const fe = ENDINGS.find(e => e.id === st.sharedFrom.end);
+      if (!fe) return '';
+      return `
+        <div class="sticky-note rounded-2xl p-4 mb-5">
+          <div class="text-xs font-bold text-amber-900 mb-1">💞 다른 식구와의 결말 비교</div>
+          <p class="text-sm font-extrabold text-stone-950 m-0">
+            ${st.sharedFrom.name || '친구'}(<span class="text-red-700">${fe.title}</span>) vs ${st.name || '나'}(<span class="text-emerald-800">${end.title}</span>)
+          </p>
+        </div>
+      `;
+    })() : '';
+
+    app.innerHTML = `
+      <div class="max-w-3xl mx-auto fade-in space-y-6">
+        ${sharedCompareHtml}
+
+        <!-- 수첩 마지막 장 결말 기록 -->
+        <div class="notebook-sheet rounded-3xl overflow-hidden">
+          <div class="flex">
+            <div class="w-8 sm:w-11 bg-[#e5dac3] border-r border-stone-300 binder-dots shrink-0"></div>
+            <div class="flex-1 p-6 sm:p-8 notebook-margin">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="inline-block px-3 py-1 rounded-full bg-stone-900 text-amber-300 text-xs font-bold">
+                  ${end.badge}
+                </span>
+                <span class="px-2.5 py-0.5 text-xs rounded red-stamp">기록 완료</span>
+              </div>
+              <h2 class="font-disp text-3xl sm:text-5xl text-stone-950 mb-2">${end.title}</h2>
+              <p class="text-base sm:text-lg text-amber-900 font-bold mb-5">${end.sub}</p>
+
+              <div class="paper-slip rounded-2xl p-5 text-sm sm:text-base text-stone-900 font-medium leading-relaxed mb-5">
+                ${end.desc}
+              </div>
+
+              <div class="sticky-note rounded-xl p-4 mb-6">
+                <p class="font-pen text-2xl sm:text-3xl m-0">${end.quote}</p>
+              </div>
+
+              ${st.clues.length >= 5 ? `
+                <div class="bg-sky-950 text-sky-100 border-2 border-sky-500 rounded-2xl p-4 sm:p-5 mb-6 shadow-md">
+                  <div class="text-xs font-bold text-amber-300 mb-1">🔓 기밀 명단 5/5 완전 해독 · 16년 전 언덕 위 보육원의 진실</div>
+                  <p class="text-xs sm:text-sm leading-relaxed m-0">
+                    모든 기밀 명단을 맞춘 당신은 16년 전 불탄 보육원 기록 조각과 보라색 밀랍 편지의 발신처를 연결했습니다. 어린 시절 한겨울과 크로우가 살아남았던 그날 밤 이후, 두 사람이 왜 서로 다른 방식으로 등급표 없는 세상을 만들려 했는지 그 퍼즐이 하나로 맞춰집니다.
+                  </p>
+                </div>
+              ` : ''}
+
+              <!-- 최종 스탯 요약 -->
+              <div class="grid grid-cols-3 gap-3 text-center mb-6">
+                <div class="paper-slip rounded-xl p-3">
+                  <div class="text-xs font-bold text-stone-600">은신처 보안</div>
+                  <div class="font-mono text-2xl font-extrabold text-sky-800 mt-0.5">${st.stealth}점</div>
+                </div>
+                <div class="paper-slip rounded-xl p-3">
+                  <div class="text-xs font-bold text-stone-600">식탁의 온기</div>
+                  <div class="font-mono text-2xl font-extrabold text-emerald-800 mt-0.5">${st.bond}</div>
+                </div>
+                <div class="paper-slip rounded-xl p-3">
+                  <div class="text-xs font-bold text-stone-600">기밀 명단 수집</div>
+                  <div class="font-mono text-2xl font-extrabold text-amber-800 mt-0.5">${st.clues.length} / 5</div>
+                </div>
+              </div>
+
+              <!-- 액션 버튼 -->
+              <div class="flex flex-wrap gap-3">
+                <button id="btnSaveCard" type="button" class="flex-1 min-w-[180px] py-3.5 px-4 rounded-xl bg-stone-900 hover:bg-stone-800 text-amber-300 font-extrabold text-sm shadow">
+                  📸 결과 카드 이미지 저장
+                </button>
+                <button id="btnCopyShare" type="button" class="flex-1 min-w-[180px] py-3.5 px-4 rounded-xl bg-amber-300 hover:bg-amber-200 text-stone-950 font-extrabold text-sm border border-amber-500">
+                  🔗 결과 문구 복사
+                </button>
+                <button id="btnRestart" type="button" class="py-3.5 px-5 rounded-xl bg-[#fbf8f1] hover:bg-white text-stone-900 font-bold text-sm border border-stone-400">
+                  🔄 다시 플레이
+                </button>
+              </div>
+              <div id="imgPreviewBox" class="mt-4"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 원작 세계관 연결 섹션 -->
+        <div class="tactical-map rounded-2xl p-5 sm:p-6">
+          <div class="text-xs font-bold text-amber-300 mb-1">📖 카코토피아 1~4편 인터랙티브 세계관 완결</div>
+          <h3 class="text-lg font-bold text-white mb-2">이제 당신은 이 도시의 양면(유니밋과 훔)을 모두 보았습니다</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">${end.novelHook}</p>
+          <div class="flex flex-wrap gap-2.5 text-xs">
+            <a href="${TEST_URL}" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-bold">
+              1편: 9대 성향 테스트
+            </a>
+            <a href="${CTRL_URL}" class="px-3.5 py-2 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 border border-blue-400/40 text-blue-200 font-bold">
+              2편: 관제실 수습 3주
+            </a>
+            <a href="${UNIMIT_URL}" class="px-3.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 font-bold">
+              3편: 유니밋의 하루
+            </a>
+          </div>
+        </div>
+
+        <!-- 결말 수집 도감 (3종) -->
+        <div class="bg-[#161a22] border border-stone-800 rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-bold text-white">📚 훔의 하루 결말 도감</h3>
+            <span class="font-mono text-sm font-bold text-amber-300">${unlocked.length} / 3 수집</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            ${ENDINGS.map(item => {
+              const isGot = unlocked.includes(item.id);
+              return `
+                <div class="p-4 rounded-xl border ${isGot ? 'bg-amber-400/10 border-amber-400/50' : 'bg-stone-950/60 border-stone-800 opacity-60'}">
+                  <div class="text-xs font-bold ${isGot ? 'text-amber-300' : 'text-stone-500'} mb-1">
+                    ${isGot ? '✔ 해금 완료' : '🔒 미해금 결말'}
+                  </div>
+                  <div class="font-bold text-white text-base mb-1">${isGot ? item.title : '???'}</div>
+                  <p class="text-xs text-stone-400 m-0">${isGot ? item.sub : '다른 조율과 구역 탐색 조합으로 열립니다.'}</p>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <div class="mt-5 pt-4 border-t border-stone-800 flex flex-wrap gap-3 justify-between text-xs">
+            <a href="${UNIMIT_URL}" class="px-4 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 font-bold">← 3편: 유니밋의 하루</a>
+            <a href="${HOME_URL}" class="px-4 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-amber-300 font-bold">카코토피아 게임 전체 목록 →</a>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('btnRestart').onclick = () => {
+      const prevName = st.name;
+      const prevAlign = st.align;
+      const prevEnd = st.endingId;
+      st = defaultState();
+      st.name = prevName;
+      st.align = prevAlign;
+      st.sharedFrom = { end: prevEnd, name: prevName };
+      saveState();
+      render();
+    };
+
+    document.getElementById('btnCopyShare').onclick = () => {
+      let shareUrl = 'https://posot-it.github.io/kakotopia-games/whom-day/';
+      try {
+        const u = new URL(window.location.href);
+        u.searchParams.set('end', end.id);
+        if (st.name) u.searchParams.set('name', st.name);
+        shareUrl = u.toString();
+      } catch (e) {}
+
+      const txt = `[카코토피아 · 훔의 하루] ${st.name} 식구의 결말은 "${end.title}" (은신처 보안 ${st.stealth}점 · 식탁의 온기 ${st.bond} · 기밀 명단 ${st.clues.length}/5)! 너는 어떤 결말을 맞을까? 👉 ${shareUrl}`;
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showModal('고유 링크 & 결과 복사 완료', '친구에게 공유하면 결말을 서로 비교할 수 있습니다!', txt);
+      } catch (e) {
+        showModal('결과 공유 문구', '아래 문구를 복사해 공유해 주세요.', txt);
+      }
+      document.body.removeChild(ta);
+    };
+
+    document.getElementById('btnSaveCard').onclick = () => generateResultImage(end);
+  }
+
+  // Canvas 결과 이미지 생성 (수첩 종이 + 야간 지도 느낌)
+  async function generateResultImage(end) {
+    try {
+      await Promise.all([
+        document.fonts.load('72px "Black Han Sans"'),
+        document.fonts.load('bold 28px "IBM Plex Sans KR"'),
+        document.fonts.load('44px "Nanum Pen Script"')
+      ]);
+    } catch (e) {}
+
+    const W = 1080, H = 1350;
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const c = cv.getContext('2d');
+
+    // 수첩 종이 배경
+    c.fillStyle = '#f5efe2';
+    c.fillRect(0, 0, W, H);
+
+    // 줄노트 가로선
+    c.strokeStyle = 'rgba(130, 114, 92, 0.22)';
+    c.lineWidth = 2;
+    for (let y = 120; y < H - 80; y += 44) {
+      c.beginPath(); c.moveTo(60, y); c.lineTo(W - 60, y); c.stroke();
+    }
+    // 왼쪽 빨간 여백선
+    c.strokeStyle = 'rgba(200, 30, 30, 0.35)';
+    c.lineWidth = 3;
+    c.beginPath(); c.moveTo(86, 60); c.lineTo(86, H - 60); c.stroke();
+
+    c.fillStyle = '#92400e';
+    c.font = 'bold 30px "IBM Plex Sans KR", sans-serif';
+    c.fillText('☾ 카코토피아 · 훔의 하루 현장 수첩', 120, 115);
+
+    c.fillStyle = '#57534e';
+    c.font = '28px "IBM Plex Sans KR", sans-serif';
+    c.fillText(`지하 37칸 계단 아래 식구: ${st.name || '새 식구'} · ${end.badge}`, 120, 165);
+
+    c.fillStyle = '#1c1917';
+    c.font = '86px "Black Han Sans", sans-serif';
+    c.fillText(end.title, 120, 280);
+
+    c.fillStyle = '#44403c';
+    c.font = '32px "IBM Plex Sans KR", sans-serif';
+    c.fillText(end.sub, 120, 340);
+
+    // 스탯 박스 3개
+    const stats = [
+      ['은신처 보안', st.stealth + '점', '#0369a1'],
+      ['식탁의 온기', String(st.bond), '#047857'],
+      ['기밀 명단 수집', `${st.clues.length} / 5`, '#b45309']
+    ];
+    stats.forEach(([lb, vl, col], idx) => {
+      const bx = 120 + idx * 296;
+      c.fillStyle = '#fbf8f1';
+      c.strokeStyle = '#a8a29e';
+      c.lineWidth = 2;
+      c.beginPath();
+      c.roundRect(bx, 400, 276, 160, 18);
+      c.fill();
+      c.stroke();
+
+      c.fillStyle = '#57534e';
+      c.font = 'bold 24px "IBM Plex Sans KR", sans-serif';
+      c.fillText(lb, bx + 24, 450);
+
+      c.fillStyle = col;
+      c.font = '56px "Black Han Sans", sans-serif';
+      c.fillText(vl, bx + 24, 522);
+    });
+
+    // 포스트잇 인용구 박스
+    c.fillStyle = '#fff185';
+    c.beginPath();
+    c.roundRect(120, 620, 840, 200, 16);
+    c.fill();
+
+    c.fillStyle = '#282310';
+    c.font = '46px "Nanum Pen Script", cursive';
+    c.fillText(end.quote, 155, 735);
+
+    c.fillStyle = '#78716c';
+    c.font = '26px "IBM Plex Sans KR", sans-serif';
+    c.fillText('훔의 하루 · 웹소설 『카코토피아 · 리벤지』 세계관 게임', 120, H - 65);
+
+    const url = cv.toDataURL('image/png');
+    document.getElementById('imgPreviewBox').innerHTML = `
+      <img src="${url}" alt="결과 카드 이미지" class="w-full rounded-2xl border border-stone-400 shadow-lg mt-2">
+      <p class="text-xs text-stone-600 text-center mt-2">자동 다운로드가 시작되었습니다. 모바일에서는 이미지를 길게 눌러 저장할 수 있습니다.</p>
+    `;
+    const a = document.createElement('a');
+    a.download = `훔의-하루-${end.title}.png`;
+    a.href = url;
+    a.click();
+  }
+
+  // 메인 렌더링 디스패처
+  function render() {
+    updateTopBar();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (st.step === 'intro') renderIntro();
+    else if (st.step === 'work') renderWork();
+    else if (st.step === 'board') renderBoard();
+    else if (st.step === 'road') renderRoad();
+    else if (st.step === 'ending') renderEnding();
+  }
+
+  document.getElementById('btnResetTop').onclick = () => {
+    st = defaultState();
+    saveState();
+    render();
+  };
+
+  // 초기화
+  st = loadState();
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const pAlign = params.get('align');
+    const pName = params.get('name');
+    const pEnd = params.get('end');
+    if (pAlign && ALIGN_META[pAlign]) {
+      st.align = pAlign;
+      if (pName && !st.name) st.name = pName;
+      st.step = 'intro';
+    } else if (pEnd && ENDINGS.some(e => e.id === pEnd)) {
+      st.sharedFrom = { end: pEnd, name: pName || '' };
+      st.step = 'intro';
+    }
+  } catch (e) {}
+  render();
+})();
+</script>
+</body>
+</html>
