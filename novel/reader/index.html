@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>카코토피아 · 리벤지 (KAKOTOPIA · REVENGE) — 기록철 메인 허브</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="tw.css">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -282,6 +282,13 @@
         <!-- ====================================================================
              [A] 강현수 시점 뷰 (기본 표지 · 서문 · 제1부 & 제2부 전체 권별 목차)
              ==================================================================== -->
+        <!-- 이어 읽기 (마지막으로 연 권) -->
+        <a id="continueBox" href="#" class="hidden mb-6 p-4 rounded-lg border flex flex-wrap items-center justify-between gap-2 no-underline"
+           style="border-color: var(--seal-red); background-color: var(--seal-red-soft); color: var(--ink-main);">
+          <span class="text-sm"><span class="mono text-[11px] font-bold mr-2" style="color: var(--seal-red);">이어 읽기</span><b id="continueLabel"></b></span>
+          <span class="mono text-xs font-semibold" style="color: var(--seal-red);">펼치기 →</span>
+        </a>
+
         <div id="viewHyunsoo">
           <!-- 책 표지 & 작품 개요(서문) -->
           <section class="pb-7 border-b" style="border-color: var(--paper-edge);">
@@ -611,6 +618,20 @@
       updateHistoryBadge();
     }
 
+    function renderContinue() {
+      try {
+        const last = JSON.parse(localStorage.getItem("kakotopia_last_read") || "null");
+        const box = document.getElementById("continueBox");
+        if (!last || !last.href || !box) return;
+        const ch = CHAPTERS.find(c => c.code === last.code);
+        const title = last.title || (ch ? ch.title : "");
+        document.getElementById("continueLabel").textContent = `${last.code} 「${title}」 · ${last.view}`;
+        box.href = last.href;
+        box.classList.remove("hidden");
+        box.style.display = "flex";
+      } catch (e) {}
+    }
+
     function updateHistoryBadge() {
       const history = loadReadHistory();
       const count = Object.keys(history).length;
@@ -856,8 +877,12 @@
 
     document.getElementById("btnHistoryReset").addEventListener("click", () => {
       saveReadHistory({});
+      try { localStorage.removeItem("kakotopia_last_read"); } catch (e) {}
+      document.getElementById("continueBox").classList.add("hidden");
+      document.getElementById("continueBox").style.display = "";
       updateHistoryBadge();
       renderChapterLists();
+      renderContinue();
       openHistoryModal();
     });
 
@@ -880,6 +905,7 @@
       setPerspective("hyunsoo");
       updateHistoryBadge();
       renderChapterLists();
+      renderContinue();
     });
   </script>
 </body>

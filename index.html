@@ -54,6 +54,10 @@ section.box>p{margin:0 0 16px;color:#b9c1d4;font-size:15px}
 .link-note{margin-top:14px;background:#141a26;border-left:4px solid #5fa3cf;border-radius:0 12px 12px 0;padding:12px 16px;font-size:14px;color:#c3cadb}
 .link-note b{color:#fff}
 .result{margin-top:14px;font-size:14px;color:#c3cadb}
+.save{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.save button{font:700 15px "IBM Plex Sans KR",sans-serif;padding:10px 18px;border-radius:12px;border:0;background:#ffd84a;color:#141414;cursor:pointer}
+.save button:hover{filter:brightness(1.05)}.save span{font-size:13px;color:#7e889c}
+#cardPreview img{display:block;max-width:320px;width:100%;margin-top:14px;border-radius:12px;border:1px solid #29303f}
 footer{margin-top:40px;font-size:13px;color:#7e889c}
 @media (prefers-reduced-motion:reduce){a.card{transition:none}}
 </style>
@@ -73,12 +77,14 @@ footer{margin-top:40px;font-size:13px;color:#7e889c}
 
 <section class="box" id="codex">
 <h2>기록철 · 결말 도감</h2>
-<p>네 게임에서 만난 결말이 여기에 모여요. 아직 못 본 결말은 제목이 가려져 있어요.</p>
+<p>네 게임과 연애 시뮬에서 만난 결말이 여기에 모여요. 아직 못 본 결말은 제목이 가려져 있어요.</p>
 <div id="total"></div>
 <div class="meter"><i id="meter" style="width:0"></i></div>
 <div class="codex" id="codexList"></div>
 <div class="link-note"><b>같은 밤의 두 얼굴.</b> 「유니밋의 하루」의 "정리 대상 12명"과 「훔의 하루」의 "C 판정 이송 트럭"은 같은 사건이에요. 한쪽에서 본 결말이 다른 쪽 첫 장면과 시작 보너스를 바꿔요.</div>
 <div class="result" id="alignResult"></div>
+<div class="save"><button type="button" id="btnCard">📸 내 기록철 카드 저장</button><span>내 성향과 모은 결말을 이미지 한 장으로 만들어요.</span></div>
+<div id="cardPreview"></div>
 </section>
 
 <section class="box">
@@ -86,7 +92,7 @@ footer{margin-top:40px;font-size:13px;color:#7e889c}
 <p>게임 속 사람들의 원래 이야기예요.</p>
 <div class="cards" style="margin-top:0">
  <a class="card" href="novel/reader/"><small>웹소설 리더 · 강현수 / 채선우 시점</small><h2>카코토피아 · 리벤지</h2><p>제1부와 제2부 기록철. 같은 권을 강현수와 채선우, 두 시점으로 번갈아 읽을 수 있어요.</p><span class="chip" id="readChip"></span></a>
- <a class="card" href="novel/d-sim/"><small>비주얼 노벨 · 결말 열 개</small><h2>경계선 위의 연애</h2><p>회색 경계구역 심야 찻집 〈여백〉에서, 한 사람과 천천히 경계를 허무는 열나흘.</p></a>
+ <a class="card" href="novel/d-sim/" data-game="d-sim"><small>비주얼 노벨 · 결말 열 개</small><h2>경계선 위의 연애</h2><p>회색 경계구역 심야 찻집 〈여백〉에서, 한 사람과 천천히 경계를 허무는 열나흘.</p><span class="chip" data-chip></span></a>
 </div>
 </section>
 
@@ -115,10 +121,44 @@ footer{margin-top:40px;font-size:13px;color:#7e889c}
     const recs=K.recommend(al.side);
     document.getElementById('alignResult').innerHTML='🔖 '+(al.name?esc(al.name)+'의 ':'내 ')+'성향은 <b>'+(KO[al.align]||'')+'</b>. 다음 추천: '+recs.map(r=>'<a style="color:#ffd84a" href="'+r.url+'">'+esc(r.title)+'</a>').join(', ');
   } else { hc.textContent='먼저 해 보면 다른 게임에 성향이 이어져요'; }
+
+  // 내 기록철 카드 (1080 x 1350 이미지)
+  document.getElementById('btnCard').addEventListener('click',async()=>{
+    try{await document.fonts.load('64px "Black Han Sans"');await document.fonts.load('700 30px "IBM Plex Sans KR"')}catch(e){}
+    const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+    const D='"Black Han Sans", sans-serif',T='"IBM Plex Sans KR", sans-serif';
+    c.fillStyle='#0d1018';c.fillRect(0,0,W,H);
+    c.strokeStyle='#2d3550';c.lineWidth=2;let sd=11;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+    for(let i=0;i<120;i++){const x=r()*W,y=r()*H;c.beginPath();c.moveTo(x,y);c.lineTo(x-10,y+32);c.stroke()}
+    c.fillStyle='#ffd84a';c.font='700 30px '+T;c.fillText('웹소설 『카코토피아』 세계관',90,140);
+    c.fillStyle='#f1f2f6';c.font='92px '+D;c.fillText((al&&al.name?al.name+'의':'나의'),90,250);
+    c.fillStyle='#ffd84a';c.fillText('기록철',90,350);
+    c.fillStyle='#b9c1d4';c.font='34px '+T;
+    c.fillText(al?'성향  '+(KO[al.align]||'')+(al.side?' · '+al.side:''):'성향  아직 테스트 전',90,440);
+    c.fillStyle='#171c28';c.beginPath();c.roundRect(90,490,900,150,24);c.fill();
+    c.fillStyle='#f1f2f6';c.font='38px '+D;c.fillText('모은 결말',130,560);
+    c.fillStyle='#ffd84a';c.font='64px '+D;c.textAlign='right';c.fillText(seenAll+' / '+totalAll,950,585);c.textAlign='left';
+    c.fillStyle='#232a3a';c.beginPath();c.roundRect(130,600,820,14,7);c.fill();
+    c.fillStyle='#ffd84a';c.beginPath();c.roundRect(130,600,Math.max(14,820*(totalAll?seenAll/totalAll:0)),14,7);c.fill();
+    let y=720;
+    K.GAMES.forEach(g=>{const seen=K.seenEndings(g.id),n=g.endings.filter(e=>seen.includes(e[0])).length;
+      c.fillStyle='#e7eaf2';c.font='700 32px '+T;c.fillText(g.title,90,y);
+      c.fillStyle=n?'#ffd84a':'#5d6679';c.textAlign='right';c.fillText(n+' / '+g.endings.length,990,y);c.textAlign='left';
+      const dots=g.endings.length,gap=Math.min(56,820/dots);
+      g.endings.forEach((e,i)=>{c.fillStyle=seen.includes(e[0])?'#ffd84a':'#232a3a';c.beginPath();c.arc(104+i*gap,y+38,14,0,Math.PI*2);c.fill()});
+      y+=120});
+    try{const last=JSON.parse(localStorage.getItem('kakotopia_last_read')||'null');
+      if(last){c.fillStyle='#b9c1d4';c.font='30px '+T;c.fillText('읽는 중  카코토피아 · 리벤지 '+last.code+' ('+last.view+')',90,y+10)}}catch(e){}
+    c.fillStyle='#7e889c';c.font='26px '+T;c.fillText('posot-it.github.io/kakotopia-games',90,H-70);
+    const url=cv.toDataURL('image/png');
+    document.getElementById('cardPreview').innerHTML='<img alt="내 기록철 카드" src="'+url+'">';
+    const a=document.createElement('a');a.href=url;a.download='kakotopia-record.png';document.body.appendChild(a);a.click();a.remove();
+  });
   try{
     const h=JSON.parse(localStorage.getItem('kakotopia_read_history')||'{}');
     const n=Object.keys(h).length, rc=document.getElementById('readChip');
-    rc.textContent=n?'읽은 권 '+n:'아직 안 읽었어요'; if(n) rc.classList.add('on');
+    const last=JSON.parse(localStorage.getItem('kakotopia_last_read')||'null');
+    rc.textContent=last?'이어 읽기 · '+last.code+' '+last.view:(n?'읽은 권 '+n:'아직 안 읽었어요'); if(n||last) rc.classList.add('on');
   }catch(e){}
 })();
 </script>
