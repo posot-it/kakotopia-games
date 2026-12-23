@@ -2,19 +2,24 @@
 
 웹소설 『카코토피아』 세계관 게임 모음. 주소: https://posot-it.github.io/kakotopia-games/
 
-폴더 이름 끝의 (G), (C)는 같은 게임의 다른 버전이에요. 홈 화면은 (G) 버전으로 연결돼요.
+| 게임 | 폴더 | 썸네일 | 소리 |
+|---|---|---|---|
+| 너는 어느 쪽의 능력자일까? (성향 테스트) | `hero-test/` | `og/og-test.png` | 빗소리 |
+| 유니밋 관제실 수습 3주 (판정 시뮬레이션) | `control-room/` | `og/og-control.png` | 무전 잡음 |
+| 유니밋의 하루 (업무+보드+현장) | `unimit-day/` | `og/og-day.png` | 사무실 |
+| 훔의 하루 (빌런 사이드) | `whom-day/` | `og/og-whom.png` | 지하 물방울 |
 
-| 게임 | 폴더 | 썸네일 |
-|---|---|---|
-| 너는 어느 쪽의 능력자일까? (성향 테스트) | `hero-test(G)/`, `hero-test(C)/` | `og/og-test.png` |
-| 유니밋 관제실 수습 3주 (판정 시뮬레이션) | `control-room(G)/`, `control-room(C)/` | `og/og-control.png` |
-| 유니밋의 하루 (업무+보드+현장) | `unimit-day(G)/`, `unimit-day(C)/` | `og/og-day.png` |
-| 훔의 하루 (빌런 사이드) | `whom-day(G)/` | `og/og-whom.png` |
+소설
 
-소설 관련 페이지 (홈 화면에는 아직 링크 없음)
+- `novel/reader/` — 카코토피아 · 리벤지 소설 리더. 강현수 시점은 `1-1.html` 식, 채선우 시점은 `1-(1).html` 식 파일 이름
+- `novel/d-sim/` — 경계선 위의 연애 (비주얼 노벨)
 
-- `novel/reader/` — 카코토피아 · 리벤지 소설 리더
-- `novel/d-sim/` — 경계선 위의 연애 (연애 시뮬레이션)
+공통 파일 (`common/`)
+
+- `kakotopia.js` — 네 게임이 함께 쓰는 기록철. 성향 테스트 결과 저장, 결말 도감, 유니밋의 하루 ↔ 훔의 하루 결말 연결
+- `sfx.js` — 소리 파일 없이 브라우저에서 만드는 배경 소리. 오른쪽 아래 🔈 버튼으로 켜고 꺼요
+
+옛 주소 `hero-test(G)/`, `hero-test(C)/`, `control-room(G)/`, `control-room(C)/`, `unimit-day(G)/`, `unimit-day(C)/`, `whom-day(G)/`, `spp-test/`, `hoom-day/` 는 공유 링크 때문에 새 주소로 넘겨주는 안내 페이지로 남겨 두었어요. 예전 (C)판은 git 기록에 남아 있어요.
 
 정적 HTML이라 GitHub Pages로 바로 배포돼요. (Settings → Pages → Branch: main / root)
 
