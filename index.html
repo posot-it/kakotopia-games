@@ -39,6 +39,21 @@ p.lead b{color:#fff}
 .order{margin-top:22px;background:#171c28;border:1px solid #29303f;border-radius:14px;padding:16px 20px;color:#c3cadb}
 .order>b{color:#ffd84a}
 .order ol{margin:8px 0;padding-left:1.3em}.order li{margin:6px 0}.order li b{color:#fff}.order p{margin:6px 0 0;font-size:14px}
+.chip{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:#232a3a;color:#c3cadb}
+.chip.on{background:#ffd84a;color:#141414}
+section.box{margin-top:40px}
+section.box>h2{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:30px;margin:0 0 6px}
+section.box>p{margin:0 0 16px;color:#b9c1d4;font-size:15px}
+.meter{height:10px;background:#232a3a;border-radius:99px;overflow:hidden;margin:8px 0 18px}.meter i{display:block;height:100%;background:#ffd84a;border-radius:99px;transition:width .6s}
+.codex{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.codex .g{background:#171c28;border:1px solid #29303f;border-radius:16px;padding:16px 18px}
+.codex .g h3{margin:0 0 10px;font-size:16px}.codex .g h3 a{color:inherit}.codex .g h3 span{color:#ffd84a;font-size:13px;margin-left:6px}
+.codex ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.codex li{font-size:14px;padding:6px 10px;border-radius:9px;background:#10141e;color:#5d6679;border:1px dashed #2b3242}
+.codex li.seen{background:#1f2636;color:#f1f3f8;border:1px solid #3a4459}.codex li.seen::before{content:"✔ ";color:#ffd84a}
+.link-note{margin-top:14px;background:#141a26;border-left:4px solid #5fa3cf;border-radius:0 12px 12px 0;padding:12px 16px;font-size:14px;color:#c3cadb}
+.link-note b{color:#fff}
+.result{margin-top:14px;font-size:14px;color:#c3cadb}
 footer{margin-top:40px;font-size:13px;color:#7e889c}
 @media (prefers-reduced-motion:reduce){a.card{transition:none}}
 </style>
@@ -48,13 +63,65 @@ footer{margin-top:40px;font-size:13px;color:#7e889c}
 <h1>카코토피아<br><em>게임</em></h1>
 <p class="lead">히어로가 사람을 세금 등급으로 세는 도시. 웹소설 『카코토피아』 세계관을 바탕으로 만든 작은 게임들이에요.</p>
 <p class="lead">이 도시에서는 열세 살 무렵 능력이 생기는 아이들이 있어요. 등록하면 히어로 회사 <b>유니밋</b>에 들어가 히어로가 되고, 숨거나 등을 돌리면 빌런이 돼요. 출동은 세금 등급 순서이고, 등급 없는 동네는 지도에서 회색으로 칠해져 있어요. 네 게임은 모두 같은 세계, 같은 사람들의 이야기예요. 소설을 몰라도 바로 할 수 있어요.</p>
-<div class="order"><b>추천 순서</b><ol><li><b>너는 어느 쪽의 능력자일까?</b> — 세계와 인물을 가볍게 만나는 테스트. 내가 히어로 쪽인지 빌런 쪽인지부터.</li><li><b>유니밋 관제실 수습 3주</b> — 회사 안에서 "규정"이 어떻게 사람을 세는지 직접 겪어요. 결말에 따라 다음 이야기가 갈려요.</li><li><b>유니밋의 하루</b> — 관제실에서 이름만 듣던 사람들과 사흘을 보내고, 북쪽 변두리의 3분으로.</li><li><b>훔의 하루</b> — 지도에서 회색으로 칠해진 동네, 유니밋 바깥의 시선으로 마주하는 도시의 또 다른 하루.</li></ol><p>진행 기록과 모은 결말은 이 브라우저에 저장돼요. 결말마다 "게임 전체 보기"로 여기로 돌아올 수 있어요.</p></div>
+<div class="order"><b>추천 순서</b><ol><li><b>너는 어느 쪽의 능력자일까?</b> — 세계와 인물을 가볍게 만나는 테스트. 내가 히어로 쪽인지 빌런 쪽인지부터.</li><li><b>유니밋 관제실 수습 3주</b> — 회사 안에서 "규정"이 어떻게 사람을 세는지 직접 겪어요. 결말에 따라 다음 이야기가 갈려요.</li><li><b>유니밋의 하루</b> — 관제실에서 이름만 듣던 사람들과 사흘을 보내고, 북쪽 변두리의 3분으로.</li><li><b>훔의 하루</b> — 지도에서 회색으로 칠해진 동네, 유니밋 바깥의 시선으로 마주하는 도시의 또 다른 하루.</li></ol><p>진행 기록과 모은 결말은 이 브라우저에 저장되고, 아래 <a href="#codex" style="color:#ffd84a">기록철</a>에 모여요.</p></div>
 <div class="cards">
- <a class="card" href="hero-test/"><small>① 성향 테스트 · 약 10분</small><h2>너는 어느 쪽의 능력자일까?</h2><p>스무 장면을 지나며 고르면, 히어로인지 빌런인지와 성향, MBTI 스타일 유형, 가장 가까운 인물을 알려 줘요.</p></a>
- <a class="card" href="control-room/"><small>② 판정 시뮬레이션 · 약 30분</small><h2>유니밋 관제실 수습 3주</h2><p>신입 관제관이 되어 출동 요청에 요원을 배치하세요. 규정을 지킬지, 사람을 셀지. 결말 다섯 개와 히든 결말 하나.</p></a>
- <a class="card" href="unimit-day/"><small>③ 업무 + 보드 + 현장 · 약 25분</small><h2>유니밋의 하루</h2><p>모니터 속 사내망 업무와 본사 일상을 오가는 사흘. 그리고 북쪽 변두리에서의 3분. 결말 세 개.</p></a>
- <a class="card" href="whom-day/"><small>④ 빌런 사이드 · 약 25분</small><h2>훔의 하루</h2><p>유니밋의 바깥, 회색 지대에서 보내는 하루. 히어로가 세지 않는 사람들의 이야기.</p></a>
+ <a class="card" href="hero-test/" data-game="hero-test"><small>① 성향 테스트 · 약 3분</small><h2>너는 어느 쪽의 능력자일까?</h2><p>12장의 카드를 고르면, 히어로인지 빌런인지와 성향, MBTI 스타일 유형, 가장 가까운 인물을 알려 줘요. 결과는 다른 게임에도 이어져요.</p><span class="chip" data-chip></span></a>
+ <a class="card" href="control-room/" data-game="control-room"><small>② 판정 시뮬레이션 · 약 30분</small><h2>유니밋 관제실 수습 3주</h2><p>신입 관제관이 되어 출동 요청에 요원을 배치하세요. 규정을 지킬지, 사람을 셀지. 결말 다섯 개와 히든 결말 하나.</p><span class="chip" data-chip></span></a>
+ <a class="card" href="unimit-day/" data-game="unimit-day"><small>③ 업무 + 보드 + 현장 · 약 25분</small><h2>유니밋의 하루</h2><p>모니터 속 사내망 업무와 본사 일상을 오가는 사흘. 그리고 북쪽 변두리에서의 3분. 결말 세 개.</p><span class="chip" data-chip></span></a>
+ <a class="card" href="whom-day/" data-game="whom-day"><small>④ 빌런 사이드 · 약 25분</small><h2>훔의 하루</h2><p>유니밋의 바깥, 회색 지대에서 보내는 하루. 히어로가 세지 않는 사람들의 이야기. 결말 세 개.</p><span class="chip" data-chip></span></a>
 </div>
+
+<section class="box" id="codex">
+<h2>기록철 · 결말 도감</h2>
+<p>네 게임에서 만난 결말이 여기에 모여요. 아직 못 본 결말은 제목이 가려져 있어요.</p>
+<div id="total"></div>
+<div class="meter"><i id="meter" style="width:0"></i></div>
+<div class="codex" id="codexList"></div>
+<div class="link-note"><b>같은 밤의 두 얼굴.</b> 「유니밋의 하루」의 "정리 대상 12명"과 「훔의 하루」의 "C 판정 이송 트럭"은 같은 사건이에요. 한쪽에서 본 결말이 다른 쪽 첫 장면과 시작 보너스를 바꿔요.</div>
+<div class="result" id="alignResult"></div>
+</section>
+
+<section class="box">
+<h2>소설로 더 깊이</h2>
+<p>게임 속 사람들의 원래 이야기예요.</p>
+<div class="cards" style="margin-top:0">
+ <a class="card" href="novel/reader/"><small>웹소설 리더 · 강현수 / 채선우 시점</small><h2>카코토피아 · 리벤지</h2><p>제1부와 제2부 기록철. 같은 권을 강현수와 채선우, 두 시점으로 번갈아 읽을 수 있어요.</p><span class="chip" id="readChip"></span></a>
+ <a class="card" href="novel/d-sim/"><small>비주얼 노벨 · 결말 열 개</small><h2>경계선 위의 연애</h2><p>회색 경계구역 심야 찻집 〈여백〉에서, 한 사람과 천천히 경계를 허무는 열나흘.</p></a>
+</div>
+</section>
+
+<script src="common/kakotopia.js"></script>
+<script>
+(function(){
+  const K=window.Kakotopia; if(!K) return;
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let seenAll=0,totalAll=0;
+  const html=K.GAMES.map(g=>{
+    const seen=K.seenEndings(g.id);
+    const n=g.endings.filter(e=>seen.includes(e[0])).length;
+    seenAll+=n; totalAll+=g.endings.length;
+    const chip=document.querySelector('[data-game="'+g.id+'"] [data-chip]');
+    if(chip){chip.textContent=n?'결말 '+n+' / '+g.endings.length:'아직 안 해 봤어요';if(n)chip.classList.add('on')}
+    return '<div class="g"><h3><a href="'+g.url+'">'+esc(g.title)+'</a><span>'+n+' / '+g.endings.length+'</span></h3><ul>'+
+      g.endings.map(e=>seen.includes(e[0])?'<li class="seen">'+esc(e[1])+'</li>':'<li>'+(e[2]?'히든 결말 · ???':'■■■ ■■')+'</li>').join('')+'</ul></div>';
+  }).join('');
+  document.getElementById('codexList').innerHTML=html;
+  document.getElementById('total').textContent='모은 결말 '+seenAll+' / '+totalAll;
+  document.getElementById('meter').style.width=(totalAll?Math.round(seenAll/totalAll*100):0)+'%';
+  const al=K.getAlign(), hc=document.querySelector('[data-game="hero-test"] [data-chip]');
+  const KO={lawful_good:'질서 선',neutral_good:'중립 선',chaotic_good:'혼돈 선',lawful_neutral:'질서 중립',true_neutral:'순수 중립',chaotic_neutral:'혼돈 중립',lawful_evil:'질서 악',neutral_evil:'중립 악',chaotic_evil:'혼돈 악'};
+  if(al){
+    hc.textContent='내 결과: '+(KO[al.align]||'')+(al.side?' · '+al.side:'');hc.classList.add('on');
+    const recs=K.recommend(al.side);
+    document.getElementById('alignResult').innerHTML='🔖 '+(al.name?esc(al.name)+'의 ':'내 ')+'성향은 <b>'+(KO[al.align]||'')+'</b>. 다음 추천: '+recs.map(r=>'<a style="color:#ffd84a" href="'+r.url+'">'+esc(r.title)+'</a>').join(', ');
+  } else { hc.textContent='먼저 해 보면 다른 게임에 성향이 이어져요'; }
+  try{
+    const h=JSON.parse(localStorage.getItem('kakotopia_read_history')||'{}');
+    const n=Object.keys(h).length, rc=document.getElementById('readChip');
+    rc.textContent=n?'읽은 권 '+n:'아직 안 읽었어요'; if(n) rc.classList.add('on');
+  }catch(e){}
+})();
+</script>
 <footer>© 카코토피아. 진행 기록은 각자의 브라우저에만 저장돼요.</footer>
 </main>
 </body>
