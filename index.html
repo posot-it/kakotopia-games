@@ -50,6 +50,10 @@ section.box>p{margin:0 0 16px;color:#b9c1d4;font-size:15px}
 .codex .g h3{margin:0 0 10px;font-size:16px}.codex .g h3 a{color:inherit}.codex .g h3 span{color:#ffd84a;font-size:13px;margin-left:6px}
 .codex ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .codex li{font-size:14px;padding:6px 10px;border-radius:9px;background:#10141e;color:#5d6679;border:1px dashed #2b3242}
+.stamps{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px}
+.stamp{width:118px;height:118px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:2px dashed #2b3242;color:#5d6679;font-size:13px;line-height:1.35;padding:8px}
+.stamp b{font-size:15px}.stamp small{font-size:11px;margin-top:4px}
+.stamp.on{border:3px double #e0565b;color:#ff8a8e;transform:rotate(-8deg);background:rgba(224,86,91,.08)}
 .codex li.seen{background:#1f2636;color:#f1f3f8;border:1px solid #3a4459}.codex li.seen::before{content:"✔ ";color:#ffd84a}
 .link-note{margin-top:14px;background:#141a26;border-left:4px solid #5fa3cf;border-radius:0 12px 12px 0;padding:12px 16px;font-size:14px;color:#c3cadb}
 .link-note b{color:#fff}
@@ -94,9 +98,17 @@ footer{margin-top:40px;font-size:13px;color:#7e889c}
  <a class="card" href="novel/reader/"><small>웹소설 리더 · 강현수 / 채선우 시점</small><h2>카코토피아 · 리벤지</h2><p>제1부와 제2부 기록철. 같은 권을 강현수와 채선우, 두 시점으로 번갈아 읽을 수 있어요.</p><span class="chip" id="readChip"></span></a>
  <a class="card" href="novel/d-sim/" data-game="d-sim"><small>비주얼 노벨 · 결말 열 개</small><h2>경계선 위의 연애</h2><p>회색 경계구역 심야 찻집 〈여백〉에서, 한 사람과 천천히 경계를 허무는 열나흘.</p><span class="chip" data-chip></span></a>
 </div>
+<div class="stamps" id="novelStamps" aria-label="소설 완독 도장"></div>
 </section>
 
 <script src="common/kakotopia.js"></script>
+<script>
+  // 2-3 원고가 다시 들어오면 제2부 목록에 '2-3' 을 넣어 주세요.
+  function novelStamps(prog){
+    const sets=[['제1부','1-1 1-2 1-3 1-4'],['채선우 시점','1-1-sunwoo 1-2-sunwoo 1-3-sunwoo 1-4-sunwoo'],['제2부','2-1 2-2 2-4 2-5']];
+    return sets.map(([name,keys])=>{const k=keys.split(' '),n=k.filter(v=>Number(prog[v])>=100).length;return {name,n,total:k.length,done:n===k.length}});
+  }
+</script>
 <script>
 (function(){
   const K=window.Kakotopia; if(!K) return;
@@ -147,6 +159,8 @@ footer{margin-top:40px;font-size:13px;color:#7e889c}
       const dots=g.endings.length,gap=Math.min(56,820/dots);
       g.endings.forEach((e,i)=>{c.fillStyle=seen.includes(e[0])?'#ffd84a':'#232a3a';c.beginPath();c.arc(104+i*gap,y+38,14,0,Math.PI*2);c.fill()});
       y+=120});
+    try{const done=novelStamps(JSON.parse(localStorage.getItem('kakotopia_read_progress')||'{}')||{}).filter(st=>st.done);
+      if(done.length){c.fillStyle='#ff8a8e';c.font='700 30px '+T;c.fillText('소설 도장  '+done.map(st=>st.name).join(' · '),90,y-40)}}catch(e){}
     try{const last=JSON.parse(localStorage.getItem('kakotopia_last_read')||'null');
       if(last){c.fillStyle='#b9c1d4';c.font='30px '+T;c.fillText('읽는 중  카코토피아 · 리벤지 '+last.code+' ('+last.view+')',90,y+10)}}catch(e){}
     c.fillStyle='#7e889c';c.font='26px '+T;c.fillText('posot-it.github.io/kakotopia-games',90,H-70);
@@ -154,6 +168,12 @@ footer{margin-top:40px;font-size:13px;color:#7e889c}
     document.getElementById('cardPreview').innerHTML='<img alt="내 기록철 카드" src="'+url+'">';
     const a=document.createElement('a');a.href=url;a.download='kakotopia-record.png';document.body.appendChild(a);a.click();a.remove();
   });
+  // 소설 완독 도장 (각 화를 끝 쪽까지 읽으면 100%)
+  try{
+    const prog=JSON.parse(localStorage.getItem('kakotopia_read_progress')||'{}')||{};
+    const el=document.getElementById('novelStamps');
+    el.innerHTML=novelStamps(prog).map(st=>'<div class="stamp'+(st.done?' on':'')+'"><b>'+st.name+'</b><span>'+(st.done?'완독':'')+'</span><small>'+st.n+' / '+st.total+' 권</small></div>').join('');
+  }catch(e){}
   try{
     const h=JSON.parse(localStorage.getItem('kakotopia_read_history')||'{}');
     const n=Object.keys(h).length, rc=document.getElementById('readChip');
